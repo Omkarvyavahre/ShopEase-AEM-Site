@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          cq:icon="textEdit"
+          jcr:description="Displays any metadata associated with the asset. Supports text, dates, numbers and true/false values."
+          jcr:primaryType="cq:Component"
+          jcr:title="CAF - Metadata"
+          componentGroup="Asset Share Commons - Details"
+          cq:noDecoration="{Boolean}true"/>

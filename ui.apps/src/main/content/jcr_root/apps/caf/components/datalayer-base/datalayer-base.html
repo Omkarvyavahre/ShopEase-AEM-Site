@@ -1,0 +1,17 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.datalayer-base', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly data-sly-use.dataLayerModel="com.nbc.ubd.caf.core.models.DataLayerModel">
+    <div
+            class="hidden"
+            id="datalayer-base"
+            data-datalayer-pagename="${pageProperties['jcr:title']}"
+            data-datalayer-page-url="${request['requestURL']}"
+            data-datalayer-page-uri="${request['requestURI']}}"
+            data-datalayer-adleu="${datalayerModel.adleu}"
+            data-datalayer-login-status="${request['resourceResolver']['userID'] == 'anonymous' ? 'logged-out' : 'logged-in'}">
+    </div>
+</sly>

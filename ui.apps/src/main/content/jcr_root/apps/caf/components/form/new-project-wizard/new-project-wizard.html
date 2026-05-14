@@ -1,0 +1,11 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.workfront.new-project-wizard', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<div class="new-project-wizard" data-component="new-project-wizard">
+
+    <!-- Render CAF proxy container (owns <form>) -->
+    <sly data-sly-resource="${'form' @ resourceType='caf/components/form/container-new-project-wizard'}"></sly>
+
+</div>

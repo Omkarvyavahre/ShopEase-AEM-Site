@@ -1,0 +1,54 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.form.options', defer=true}">
+    ${clientlibs.jsIncludes @ context="unsafe"}
+</sly>
+
+<sly data-sly-use.options="com.adobe.cq.wcm.core.components.models.form.Options"
+     data-sly-use.template="core/wcm/components/commons/v1/templates.html"
+     data-sly-test.isNotEmpty="${options.items.size}">
+
+    <div class="cmp-form-options form-group ${options.required ? 'required' : ''}">
+
+        <label for="${options.id}" class="cmp-form-options__label">
+            ${options.title}
+        </label>
+
+        <sly data-sly-test="${options.type.value == 'drop-down' || options.type.value == 'multi-drop-down'}">
+            <select id="${options.id}" name="${options.name}"
+                    class="cmp-form-options__select cmp-form-options__field cmp-form-options__field--${options.type.value}"
+                    data-sly-attribute.required="${options.required}"
+                    data-sly-attribute.multiple="${options.type.value == 'multi-drop-down'}">
+
+                <!-- Placeholder option (if authored) -->
+                <option data-sly-test="${options.placeholder}"
+                        value=""
+                        disabled
+                        selected>
+                    ${options.placeholder}
+                </option>
+
+                <!-- Actual options from datasource -->
+                <option data-sly-repeat.optionItem="${options.items}"
+                        value="${optionItem.value}"
+                        name="${optionItem.name}"
+                        selected="${optionItem.selected}"
+                        disabled="${optionItem.disabled}">
+                    ${optionItem.text}
+                </option>
+            </select>
+
+            <sly data-sly-test="${properties.addHiddenLabel == 'true'}">
+                <input type="hidden" name="${options.name}_label" />
+            </sly>
+        </sly>
+
+        <p id="${options.id}-helpMessage"
+           class="cmp-form-options__help-message"
+           data-sly-test="${options.helpMessage}">
+            ${options.helpMessage}
+        </p>
+    </div>
+</sly>
+
+<!-- Fallback placeholder when empty -->
+<sly data-sly-call="${template.placeholder @ isEmpty=!isNotEmpty, classAppend='cmp-form-options'}"></sly>

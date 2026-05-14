@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        pageTitle="ShopEase - Ecommerce Demo"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="ShopEase - Ecommerce Demo"
+        cq:template="/conf/caf/settings/wcm/templates/page-content"
+        sling:resourceType="caf/components/page">
+        <root
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="caf/components/container"
+            layout="responsiveGrid">
+            <container
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="caf/components/container"
+                layout="responsiveGrid">
+                <title
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="caf/components/title"/>
+                <container
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="caf/components/container"
+                    layout="responsiveGrid">
+                    <ecommerce_header
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="caf/components/ecommerce-header"/>
+                    <ecommerce_nav
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="caf/components/ecommerce-nav"/>
+                    <ecommerce_hero
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="caf/components/ecommerce-hero"/>
+                    <ecommerce_product_list
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="caf/components/ecommerce-product-list"/>
+                    <ecommerce_footer
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="caf/components/ecommerce-footer"/>
+                </container>
+            </container>
+        </root>
+    </jcr:content>
+</jcr:root>

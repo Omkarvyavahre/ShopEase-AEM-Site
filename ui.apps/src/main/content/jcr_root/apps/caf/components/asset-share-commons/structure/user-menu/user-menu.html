@@ -1,0 +1,70 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.user-menu', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly    data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+        data-sly-use.profileTemplate="templates/profile.html"
+        data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+        data-sly-set.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"
+        data-sly-use.userMenu="com.adobe.aem.commons.assetshare.components.structure.UserMenu"
+        data-sly-test.ready="${userMenu.ready}">
+
+    <div class="ui basic segment">
+        <div class="ui column grid">
+
+            <div class="eleven wide column cmp-user">
+                <sly data-sly-call="${profileTemplate.anonymous @ userMenu = userMenu}"></sly>
+                <sly data-sly-call="${profileTemplate.authenticated @ userMenu = userMenu}"></sly>
+            </div>
+
+            <div class="five wide column">
+                <div class="ui secondary right icon menu"
+                     style="float:right">
+
+                    <!--/* Desktop: Downloads - Only show on AEM as a Cloud Service when downloads are enabled */-->
+                    <a class="item user-menu my-downloads-link" data-sly-attribute.href="/content/asset-share-commons/${
+                    currentPage.language.toString == 'en_US' ? 'en' :
+                    (currentPage.language.toString == 'es_LA' ? 'es_la' :
+                    (currentPage.language.toString == 'ko_KR' ? 'ko_kr' :
+                    (currentPage.language.toString == 'pt_BR' ? 'pt_br' :
+                    (currentPage.language.toString == 'zh_CN' ? 'zh_cn' :
+                    (currentPage.language.toString == 'zh_TW' ? 'zh_tw' :
+                    currentPage.language)))))
+                    }/downloads.html"
+                       data-sly-test="${!config.aemClassic && (config.downloadEnabled || config.downloadEnabledCart)}"
+                    >
+                        <svg class="big icon" xmlns="http://www.w3.org/2000/svg" height="32px" viewBox="0 -960 960 960" width="32px" fill="#fff">
+                            <path d="M260-200q-74.85 0-127.42-52.23Q80-304.46 80-379.31q0-68.77 47-122.07 47-53.31 116.85-57.24 10.07-74.3 74.61-136.61Q383-757.54 460-757.54q16.08 0 28.04 11.96T500-717.54v291.23l82.46-82L610.77-480 480-349.23 349.23-480l28.31-28.31 82.46 82v-291.23q-75.23 3.23-127.62 65.42Q280-589.92 280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41h480q42 0 71-29t29-71q0-42-29-71t-71-29h-60v-80q0-49.54-22-91.04-22-41.5-58-68.96v-47.62q56.31 31.16 88.15 86.97Q720-584.85 720-520v40h24.62q57.46 1.85 96.42 42.19Q880-397.46 880-340q0 58.85-40.58 99.42Q798.85-200 740-200H260Zm220-298.77Z"/>
+                        </svg>
+
+                        <div class="floating ui primary circular label"
+                             data-asset-share-id="downloads-count"></div>
+                    </a>
+
+                    <!--/* Desktop: Cart */-->
+                    <a class="item"
+                       data-sly-test="${config.cartEnabled}"
+                       data-asset-share-id="show-cart">
+
+                        <svg class="big icon" xmlns="http://www.w3.org/2000/svg" height="32px" viewBox="0 -960 960 960" width="32px" fill="#fff">
+                            <path d="M292.31-115.38q-25.31 0-42.66-17.35-17.34-17.35-17.34-42.65 0-25.31 17.34-42.66 17.35-17.34 42.66-17.34 25.31 0 42.65 17.34 17.35 17.35 17.35 42.66 0 25.3-17.35 42.65-17.34 17.35-42.65 17.35Zm375.38 0q-25.31 0-42.65-17.35-17.35-17.35-17.35-42.65 0-25.31 17.35-42.66 17.34-17.34 42.65-17.34t42.66 17.34q17.34 17.35 17.34 42.66 0 25.3-17.34 42.65-17.35 17.35-42.66 17.35ZM235.23-740 342-515.38h265.38q6.93 0 12.31-3.47 5.39-3.46 9.23-9.61l104.62-190q4.61-8.46.77-15-3.85-6.54-13.08-6.54h-486Zm-19.54-40h520.77q26.08 0 39.23 21.27 13.16 21.27 1.39 43.81l-114.31 208.3q-8.69 14.62-22.58 22.93-13.88 8.31-30.5 8.31H324l-48.62 89.23q-6.15 9.23-.38 20 5.77 10.77 17.31 10.77h435.38v40H292.31q-35 0-52.23-29.5-17.23-29.5-.85-59.27l60.15-107.23L152.31-820H80v-40h97.69l38 80ZM342-515.38h280-280Z"/>
+                        </svg>
+
+                        <div class="floating ui primary circular label"
+                             data-asset-share-id="cart-count"></div>
+                    </a>
+
+                    <!--/* Toggle Close Rail  */-->
+                    <a class="item cmp-siderail__toggle"
+                       data-asset-share-commons-toggle="true">
+                        <i class="big close icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</sly>
+<sly data-sly-call="${placeholderTemplate.placeholder @ isEmpty=!ready}"></sly>

@@ -1,0 +1,60 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.content.adminlogin', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<img src="/content/dam/public/login-background.png" class="bg">
+
+
+<form id="cafregistration" method="POST" action="/system/sling/login/j_security_check">
+
+    <div class="caf-registration">
+
+        <div class="login-wrapper">
+            <div class="peacock-bg">
+                <div class="login-container">
+                    <div class="login-header">
+                        <img src="/content/dam/public/nbcu_logo.png"/>
+                    </div>
+                    <div class="login-form">
+                        <div class="login-column">
+
+                            <div class="submitted hidden"></div>
+
+                            <div id="api" class="form">
+
+                                    <input type="hidden" name="resource" value="${redirectResource @ extension = 'html'}">
+                                    <input type="hidden" name="_charset_" value="UTF-8">
+                                    <div class="form-group">
+                                        <input type="text" id="userEmail" placeholder="User" name="j_username">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password"  id="userPassword" placeholder="Password" name="j_password">
+                                    </div>
+                                    <button class="btn btn-primary" type="submit">
+                                        Login
+                                    </button>
+
+
+                            </div>
+                        </div>
+
+                        <div class="login-oauth-section">
+                            <input id="regButton" type="submit" value="Submit Registration"
+                                   class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+                    </div>
+                </div>
+                <div id="circle-loader"></div>
+
+                <div class="nbu-footer">
+                    © <span class="year"></span> NBCUniversal and related marks are trademarks of NBCUniversal LLC. Individual programs and
+                    marks
+                    are the property of their respective owners. All rights reserved.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>

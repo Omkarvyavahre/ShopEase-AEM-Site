@@ -1,0 +1,15 @@
+#base=js
+
+start-loader.js
+resultfacet.js
+
+cards.js
+
+setpaths.js
+default-tag-search.js
+
+results-banner.js
+results-title-bar.js
+
+datalayer.js
+datalayer-tags.js

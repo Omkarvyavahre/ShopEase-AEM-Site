@@ -1,0 +1,5 @@
+#base=js
+
+table-sorting.js
+comments.js
+new-project-wizard.js

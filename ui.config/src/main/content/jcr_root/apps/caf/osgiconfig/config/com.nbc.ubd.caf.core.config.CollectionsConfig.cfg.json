@@ -1,0 +1,3 @@
+{
+  "cookies.enabled": "$[env:ENABLE_COLLECTIONS_COOKIE;default=false]"
+}

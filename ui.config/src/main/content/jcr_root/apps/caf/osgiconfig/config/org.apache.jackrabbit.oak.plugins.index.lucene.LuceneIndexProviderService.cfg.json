@@ -1,0 +1,3 @@
+{
+  "booleanClauseLimit": "$[env:SEARCH_CLAUSE_LIMIT;default=3000]"
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    cq:icon="shoppingCart"
+    jcr:description="Allows a user to perform various actions on the contents of an asset cart."
+    jcr:primaryType="cq:Component"
+    jcr:title="CAF - Cart Modal"
+    sling:resourceSuperType="asset-share-commons/components/modals/cart"
+    componentGroup="Asset Share Commons - Modals"/>

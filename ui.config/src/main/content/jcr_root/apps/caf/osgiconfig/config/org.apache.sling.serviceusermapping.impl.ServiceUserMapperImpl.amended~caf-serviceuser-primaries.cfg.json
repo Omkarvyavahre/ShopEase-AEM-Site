@@ -1,0 +1,8 @@
+{
+  "user.mapping": [
+    "aem-nbc-ubd-caf-project.core:caf-serviceuser-read=[caf-serviceuser-read]",
+    "aem-nbc-ubd-caf-project.core:caf-serviceuser-write=[caf-serviceuser-write]",
+    "aem-nbc-ubd-caf-project.core:caf-serviceuser-write-nt=[caf-serviceuser-write-nt]",
+    "aem-nbc-ubd-caf-project.core:caf-serviceuser-oauth=[caf-serviceuser-oauth]"
+  ]
+}

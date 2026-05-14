@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Sling Jobs - Azure Request Renditions",
+  "queue.topics": [
+    "com/caf/core/jobs/azurerequestrenditions"
+  ],
+  "queue.type": "$[env:QUEUE_AZURE_REQUEST_RENDITIONS;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

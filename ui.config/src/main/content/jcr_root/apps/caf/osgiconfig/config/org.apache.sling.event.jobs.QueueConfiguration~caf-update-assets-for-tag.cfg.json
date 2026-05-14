@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Update Featured Assets Tag Ids Sling Jobs - Unordered",
+  "queue.topics": [
+    "com/caf/core/jobs/updateAssetAsFeaturedFromTagId"
+  ],
+  "queue.type": "$[env:QUEUE_UPDATE_ASSETS_FEATURED_TAGS;default=UNORDERED]",
+  "queue.maxparallel": 10,
+  "queue.keepJobs": false
+}

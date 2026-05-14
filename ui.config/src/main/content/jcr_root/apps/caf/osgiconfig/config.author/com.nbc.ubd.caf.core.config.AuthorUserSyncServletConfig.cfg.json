@@ -1,0 +1,3 @@
+{
+  "disable.execution": "$[env:DISABLE_EXECUTION_SERVLET_AUTHOR_USER_SYNC;default=false]"
+}

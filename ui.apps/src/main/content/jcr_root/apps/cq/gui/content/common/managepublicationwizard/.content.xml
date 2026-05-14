@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="AEM Sites | Manage Publication"
+    sling:resourceType="granite/ui/components/coral/foundation/page"
+    consoleId="cq-sites-pages-managepublication">
+    <clientlibs/>
+    <referencesdialog
+        granite:class="cq-common-publish-references-dialog"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Published References"
+        sling:resourceType="cq/gui/components/common/admin/managepublication/referencesdialog">
+        <items jcr:primaryType="nt:unstructured">
+            <form
+                granite:id="cq-common-publish-references-form"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form"
+                style="vertical">
+                <items jcr:primaryType="nt:unstructured">
+                    <pathHidden
+                        granite:id="resourcePath"
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                        value="${empty requestPathInfo.suffix ? param.item : requestPathInfo.suffix}"/>
+                    <charset
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                        name="_charset_"
+                        value="utf-8"/>
+                    <references
+                        granite:id="cq-common-publish-references-list"
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                        <items jcr:primaryType="nt:unstructured">
+                            <references
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="cq/gui/components/common/admin/managepublication/references"/>
+                        </items>
+                    </references>
+                </items>
+            </form>
+        </items>
+        <footer jcr:primaryType="nt:unstructured">
+            <cancel
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/button"
+                text="Cancel">
+                <parentConfig
+                    jcr:primaryType="nt:unstructured"
+                    close="{Boolean}true"/>
+            </cancel>
+            <add
+                granite:rel="cq-common-publish-references-confirm"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/button"
+                text="Done"
+                variant="primary"/>
+        </footer>
+    </referencesdialog>
+    <workflowsresourceconfig
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="cq/gui/components/common/admin/managepublication/workflowsconfig"/>
+    <head jcr:primaryType="nt:unstructured">
+        <title
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="cq/gui/components/siteadmin/admin/properties/titlehead"
+            baseTitle="AEM Sites | Manage Publication"
+            exclusive="true"
+            pathMultiple="${paramValues.item}"/>
+        <viewport
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/admin/page/viewport"/>
+        <favicon
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/page/favicon"/>
+        <clientlibs
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/includeclientlibs"
+            categories="[coralui3,granite.ui.coral.foundation,cq.common.managepublication]"/>
+    </head>
+    <body
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/page/body">
+        <items jcr:primaryType="nt:unstructured">
+            <form
+                granite:class="cq-sites-managepublication-form"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form"
+                maximized="{Boolean}true"
+                method="post"
+                novalidate="{Boolean}true"
+                style="vertical">
+                <granite:data
+                    jcr:primaryType="nt:unstructured"
+                    errormessage="Cannot start workflow on selected resources."
+                    referencesUrl="${granite:concat((empty param.isxf ? &quot;/libs/wcm/core/content/reference.json&quot; : &quot;/libs/cq/experience-fragments/content/commons/reference.json&quot;), &quot;?_charset_=utf-8{&amp;path*}&quot;)}"
+                    replicationUrl="/bin/replicate.json"
+                    requestActivationWorkflow="/etc/workflow/models/request_for_activation/jcr:content/model"
+                    requestDeactivationWorkflow="/etc/workflow/models/request_for_deactivation/jcr:content/model"
+                    requestPaths="${granite:toJSONArray(paramValues.item)}"
+                    scheduleActivationWorkflow="/etc/workflow/models/scheduled_activation/jcr:content/model"
+                    scheduleDeactivationWorkflow="/etc/workflow/models/scheduled_deactivation/jcr:content/model"
+                    scheduleTreeActivationWorkflow="/etc/workflow/models/scheduled_tree_activation/jcr:content/model"
+                    workflowUrl="/etc/workflow/instances"/>
+                <items jcr:primaryType="nt:unstructured">
+                    <successresponse
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/gui/components/common/admin/startbulkworkflows/redirectpromptresponse"
+                        redirect="${empty header.Referer ? granite:concat((empty param.isxf ? &quot;/sites.html&quot; : &quot;/aem/experience-fragments.html&quot;), granite:encodeURIPath(requestPathInfo.suffix)) : header.Referer}"
+                        text="Resource(s) have been {0}."/>
+                    <wizard
+                        granite:class="cq-sites-managepublication-wizard"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Manage Publication"
+                        sling:resourceType="granite/ui/components/coral/foundation/wizard"
+                        cancelHref="${empty header.Referer ? granite:concat(granite:concat(param.editmode == null ? (empty param.isxf ? &quot;/sites.html&quot; : &quot;/aem/experience-fragments.html&quot;) : &quot;/editor.html&quot;, granite:encodeURIPath(empty param.item ? requestPathInfo.suffix : param.item)), param.editmode == null ? &quot;&quot; : &quot;.html&quot;) : header.Referer}"
+                        trackingFeature="aem:sites:pages:publish">
+                        <items jcr:primaryType="nt:unstructured">
+                            <optionsstep
+                                granite:class="cq-sites-managepublication-step-options"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Options"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <fixedColumnContainer
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                        margin="{Boolean}true">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <fixedColumn
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <action
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Action"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <replicationtype
+                                                                granite:class="cq-common-replication-type-group"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/buttongroup"
+                                                                ignoreData="true"
+                                                                name="activationCommand"
+                                                                required="{Boolean}true"
+                                                                selectionMode="single">
+                                                                <items jcr:primaryType="nt:unstructured">
+                                                                    <publish
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        icon="globe"
+                                                                        size="S"
+                                                                        text="Publish"
+                                                                        value="Activate"/>
+                                                                    <unpublish
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        icon="globeStrike"
+                                                                        size="S"
+                                                                        text="Unpublish"
+                                                                        value="Deactivate"/>
+                                                                </items>
+                                                            </replicationtype>
+                                                        </items>
+                                                    </action>
+                                                    <confirmation
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Confirmation"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <confirm-editorial-cleared
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                checked="{Boolean}false"
+                                                                deleteHint="{Boolean}true"
+                                                                errormessage="floating"
+                                                                ignoreData="{Boolean}true"
+                                                                name="confirm-editorial-cleared"
+                                                                required="{Boolean}true"
+                                                                text="Click here to confirm that editorial has been cleared by trademark"
+                                                                uncheckedValue="not checked"
+                                                                validation="[none]"
+                                                                validationMessage="test"
+                                                                value="true"/>
+                                                            <confirm-branding-styles-assets-approved
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                checked="{Boolean}false"
+                                                                name="confirm-branding-styles-assets-approved"
+                                                                required="{Boolean}true"
+                                                                text="Click here to confirm that branding, styles and assets have been approved by UBD Global team and any 3rd parties"
+                                                                uncheckedValue="not checked"
+                                                                value="true"/>
+                                                        </items>
+                                                    </confirmation>
+                                                    <requestPublicationComments
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Comments (optional)"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <requestPublicationComments
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                                                name="requestPublicationComments"/>
+                                                        </items>
+                                                    </requestPublicationComments>
+                                                    <destinationfieldset
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Destination"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <destination
+                                                                granite:class="cq-common-destination"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/radiogroup"
+                                                                name="destination"
+                                                                required="{Boolean}true"
+                                                                vertical="{Boolean}true">
+                                                                <items jcr:primaryType="nt:unstructured">
+                                                                    <preview
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        jcr:title="Preview"
+                                                                        text="Preview"
+                                                                        value="preview"/>
+                                                                    <publish
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        jcr:title="Publish"
+                                                                        checked="{Boolean}true"
+                                                                        text="Publish"
+                                                                        value="publish"/>
+                                                                </items>
+                                                            </destination>
+                                                        </items>
+                                                        <granite:rendercondition
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/renderconditions/and">
+                                                            <granite:rendercondition
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/renderconditions/featuretoggle"
+                                                                toggleName="ft-cq-4295001"/>
+                                                            <renderdestinationfield
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/renderconditions/or">
+                                                                <previewenabled
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="ui/preview/renderconditions/previewenabled"/>
+                                                            </renderdestinationfield>
+                                                        </granite:rendercondition>
+                                                    </destinationfieldset>
+                                                    <schedule
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Scheduling"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <scheduletime
+                                                                granite:class="cq-common-scheduling-time"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/radiogroup"
+                                                                name="scheduling"
+                                                                required="{Boolean}true"
+                                                                vertical="{Boolean}true">
+                                                                <items jcr:primaryType="nt:unstructured">
+                                                                    <now
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        jcr:title="Now"
+                                                                        checked="{Boolean}true"
+                                                                        text="Now"
+                                                                        value="now"/>
+                                                                    <later
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        jcr:title="Later"
+                                                                        text="Later"
+                                                                        value="later"/>
+                                                                </items>
+                                                            </scheduletime>
+                                                            <activationDate
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                                                disabled="{Boolean}true"
+                                                                displayedFormat="D MMMM YYYY hh:mm a"
+                                                                displayTimezoneMessage="{Boolean}true"
+                                                                fieldLabel="Activation date"
+                                                                minDate="today"
+                                                                name="activationDate"
+                                                                type="datetime"/>
+                                                        </items>
+                                                    </schedule>
+                                                </items>
+                                            </fixedColumn>
+                                        </items>
+                                    </fixedColumnContainer>
+                                </items>
+                                <parentConfig jcr:primaryType="nt:unstructured">
+                                    <next
+                                        granite:class="foundation-wizard-control"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/button"
+                                        disabled="{Boolean}true"
+                                        text="Next"
+                                        variant="primary">
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            foundation-wizard-control-action="next"/>
+                                    </next>
+                                </parentConfig>
+                            </optionsstep>
+                            <scope
+                                granite:class="cq-sites-managepublication-step-scope"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Scope"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                maximized="{Boolean}true">
+                                <granite:data
+                                    jcr:primaryType="nt:unstructured"
+                                    foundation-validation-ui="none"/>
+                                <items jcr:primaryType="nt:unstructured">
+                                    <default
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/actionbar">
+                                        <primary jcr:primaryType="nt:unstructured">
+                                            <add
+                                                granite:class="foundation-collection-action foundation-picker-control foundation-collection-action-addcontent"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/button"
+                                                icon="add"
+                                                text="Add Content"
+                                                title="Add Content"
+                                                variant="actionBar">
+                                                <granite:rendercondition
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                    expression="${empty param.isxf ? true : false}"/>
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    foundation-collection-action="\{&quot;target&quot;:&quot;.cq-common-admin-sourcepages&quot;,&quot;activeSelectionCount&quot;:&quot;none&quot;,&quot;relScope&quot;:&quot;collection&quot;}"
+                                                    foundation-picker-control-action="\{&quot;name&quot;:&quot;cq.commons.addcontent&quot;,&quot;data&quot;:{}}"
+                                                    foundation-picker-control-src="/mnt/overlay/granite/ui/content/coral/foundation/form/pathfield/picker.html?root=%2Fcontent&amp;filter=hierarchyNotFile&amp;selectionCount=multiple"/>
+                                            </add>
+                                            <includechildren
+                                                granite:class="foundation-collection-action foundation-collection-action-includechildren"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/button"
+                                                icon="add"
+                                                text="Include Children"
+                                                variant="actionBar">
+                                                <granite:rendercondition
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                    expression="${empty param.isxf ? true : false}"/>
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    foundation-collection-action="\{&quot;target&quot;:&quot;.cq-common-admin-sourcepages&quot;,&quot;activeSelectionCount&quot;:&quot;single&quot;,&quot;action&quot;:&quot;foundation.dialog&quot;,&quot;data&quot;:{&quot;src&quot;:&quot;/mnt/overlay/cq/gui/content/common/startbulkworkflows/includechildrendialog.html{+item}&quot;},&quot;relScope&quot;:&quot;collection&quot;}"
+                                                    includechildren="item"/>
+                                            </includechildren>
+                                            <globalincludechildren
+                                                granite:class="foundation-collection-action foundation-collection-action-includechildren"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/button"
+                                                icon="GearsEdit"
+                                                text="Include Children Settings"
+                                                variant="actionBar">
+                                                <granite:rendercondition
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                    expression="${empty param.isxf ? true : false}"/>
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    foundation-collection-action="\{&quot;target&quot;:&quot;.cq-common-admin-sourcepages&quot;,&quot;activeSelectionCount&quot;:&quot;none&quot;,&quot;action&quot;:&quot;foundation.dialog&quot;,&quot;data&quot;:{&quot;src&quot;:&quot;/mnt/overlay/cq/gui/content/common/startbulkworkflows/includechildrendialog.html{+item}?withIncludeChildren=true&quot;},&quot;relScope&quot;:&quot;collection&quot;}"
+                                                    includechildren="global"/>
+                                            </globalincludechildren>
+                                            <deleteobject
+                                                granite:class="foundation-collection-action foundation-collection-action-delete"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/button"
+                                                icon="delete"
+                                                text="Remove Selection"
+                                                variant="actionBar">
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    foundation-collection-action="\{&quot;target&quot;:&quot;.cq-common-admin-sourcepages&quot;,&quot;activeSelectionCount&quot;:&quot;multiple&quot;,&quot;relScope&quot;:&quot;collection&quot;}"/>
+                                            </deleteobject>
+                                            <references
+                                                granite:class="foundation-collection-action foundation-collection-action-references"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/button"
+                                                icon="unmerge"
+                                                text="Published References"
+                                                variant="actionBar">
+                                                <granite:rendercondition
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                    expression="${empty param.isxf ? true : false}"/>
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    foundation-collection-action="\{&quot;target&quot;:&quot;.cq-common-admin-sourcepages&quot;,&quot;activeSelectionCount&quot;:&quot;single&quot;,&quot;activeCondition&quot;:&quot;managepublication.action.hasReferences&quot;,&quot;action&quot;:&quot;foundation.dialog&quot;,&quot;data&quot;:{&quot;src&quot;:&quot;/mnt/overlay/cq/gui/content/common/managepublicationwizard/referencesdialog.html{+item}&quot;},&quot;relScope&quot;:&quot;collection&quot;}"/>
+                                            </references>
+                                            <referencesxf
+                                                granite:class="foundation-collection-action foundation-collection-action-references"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/button"
+                                                icon="unmerge"
+                                                text="Published References"
+                                                variant="actionBar">
+                                                <granite:rendercondition
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                    expression="${empty param.isxf ? false : true}"/>
+                                                <granite:data
+                                                    jcr:primaryType="nt:unstructured"
+                                                    foundation-collection-action="\{&quot;target&quot;:&quot;.cq-common-admin-sourcepages&quot;,&quot;activeSelectionCount&quot;:&quot;single&quot;,&quot;activeCondition&quot;:&quot;managepublication.action.hasReferences&quot;,&quot;action&quot;:&quot;foundation.dialog&quot;,&quot;data&quot;:{&quot;src&quot;:&quot;/mnt/overlay/cq/gui/content/common/managepublicationwizard/referencesdialog.html{+item}?isxf=true&quot;},&quot;relScope&quot;:&quot;collection&quot;}"/>
+                                            </referencesxf>
+                                        </primary>
+                                        <secondary jcr:primaryType="nt:unstructured">
+                                            <collectionstatus
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="cq/gui/components/common/admin/startbulkworkflows/collectionstatus"
+                                                targetCollection=".cq-common-admin-sourcepages"/>
+                                        </secondary>
+                                    </default>
+                                    <list
+                                        granite:rel="cq-common-admin-sourcepages"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/table"
+                                        layoutId="table"
+                                        modeGroup="cq-common-admin-sourcepages"
+                                        selectionCount="multiple"
+                                        selectionMode="row">
+                                        <columns jcr:primaryType="nt:unstructured">
+                                            <select
+                                                granite:class="cq-common-admin-sourcepages-select"
+                                                jcr:primaryType="nt:unstructured"
+                                                select="{Boolean}true"/>
+                                            <title
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="Title"
+                                                class="header-item-page-title"
+                                                sortable="{Boolean}true"/>
+                                            <modified
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="Modified"
+                                                class="header-item-modified"
+                                                sortable="{Boolean}true"
+                                                sortType="date"/>
+                                            <published
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="Published"
+                                                class="header-item-published"
+                                                sortable="{Boolean}true"
+                                                sortType="date"/>
+                                            <previewed
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="previewed"
+                                                class="header-item-previewed"
+                                                sortable="{Boolean}true"
+                                                sortType="date"/>
+                                            <references
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="References"
+                                                name="column-refrences"
+                                                sortable="{Boolean}true"/>
+                                        </columns>
+                                    </list>
+                                </items>
+                                <parentConfig jcr:primaryType="nt:unstructured">
+                                    <next
+                                        granite:class="foundation-wizard-control"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/button"
+                                        text="Next"
+                                        variant="primary">
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            foundation-wizard-control-action="next"/>
+                                    </next>
+                                </parentConfig>
+                            </scope>
+                            <workflows
+                                granite:class="cq-sites-managepublication-step-workflows"
+                                granite:rel="cq-common-admin-publication-workflows"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Workflows"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                hidden="{Boolean}true"
+                                maximized="{Boolean}true">
+                                <granite:data
+                                    jcr:primaryType="nt:unstructured"
+                                    foundation-validation-ui="none"/>
+                                <items jcr:primaryType="nt:unstructured">
+                                    <fixedColumnContainer
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                        margin="{Boolean}true">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <fixedColumn
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <description
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="\0"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <commondescription
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/field"
+                                                                fieldLabel="Some of the published pages must run through specific workflows."/>
+                                                        </items>
+                                                    </description>
+                                                    <direct
+                                                        granite:class="direct-publication-info info-section"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="\0"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <directpublication
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/field"
+                                                                fieldLabel="directly published"/>
+                                                        </items>
+                                                    </direct>
+                                                    <request
+                                                        granite:class="request-publication-info info-section"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="\0"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <requestpublication
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/field"
+                                                                fieldLabel="\0"/>
+                                                            <workflowtitle
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Workflow title"
+                                                                ignoreData="{Boolean}true"
+                                                                name="requestWorkflowTitle"
+                                                                required="{Boolean}true"/>
+                                                            <keeppackage
+                                                                granite:rel="cq-sites-startbulkworkflows-keeppackage-request"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                checked="{Boolean}false"
+                                                                fieldDescription="If checked, the workflow package will have a unique name."
+                                                                text="Keep workflow package"
+                                                                value="true"/>
+                                                            <packagetitle
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                disabled="{Boolean}true"
+                                                                fieldLabel="Package title"
+                                                                ignoreData="{Boolean}true"
+                                                                name="requestPackageTitle"
+                                                                required="{Boolean}true"/>
+                                                        </items>
+                                                    </request>
+                                                    <schedule
+                                                        granite:class="schedule-publication-info info-section"
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="\0"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <schedulepublication
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/field"
+                                                                fieldLabel="\0"/>
+                                                            <workflowtitle
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                fieldLabel="Workflow title"
+                                                                ignoreData="{Boolean}true"
+                                                                name="scheduleWorkflowTitle"
+                                                                required="{Boolean}true"/>
+                                                            <keeppackage
+                                                                granite:rel="cq-sites-startbulkworkflows-keeppackage-schedule"
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                checked="{Boolean}false"
+                                                                fieldDescription="If checked, the workflow package will have a unique name."
+                                                                text="Keep workflow package"
+                                                                value="true"/>
+                                                            <packagetitle
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                disabled="{Boolean}true"
+                                                                fieldLabel="Package title"
+                                                                ignoreData="{Boolean}true"
+                                                                name="schedulePackageTitle"
+                                                                required="{Boolean}true"/>
+                                                        </items>
+                                                    </schedule>
+                                                </items>
+                                            </fixedColumn>
+                                        </items>
+                                    </fixedColumnContainer>
+                                </items>
+                                <parentConfig jcr:primaryType="nt:unstructured">
+                                    <next
+                                        granite:class="foundation-wizard-control"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/button"
+                                        text="Publish"
+                                        type="submit"
+                                        variant="primary">
+                                        <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            foundation-wizard-control-action="next"/>
+                                    </next>
+                                </parentConfig>
+                            </workflows>
+                        </items>
+                    </wizard>
+                </items>
+            </form>
+        </items>
+    </body>
+</jcr:root>

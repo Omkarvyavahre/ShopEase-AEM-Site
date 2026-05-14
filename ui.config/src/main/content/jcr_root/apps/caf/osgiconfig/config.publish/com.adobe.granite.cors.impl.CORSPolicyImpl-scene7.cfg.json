@@ -1,0 +1,24 @@
+{
+      "alloworigin": "",
+      "alloworiginregexp": [
+            "http://.*\\.scene7\\.com"
+      ],
+      "allowedpaths": [
+            ".*"
+      ],
+      "maxage": 1800,
+      "supportedheaders": [
+            "Origin",
+            "Accept",
+            "X-Requested-With",
+            "Content-Type",
+            "Access-Control-Request-Method",
+            "Access-Control-Request-Headers"
+      ],
+      "supportedmethods": [
+            "GET",
+            "POST",
+            "HEAD"
+      ],
+      "supportscredentials": true
+}

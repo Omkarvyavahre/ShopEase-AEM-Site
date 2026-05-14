@@ -1,0 +1,109 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.content.announcement', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.announcementModel="com.nbc.ubd.caf.core.models.AnnouncementModel"
+/>
+
+<div data-panelcontainer="accordion"
+     class="cmp-accordion"
+     id="${announcementModel.id}"
+     data-cmp-is="accordion">
+
+  <sly data-sly-test.hashMap="${announcementModel.annoucementMap}">
+    <sly data-sly-set.panelIdsMap="${announcementModel.panelIdsMap}"></sly>
+    <sly data-sly-list.keyName="${hashMap}">
+
+      <div class="cmp-accordion__item"
+           data-cmp-hook-accordion="item"
+           id="${panelIdsMap[keyName]}">
+
+        <h3 data-sly-element="${accordion.headingElement @ context='elementName'}"
+            class="cmp-accordion__header">
+
+          <button id="${panelIdsMap[keyName]}-button"
+                  class="cmp-accordion__button ${announcementModel.className}"
+                  type="button"
+                  aria-controls="${panelIdsMap[keyName]}-panel"
+                  data-cmp-hook-accordion="button">
+
+            <sly data-sly-test="${announcementModel.displaymode != 'rightrail'}">
+              <span class="cmp-accordion__title">${keyName}</span>
+              <span class="accordion-icon">
+              <span class="accordion-icon--plus">
+                <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                        fill="#fff"
+                >
+                  <path
+                          d="M460-460H240v-40h220v-220h40v220h220v40H500v220h-40v-220Z"
+                  />
+                </svg>
+              </span>
+              <span class="accordion-icon--minus">
+                <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                        fill="#fff"
+                >
+                  <path d="M240-460v-40h480v40H240Z" />
+                </svg>
+              </span>
+            </span>
+            </sly>
+
+            <sly data-sly-test="${announcementModel.displaymode == 'rightrail'}">
+              <a class="item cmp-menu__item title">${keyName}</a>
+              <span class="accordion-icon">
+              <span class="accordion-icon--plus">
+                <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                        fill="#fff"
+                >
+                  <path
+                          d="M460-460H240v-40h220v-220h40v220h220v40H500v220h-40v-220Z"
+                  />
+                </svg>
+              </span>
+              <span class="accordion-icon--minus">
+                <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                        fill="#fff"
+                >
+                  <path d="M240-460v-40h480v40H240Z" />
+                </svg>
+              </span>
+            </span>
+            </sly>
+          </button>
+        </h3>
+
+        <div class="cmp-accordion__panel cmp-accordion__panel--hidden"
+             data-cmp-hook-accordion="panel"
+             id="${panelIdsMap[keyName]}-panel"
+             role="region"
+             aria-labelledby="${panelIdsMap[keyName]}-button">
+
+          ${hashMap[keyName] @context='unsafe'}
+
+        </div>
+
+      </div>
+
+    </sly>
+  </sly>
+</div>

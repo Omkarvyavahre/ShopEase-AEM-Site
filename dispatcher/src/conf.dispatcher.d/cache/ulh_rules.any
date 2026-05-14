@@ -1,0 +1,18 @@
+# Don't cache pages by default, to avoid watermarking cache
+/0300 {
+    /glob "/content/nbcu-pe-licensees/*"
+    /type "deny"
+}
+
+# Specific pages to cache
+/0301 {
+    /glob "/content/nbcu-pe-licensees/login.html"
+    /type "allow"
+}
+
+# Specific pages to cache
+/0302 {
+    /glob "/content/nbcu-pe-licensees/register.html"
+    /type "allow"
+}
+

@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Sling Jobs - Azure Update Assets Metadata",
+  "queue.topics": [
+    "com/caf/core/jobs/updateAssetsMetadataInAzureTopic"
+  ],
+  "queue.type": "$[env:QUEUE_AZURE_UPDATE_ASSETS_METADATA;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

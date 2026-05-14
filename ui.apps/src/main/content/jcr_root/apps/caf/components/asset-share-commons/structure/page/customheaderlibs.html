@@ -1,0 +1,26 @@
+
+<sly
+        data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+        data-sly-set.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"/>
+
+<!--/*
+    Custom meta tags for Asset Share Site
+*/-->
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--/*
+    Custom Headerlibs for CAF
+*/-->
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.base,caf.search.results', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+
+<!--/* Only load AEM ContextHub if the path has been configured */-->
+<sly data-sly-test="${config.contextHubEnabled}"
+     data-sly-resource="${'contexthub' @ resourceType='granite/contexthub/components/contexthub'}"></sly>
+
+<!-- provide opportunity to override CSS, for demo and emergency purposes only -->
+<link rel="stylesheet" href="/content/dam/system/css/overrides.css" />

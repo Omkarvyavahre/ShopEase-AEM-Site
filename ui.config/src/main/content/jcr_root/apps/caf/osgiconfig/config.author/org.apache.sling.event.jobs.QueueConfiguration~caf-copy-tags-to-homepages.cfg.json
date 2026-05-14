@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Copy Tags To HomePages - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/copy-tags-to-homepages"
+  ],
+  "queue.type": "$[env:QUEUE_COPY_TAGS_TO_HOMEPAGES;default=ORDERED]",
+  "queue.maxparallel": 1,
+  "queue.keepJobs": false
+}

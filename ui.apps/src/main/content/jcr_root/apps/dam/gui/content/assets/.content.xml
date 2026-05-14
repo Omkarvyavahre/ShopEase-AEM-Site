@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        jcr:mixinTypes="[sling:VanityPath]"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="AEM Assets | Files"
+        sling:resourceType="granite/ui/components/shell/collectionpage"
+        sling:vanityOrder="{Long}291"
+        sling:vanityPath="/assets"
+        consoleId="cq-assets-files-files"
+        contentPath="${requestPathInfo.suffix}"
+        currentView="${state[&quot;shell.collectionpage.layoutId&quot;].string}"
+        modeGroup="cq-damadmin-admin-childpages"
+        omnisearchLocationPath="/libs/granite/omnisearch/content/metadata/asset"
+        pageURITemplate="/assets.html{+id}"
+        targetCollection=".cq-damadmin-admin-childpages">
+        <mimeTypeLookup jcr:primaryType="nt:unstructured">
+            <Multimedia
+                jcr:description="MULTIMEDIA"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Multimedia"
+                mimetypes="AAC,MIDI,3GP,M4A,OGA,OGG,RA,WMA,DVI,M4V,OGV,WMV,SWF,FLA,AIF,MXF"/>
+            <Video
+                    jcr:description="VIDEO"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="Video"
+                    mimetypes="MPG,FLV,MOV,MP4,AVI,M4V"/>
+            <Font
+                    jcr:description="FONT"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="Font"
+                    mimetypes="OTF,TTC,TTF,WOFF,WOFF2"/>
+        </mimeTypeLookup>
+    </jcr:content>
+</jcr:root>

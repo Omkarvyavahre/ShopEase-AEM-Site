@@ -1,0 +1,892 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          jcr:primaryType="sling:Folder"
+          jcr:title="parks-schema-folders">
+    <jcr:content jcr:primaryType="nt:unstructured"/>
+    <items jcr:primaryType="nt:unstructured">
+        <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                size="L">
+            <items jcr:primaryType="nt:unstructured">
+                <tab1
+                        granite:rel="aem-assets-metadata-form-tab"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Parks Metadata Default Values"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        listOrder="0">
+                    <granite:data
+                            jcr:primaryType="nt:unstructured"
+                            tabid="d0cb6836-464e-491f-aaf8-4490b99389f3"/>
+                    <items jcr:primaryType="nt:unstructured">
+                        <col1
+                                granite:rel="aem-assets-metadata-form-column"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                listOrder="0">
+                            <items jcr:primaryType="nt:unstructured">
+                                <section-propagate-caf-tags
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Propagation (this tab only)"
+                                        resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </section-propagate-caf-tags>
+                                <caf-propagate-caf-tags
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/foundation/form/checkbox"
+                                        text="Propagate starred metadata from this Parks Metadata Default Values tab to all child folders and assets? Use with caution. See tootip."
+                                        name="./jcr:content/metadata/caf:propagate-caf-tags"
+                                        value="true"
+                                        uncheckedValue="false"
+                                        checked="{Boolean}false"
+                                        fieldDescription="1 star = overwrite. 2 stars = append. This may take a long amount of time to complete. Child folders and assets will not be automatically published. Wait for completion before publishing children."
+                                        ignoreData="{Boolean}true"
+                                        showEmptyInReadOnly="{Boolean}true"
+                                        tooltipPosition="top"
+                                        cq:showOnCreate="{Boolean}true"
+                                        wrapperClass="caf-field-propagate">
+                                </caf-propagate-caf-tags>
+                                <section-parks-tags
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Parks Tags"
+                                        resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </section-parks-tags>
+                                <caf-assettype
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Asset Category / Type / Subtype **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:assettype"
+                                        rootPath="/content/cq:tags/caf-tags/asset-type"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:assettype"
+                                            visibilityCascading="default"/>
+                                </caf-assettype>
+                                <caf-park
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Park **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:park"
+                                        rootPath="/content/cq:tags/caf-tags/park"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:park"
+                                            visibilityCascading="default"/>
+                                </caf-park>
+                                <caf-hotel
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Hotel **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:hotel"
+                                        rootPath="/content/cq:tags/caf-tags/hotel"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:hotel"
+                                            visibilityCascading="default"/>
+                                </caf-hotel>
+                                <caf-resort
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Resort **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:resort"
+                                        rootPath="/content/cq:tags/caf-tags/resort"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:resort"
+                                            visibilityCascading="default"/>
+                                </caf-resort>
+                                <caf-studio
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Studio **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:studio"
+                                        rootPath="/content/cq:tags/caf-tags/studio"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:studio"
+                                            visibilityCascading="default"/>
+                                </caf-studio>
+                                <caf-ip-family
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="IP Family **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:ip-family"
+                                        rootPath="/content/cq:tags/caf-tags/ip-family"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:ip-family"
+                                            visibilityCascading="default"/>
+                                </caf-ip-family>
+                                <caf-property
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Property **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:property"
+                                        rootPath="/content/cq:tags/caf-tags/property"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:property"
+                                            visibilityCascading="default"/>
+                                </caf-property>
+                                <caf-character
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Character **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:character"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield"
+                                        rootPath="/content/cq:tags/caf-tags/character">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:character"
+                                            visibilityCascading="default"/>
+                                </caf-character>
+                                <caf-talent
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Talent **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:talent"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield"
+                                        rootPath="/content/cq:tags/caf-tags/talent">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:talent"
+                                            visibilityCascading="default"/>
+                                </caf-talent>
+                                <caf-eventtype
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Event Type **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:eventtype"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield"
+                                        rootPath="/content/cq:tags/caf-tags/event-types">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:eventtype"
+                                            visibilityCascading="default"/>
+                                </caf-eventtype>
+                                <caf-events
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Events **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:events"
+                                        rootPath="/content/cq:tags/caf-tags/events"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:events"
+                                            visibilityCascading="default"/>
+                                </caf-events>
+                                <caf-year
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Year **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:year"
+                                        rootPath="/content/cq:tags/caf-tags/year"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:year"
+                                            visibilityCascading="default"/>
+                                </caf-year>
+                            </items>
+                        </col1>
+                        <col2
+                                granite:rel="aem-assets-metadata-form-column"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                f-assetstate-DefaultValue="1"
+                                listOrder="1">
+                            <items jcr:primaryType="nt:unstructured">
+                                <caf-assetstate
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select Option"
+                                        fieldLabel="Asset State (new assets only)"
+                                        name="./jcr:content/metadata/caf:assetState"
+                                        rootPath="/content/cq:tags/caf-tags/assetState"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:assetState"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <standard
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="Standard"
+                                                value="standard"/>
+                                        <suspend
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Suspend"
+                                                value="suspend"/>
+                                        <archive
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Archive"
+                                                value="archive"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-assetstate>
+                                <caf-related-assets-search-phrase
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Related Assets *"
+                                        name="./jcr:content/metadata/caf:related-guide"
+                                        resourceType="granite/ui/components/coral/foundation/form/textfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:related-guide"
+                                            metaType="text"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                </caf-related-assets-search-phrase>
+                                <caf-restrictions
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Restrictions **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:restrictions"
+                                        rootPath="/content/cq:tags/caf-tags/restrictions"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:restrictions"
+                                            visibilityCascading="default"/>
+                                </caf-restrictions>
+                            </items>
+                        </col2>
+                        <col3
+                                granite:rel="aem-assets-metadata-form-column"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                listOrder="2">
+                            <items jcr:primaryType="nt:unstructured">
+                                <caf-regionscountries
+                                        cq:showOnCreate="{Boolean}true"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        cq-msm-lockable="cq:tags"
+                                        fieldLabel="Regions and Countries **"
+                                        metaType="tags"
+                                        multiple="true"
+                                        name="./jcr:content/metadata/caf:regions-countries"
+                                        rootPath="/content/cq:tags/caf-tags/regions-and-countries"
+                                        resourceType="cq/gui/components/coral/common/form/tagfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:regions-countries"
+                                            visibilityCascading="default"/>
+                                </caf-regionscountries>
+                                <cafkeywords
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Keywords **"
+                                        resourceType="granite/ui/components/coral/foundation/form/multifield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="mvtext"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <field
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            name="./jcr:content/metadata/caf:keywords">
+                                        <granite:data
+                                                jcr:primaryType="nt:unstructured"
+                                                cq-msm-lockable="./metadata/caf:keywords"/>
+                                    </field>
+                                </cafkeywords>
+                            </items>
+                        </col3>
+                    </items>
+                </tab1>
+                <tab2
+                        granite:rel="aem-assets-metadata-form-tab"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Folder-Level Permissions"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        listOrder="1">
+                    <granite:data
+                            jcr:primaryType="nt:unstructured"
+                            tabid="d0cb6836-464e-491f-aaf8-4490b99389f3"/>
+                    <items jcr:primaryType="nt:unstructured">
+                        <col1
+                                granite:rel="aem-assets-metadata-form-column"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                listOrder="0">
+                            <items jcr:primaryType="nt:unstructured">
+                                <section-browse-only
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Browse only"
+                                        resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </section-browse-only>
+                                <caf-browse-only
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/authorizable/autocomplete"
+                                        emptyText="Type User or Group Name"
+                                        forceSelection="{Boolean}true"
+                                        granite:class="add-user-add-groups"
+                                        multiple="{Boolean}true"
+                                        selector="all"
+                                        valueType="id"
+                                        serviceUserFilter="exclude"
+                                        fieldLabel="Users and Groups that can browse but not download assets in this folder and its subfolders. These Users/Groups must also be included directly or indirectly on the Permissions tab. Inherits from parent folders if blank."
+                                        name="./jcr:content/metadata/caf:rights-download-not-allowed"/>
+                                <section-browse-and-download
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Browse and download"
+                                        resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </section-browse-and-download>
+                                <caf-browse-and-download
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/authorizable/autocomplete"
+                                        emptyText="Type User or Group Name"
+                                        forceSelection="{Boolean}true"
+                                        granite:class="add-user-add-groups"
+                                        multiple="{Boolean}true"
+                                        selector="all"
+                                        valueType="id"
+                                        serviceUserFilter="exclude"
+                                        fieldLabel="Users/Groups allowed to download assets in this folder and its subfolders. Intended for adding exceptions to Browse only settings. Must also be included directly or indirectly on the Permissions tab. Inherits from parent folders if blank."
+                                        name="./jcr:content/metadata/caf:rights-download-allowed"/>
+                            </items>
+                        </col1>
+                    </items>
+                </tab2>
+                <tab3
+                        granite:rel="aem-assets-metadata-form-tab"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Watermarking Profile"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        listOrder="2">
+                    <granite:data
+                            jcr:primaryType="nt:unstructured"
+                            tabid="1510ef15-9e0f-4f55-9b15-021b3ddeaa9f"/>
+                    <items jcr:primaryType="nt:unstructured">
+                        <col1
+                                granite:rel="aem-assets-metadata-form-column"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                f-watermark-imagelevel-DefaultValue="1"
+                                f-watermark-pagelevel-DefaultValue="1"
+                                listOrder="0"
+                                oice-options="on">
+                            <items jcr:primaryType="nt:unstructured">
+                                <section-propagate-watermarking
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Propagation (this tab only)"
+                                        resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </section-propagate-watermarking>
+                                <caf-propagate-watermarking
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/foundation/form/checkbox"
+                                        text="Propagate starred metadata from this Watermarking Profile tab to all child folders and assets? Use with caution. See tootip."
+                                        name="./jcr:content/metadata/caf:propagate-watermarking-profile"
+                                        value="true"
+                                        uncheckedValue="false"
+                                        checked="{Boolean}false"
+                                        fieldDescription="1 star = overwrite. 2 stars = append. This may take a long amount of time to complete. Child folders and assets will not be automatically published. Wait for completion before publishing children."
+                                        ignoreData="{Boolean}true"
+                                        showEmptyInReadOnly="{Boolean}true"
+                                        tooltipPosition="top"
+                                        cq:showOnCreate="{Boolean}true"
+                                        wrapperClass="caf-field-propagate">
+                                </caf-propagate-watermarking>
+                                <section-caf-watermark-section-rights
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Watermarking Rights"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </section-caf-watermark-section-rights>
+                                <caf-watermark-groups-requiring-watermark
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/authorizable/autocomplete"
+                                        emptyText="Type User or Group Name"
+                                        forceSelection="{Boolean}true"
+                                        granite:class="add-user-add-groups"
+                                        multiple="{Boolean}true"
+                                        selector="all"
+                                        valueType="id"
+                                        serviceUserFilter="exclude"
+                                        name="./jcr:content/metadata/caf:rights-watermark-required"
+                                        fieldLabel="Require Watermark. Users and Groups that require a watermark on child assets. Inherits from parent folders."/>
+                                <caf-watermark-groups-not-requiring-watermark
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/authorizable/autocomplete"
+                                        emptyText="Type User or Group Name"
+                                        forceSelection="{Boolean}true"
+                                        granite:class="add-user-add-groups"
+                                        multiple="{Boolean}true"
+                                        selector="all"
+                                        valueType="id"
+                                        serviceUserFilter="exclude"
+                                        name="./jcr:content/metadata/caf:rights-watermark-notrequired"
+                                        fieldLabel="Never Watermark. Users and Groups that explicitly do not require a watermark on child assets. Overrides the Require Watermark field above if a user or group is in both. Inherits from parent folders"/>
+                                <caf-watermark-section-pagelevel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Page-Level Watermarks"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </caf-watermark-section-pagelevel>
+                                <caf-watermark-pagelevel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select Option"
+                                        fieldLabel="Add page-level watermarks? *"
+                                        name="./jcr:content/metadata/caf:watermark-pagelevel"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:watermark-pagelevel"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <caf-watermark-pagelevel-options-inherited
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="Inherited"
+                                                value="inherited"/>
+                                        <caf-watermark-pagelevel-options-yes
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Yes"
+                                                value="yes"/>
+                                        <caf-watermark-pagelevel-options-no
+                                                jcr:primaryType="nt:unstructured"
+                                                text="No"
+                                                value="no"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-watermark-pagelevel>
+                                <caf-watermark-pagelevel-pagenumbers
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldDescription="No space after commas"
+                                        fieldLabel="Comma-delimited list of page numbers to apply watermarks to. Leave blank to watermark all pages."
+                                        name="./jcr:content/metadata/caf:watermark-pagelevel-pagenumbers"
+                                        resourceType="granite/ui/components/coral/foundation/form/textfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cascadeVisibilityFrom="./jcr:content/metadata/caf:watermark-pagelevel"
+                                            cascadeVisibilityValueSet="yes"
+                                            cq-msm-lockable="./metadata/caf:watermark-pagelevel-pagenumbers"
+                                            metaType="text"
+                                            requiredCascading="ruleBased"
+                                            visibilityCascading="ruleBased"/>
+                                </caf-watermark-pagelevel-pagenumbers>
+                                <caf-watermark-section-imagelevel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Image/Video-Level Watermarks"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </caf-watermark-section-imagelevel>
+                                <caf-watermark-imagelevel
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select Option"
+                                        fieldLabel="Add watermarks to inline images and videos? *"
+                                        name="./jcr:content/metadata/caf:watermark-imagelevel"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:watermark-imagelevel"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <caf-watermark-imagelevel-options-inherited
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="Inherited"
+                                                value="inherited"/>
+                                        <caf-watermark-imagelevel-options-yes
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Yes"
+                                                value="yes"/>
+                                        <caf-watermark-imagelevel-options-no
+                                                jcr:primaryType="nt:unstructured"
+                                                text="No"
+                                                value="no"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-watermark-imagelevel>
+                                <caf-watermark-imagelevel-filetypes
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select file types"
+                                        fieldLabel="Image and video file types to watermark *"
+                                        name="./jcr:content/metadata/caf:watermark-imagelevel-filetypes"
+                                        multiple="{Boolean}true"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cascadeVisibilityFrom="./jcr:content/metadata/caf:watermark-imagelevel"
+                                            cascadeVisibilityValueSet="yes"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:watermark-imagelevel-filetypes"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="ruleBased"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <caf-watermark-imagelevel-filetypes-options-avi
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="avi"
+                                                value="avi"/>
+                                        <caf-watermark-imagelevel-filetypes-options-bmp
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="bmp"
+                                                value="bmp"/>
+                                        <caf-watermark-imagelevel-filetypes-options-flv
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="flv"
+                                                value="flv"/>
+                                        <caf-watermark-imagelevel-filetypes-options-gif
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="gif"
+                                                value="gif"/>
+                                        <caf-watermark-imagelevel-filetypes-options-jpg
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="jpg/jpeg"
+                                                value="jpg"/>
+                                        <caf-watermark-imagelevel-filetypes-options-m4v-mov
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="m4v/mov"
+                                                value="m4v"/>
+                                        <caf-watermark-imagelevel-filetypes-options-mp4
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="mp4"
+                                                value="mp4"/>
+                                        <caf-watermark-imagelevel-filetypes-options-mpg
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="mpg/mpeg"
+                                                value="mpg"/>
+                                        <caf-watermark-imagelevel-filetypes-options-png
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="png"
+                                                value="png"/>
+                                        <caf-watermark-imagelevel-filetypes-options-tif
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="tif/tiff"
+                                                value="tif"/>
+                                        <caf-watermark-imagelevel-filetypes-options-wmv
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="wmv"
+                                                value="wmv"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-watermark-imagelevel-filetypes>
+                                <caf-watermark-imagelevel-pagenumbers
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldDescription="No space after commas"
+                                        fieldLabel="Comma-delimited list of page numbers to apply watermarks to, within images/videos. Leave blank to watermark selected image/video file types on all pages."
+                                        name="./jcr:content/metadata/caf:watermark-imagelevel-pagenumbers"
+                                        resourceType="granite/ui/components/coral/foundation/form/textfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cascadeVisibilityFrom="./jcr:content/metadata/caf:watermark-imagelevel"
+                                            cascadeVisibilityValueSet="yes"
+                                            cq-msm-lockable="./metadata/caf:watermark-imagelevel-pagenumbers"
+                                            metaType="text"
+                                            requiredCascading="ruleBased"
+                                            visibilityCascading="ruleBased"/>
+                                </caf-watermark-imagelevel-pagenumbers>
+                                <caf-watermark-section-formatting
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldLabel="Watermark Formatting"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/sectionfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            metaType="section"/>
+                                </caf-watermark-section-formatting>
+                                <caf-watermark-formatting-text
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        fieldDescription="This text will be used as the watermark instead of the  email address. Set as 'no-watermark' without the quotes to force this asset through the Azure download email flow, with no watermark applied. Leave blank to use the user's email address. Set as 'no-watermark' without the quotes to force this asset through the Azure download email flow, with no watermark applied."
+                                        fieldLabel="Custom Static Watermark Text Override *"
+                                        name="./jcr:content/metadata/caf:watermark-formatting-text"
+                                        resourceType="granite/ui/components/coral/foundation/form/textfield">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            cq-msm-lockable="./metadata/caf:watermark-formatting-text"
+                                            metaType="text"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                </caf-watermark-formatting-text>
+                                <caf-watermark-formatting-style
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select Option"
+                                        fieldLabel="Position *"
+                                        name="./jcr:content/metadata/caf:watermark-formatting-style"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:watermark-formatting-style"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <caf-watermark-formatting-style-options-centered
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="Centered"
+                                                value="centered"/>
+                                        <caf-watermark-formatting-style-options-top-left
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Top Left"
+                                                value="top-left"/>
+                                        <caf-watermark-formatting-style-options-top-right
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Top Right"
+                                                value="top-right"/>
+                                        <caf-watermark-formatting-style-options-bottom-left
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Bottom Left"
+                                                value="bottom-left"/>
+                                        <caf-watermark-formatting-style-options-bottom-right
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Bottom Right"
+                                                value="bottom-right"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-watermark-formatting-style>
+                                <caf-watermark-formatting-weight
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select Option"
+                                        fieldLabel="Weight *"
+                                        name="./jcr:content/metadata/caf:watermark-formatting-weight"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:watermark-formatting-weight"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <caf-watermark-formatting-weight-options-light
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="Light"
+                                                value="light"/>
+                                        <caf-watermark-formatting-weight-options-medium
+                                                jcr:primaryType="nt:unstructured"
+                                                selected="{Boolean}true"
+                                                text="Standard"
+                                                value="medium"/>
+                                        <caf-watermark-formatting-weight-options-heavy
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Heavy"
+                                                value="heavy"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-watermark-formatting-weight>
+                                <caf-watermark-formatting-font-style
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                        emptyText="Select Option"
+                                        fieldLabel="Font Style *"
+                                        name="./jcr:content/metadata/caf:watermark-formatting-font-style"
+                                        resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/formfields/v2/metadataselect">
+                                    <granite:data
+                                            jcr:primaryType="nt:unstructured"
+                                            choicesCascading="default"
+                                            cq-msm-lockable="./metadata/caf:watermark-formatting-font-style"
+                                            metaType="dropdown"
+                                            requiredCascading="default"
+                                            visibilityCascading="default"/>
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <caf-watermark-formatting-font-style-options-open
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Open"
+                                                value="open"/>
+                                        <caf-watermark-formatting-font-style-options-closed
+                                                jcr:primaryType="nt:unstructured"
+                                                text="Closed"
+                                                value="closed"/>
+                                    </items>
+                                    <cascadeitems
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/folderschemaforms/formbuilder/cascadeitems"/>
+                                </caf-watermark-formatting-font-style>
+                            </items>
+                        </col1>
+                    </items>
+                </tab3>
+                <tab4
+                        granite:rel="aem-assets-metadata-form-tab"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Home Page Options"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        listOrder="3">
+                    <granite:data
+                            jcr:primaryType="nt:unstructured"
+                            tabid="1510ef15-9e0f-4f55-9b15-021b3dddaa9f"/>
+                    <items jcr:primaryType="nt:unstructured">
+                        <col1
+                                granite:rel="aem-assets-metadata-form-column"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                listOrder="0"
+                                oice-options="on">
+                            <items jcr:primaryType="nt:unstructured">
+                                <caf-show-on-homepage
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/foundation/form/checkbox"
+                                        text="Include on the Home Page"
+                                        name="./jcr:content/metadata/caf:show-on-homepage"
+                                        value="true">
+                                </caf-show-on-homepage>
+                                <caf-show-on-homepage-Type
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/foundation/form/hidden"
+                                        name="./jcr:content/metadata/caf:show-on-homepage@TypeHint"
+                                        value="Boolean">
+                                </caf-show-on-homepage-Type>
+                                <caf-homepage-no-ipfamily-rollup
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/foundation/form/checkbox"
+                                        text="If an IP Family tag exists on this folder, do not roll this folder up into that IP Family's tile"
+                                        name="./jcr:content/metadata/caf:homepage-no-ipfamily-rollup"
+                                        value="true">
+                                </caf-homepage-no-ipfamily-rollup>
+                                <caf-homepage-no-ipfamily-rollup-Type
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/foundation/form/hidden"
+                                        name="./jcr:content/metadata/caf:homepage-no-ipfamily-rollup@TypeHint"
+                                        value="Boolean">
+                                </caf-homepage-no-ipfamily-rollup-Type>
+                                <folder-banner-image
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use as the IP logo on property pages"
+                                        fieldLabel="IP Banner Image"
+                                        name="./jcr:content/metadata/caf:folder-banner-image"
+                                        rootPath="/content/dam/global/banners">
+                                </folder-banner-image>
+                            </items>
+                        </col1>
+                    </items>
+                </tab4>
+            </items>
+        </tabs>
+    </items>
+</jcr:root>

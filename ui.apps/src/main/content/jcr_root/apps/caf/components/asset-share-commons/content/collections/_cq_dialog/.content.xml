@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="CAF Asset Share Collection Details"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maxmized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <tab-1
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Icons"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <collection-detailspage
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        emptyText="Collection Details Page"
+                                        fieldLabel="Collection Details Page URL"
+                                        name="./collectionDetailsPageUrl"
+                                        rootPath="/content/asset-share-commons"/>
+                                    <empty-assets-message
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        emptyText="No Assets Display Message"
+                                        fieldLabel="Empty Assets Message"
+                                        name="./emptyAssetsMsg"/>
+                                    <download-collection
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        emptyText="Download Collection"
+                                        fieldLabel="Download Collection Icon"
+                                        name="./downloadIcon"
+                                        required="{Boolean}true"
+                                        rootPath="/content/dam"/>
+                                    <share-collection
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        emptyText="Share Collection"
+                                        fieldLabel="Share Collection Icon"
+                                        name="./shareIcon"
+                                        required="{Boolean}true"
+                                        rootPath="/content/dam"/>
+                                    <delete-collection
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        emptyText="Delete Collection"
+                                        fieldLabel="Delete Collection Icon"
+                                        name="./deleteIcon"
+                                        required="{Boolean}false"
+                                        rootPath="/content/dam"/>
+                                </items>
+                            </column>
+                        </items>
+                    </tab-1>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

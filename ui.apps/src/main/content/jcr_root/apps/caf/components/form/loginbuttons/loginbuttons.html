@@ -1,0 +1,62 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.content.loginbuttons', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<img src="/content/dam/public/login-background.png" class="bg">
+
+
+<form id="cafregistration">
+
+    <div class="caf-registration">
+
+        <div class="login-wrapper">
+            <div class="peacock-bg">
+                <div class="login-container">
+                    <div class="login-header">
+                        <img src="/content/dam/public/nbcu_logo.png"/>
+                    </div>
+                    <div class="login-form">
+
+                        <div class="login-column">
+                            <div id="api" class="form">
+
+                                Choose an appropriate option below to log in or register for a new account.
+                            </div>
+
+                        </div>
+                        <div class="login-oauth-section">
+                            <input id="externalButton" type="button" value="External Users (Licensees, Agents, etc)"
+                                   onclick="login_externalButtonClick()" class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+
+                        <div class="login-oauth-section">
+                            <input id="ssoButton" type="button" value="NBCU Single Sign-On"
+                                   onclick="login_ssoButtonClick()" class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+                        <div class="login-oauth-section">
+                            <input id="regButton" type="button" value="New User Registration"
+                                   onclick="login_regButtonClick()" class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div id="circle-loader"></div>
+
+                <div class="nbu-footer">
+                    © <span class="year"></span> NBCUniversal and related marks are trademarks of NBCUniversal LLC. Individual programs and
+                    marks
+                    are the property of their respective owners. All rights reserved.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+<!-- analytics data layer base -->
+<sly data-sly-resource="${'.' @ resourceType='caf/components/datalayer-base'}"></sly>

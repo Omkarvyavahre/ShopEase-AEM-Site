@@ -1,0 +1,41 @@
+#admin-tools {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1rem 48px;
+
+  .admin-tool {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 295px;
+    min-height: 176px;
+
+    .admin-tool__anchor {
+      .admin-tool__segment {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .admin-tool__icon {
+          height: 80px;
+          width: 80px;
+        }
+
+        .admin-tool__title {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+
+          svg {
+            height: 24px;
+            width: 24px;
+            margin-left: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+}

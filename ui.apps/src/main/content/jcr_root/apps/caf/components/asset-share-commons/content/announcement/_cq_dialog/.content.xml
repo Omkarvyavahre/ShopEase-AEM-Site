@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          jcr:primaryType="nt:unstructured"
+          jcr:title="Announcements Settings"
+          sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <MainHeading
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/heading"
+                            level="{Long}3"
+                            text="Settings"/>
+                    <displaymode
+                            granite:class="cmp-options--editor-type-v1"
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                            fieldDescription="Set the display mode for this component."
+                            fieldLabel="Display Mode"
+                            name="./displaymode">
+                        <items jcr:primaryType="nt:unstructured">
+                            <fullpage
+                                    jcr:primaryType="nt:unstructured"
+                                    text="Full Page"
+                                    value="fullpage"/>
+                            <rightrail
+                                    jcr:primaryType="nt:unstructured"
+                                    text="Right Rail"
+                                    value="rightrail"/>
+                        </items>
+                    </displaymode>
+                    <numannouncements
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                            fieldLabel="Number of Announcements to show (blank for all)"
+                            fieldDesciption="Leave empty to show all announcements"
+                            name="./numannouncements"/>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>

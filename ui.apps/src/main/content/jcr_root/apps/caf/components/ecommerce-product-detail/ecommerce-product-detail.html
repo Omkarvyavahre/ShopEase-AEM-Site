@@ -1,0 +1,69 @@
+<sly data-sly-use.detail="${'com.nbc.ubd.caf.core.models.ShopEaseProductDetailModel' @ request}"/>
+<sly data-sly-use.catalog="com.nbc.ubd.caf.core.models.ShopEaseProductListModel"/>
+<sly data-sly-set.shopeaseRoot="${currentPage.name == 'shopease' ? currentPage : currentPage.parent}"/>
+<sly data-sly-set.p="${detail.product}"/>
+
+<section class="ecom-pdp se-pdp" data-sly-test="${detail.hasProduct}" aria-labelledby="ecom-pdp-title">
+    <div class="ecom-pdp__container">
+        <nav class="ecom-pdp__breadcrumb" aria-label="Breadcrumb">
+            <a href="${shopeaseRoot.path}.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="${shopeaseRoot.path}.html#productsSection">Shop</a>
+            <span aria-hidden="true">/</span>
+            <span class="ecom-pdp__breadcrumb-current">${p.name}</span>
+        </nav>
+        <div class="ecom-pdp__layout">
+            <div class="ecom-pdp__media">
+                <div class="ecom-pdp__media-inner">
+                    <img class="ecom-pdp__image" src="${p.imageUrl @ context='uri'}" alt="${p.name}" loading="lazy"/>
+                </div>
+            </div>
+            <div class="ecom-pdp__info">
+                <p class="ecom-pdp__category se-category">${p.categoryLabel}</p>
+                <h1 class="ecom-pdp__title" id="ecom-pdp-title">${p.name}</h1>
+                <p class="ecom-pdp__rating se-rating">Rating: ${p.rating}</p>
+                <div class="ecom-pdp__pricing">
+                    <span class="se-discount-badge" data-sly-test="${p.onSale}">${p.discountPercent}% OFF</span>
+                    <p class="ecom-pdp__price se-original-price" data-sly-test="${p.onSale}">$${p.listPriceLabel}</p>
+                    <p class="ecom-pdp__price se-price">$${p.salePriceLabel}</p>
+                </div>
+                <p class="ecom-pdp__copy">
+                    Built with the same quality shoppers expect from ShopEase—fast delivery, easy returns, and responsive support.
+                </p>
+                <div class="ecom-pdp__actions">
+                    <button class="se-add-cart ecom-pdp__cta" type="button"
+                            data-category="${p.category}"
+                            data-name="${p.name}"
+                            data-price="${p.listPrice}"
+                            data-discount="${p.discountPercent}">Add to Cart</button>
+                    <a class="ecom-pdp__secondary" href="${shopeaseRoot.path}.html#productsSection">View more products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ecom-pdp ecom-pdp--empty se-pdp" data-sly-test="${!detail.hasProduct}">
+    <div class="ecom-pdp__container ecom-pdp__container--narrow">
+        <div class="ecom-pdp__empty">
+            <h1 class="ecom-pdp__title">Product details</h1>
+            <p data-sly-test="${detail.requestedSlug}">
+                We could not find a product for <strong>${detail.requestedSlug}</strong>. Pick an item from the catalog or try another link.
+            </p>
+            <p data-sly-test="${!detail.requestedSlug}">
+                Choose a product from the shop to see specifications, pricing, and delivery details.
+            </p>
+            <div class="ecom-pdp__empty-actions">
+                <a class="ecom-pdp__cta-link" href="${shopeaseRoot.path}.html#productsSection">Browse trending products</a>
+            </div>
+            <div class="ecom-pdp__suggestions">
+                <h2>Popular picks</h2>
+                <ul>
+                    <li data-sly-repeat="${catalog.products}" data-sly-test="${itemList.index < 4}">
+                        <a href="${shopeaseRoot.path}/product-details.html?product=${item.slug}">${item.name}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

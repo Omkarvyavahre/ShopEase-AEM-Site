@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Ensure CAF Default Group Sling Jobs - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/ensure-caf-default-group"
+  ],
+  "queue.type": "$[env:QUEUE_ENSURE_CAF_DEFAULT_GROUP;default=ORDERED]",
+  "queue.maxparallel": 1,
+  "queue.keepJobs": false
+}

@@ -1,0 +1,7 @@
+{
+  "do.renditions": "$[env:ENABLE_EXTERNAL_RENDITIONS;default=true]",
+  "renditions.settings": [
+    "1280:1280:tif|tiff:images/jpeg:jpeg"
+  ],
+  "azure.url": "$[env:AZURE_WATERMARKING_HOST;default=https://caf-watermarking-api-dev.azurewebsites.net]/api/RequestRendition"
+}

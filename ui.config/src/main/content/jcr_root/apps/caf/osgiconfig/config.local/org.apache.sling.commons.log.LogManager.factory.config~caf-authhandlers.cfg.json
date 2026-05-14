@@ -1,0 +1,8 @@
+{
+  "org.apache.sling.commons.log.level": "WARN",
+  "org.apache.sling.commons.log.names": [
+    "com.adobe.granite.auth.saml",
+    "com.adobe.granite.auth.oauth.impl.BearerAuthenticationHandler",
+    "com.adobe.granite.auth.oauth.impl.OAuthAuthenticationHandler"
+  ]
+}

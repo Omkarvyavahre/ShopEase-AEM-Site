@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:primaryType="cq:Component"
+    jcr:title="CAF - File Upload"
+    sling:resourceSuperType="core/wcm/components/form/fileupload/v2/fileupload"
+    componentGroup="NBC Universal CAF / UBD - Form">
+
+    <defaults jcr:primaryType="nt:unstructured"
+              name="attachments"
+              jcr:title="Attachments"
+              required="{Boolean}false"
+              sizeLimit="104857600"
+              mimeTypes="[application/pdf,image/jpeg,image/png]"/>
+</jcr:root>

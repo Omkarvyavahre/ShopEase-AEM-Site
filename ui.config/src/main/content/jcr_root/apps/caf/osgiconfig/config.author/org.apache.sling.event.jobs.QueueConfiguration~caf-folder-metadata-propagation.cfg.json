@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Folder Metadata Propagation Sling Jobs - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/metadata/folders/propagation"
+  ],
+  "queue.type": "$[env:QUEUE_FOLDER_METADATA_PROPAGATION;default=ORDERED]",
+  "queue.maxparallel": 1,
+  "queue.keepJobs": false
+}

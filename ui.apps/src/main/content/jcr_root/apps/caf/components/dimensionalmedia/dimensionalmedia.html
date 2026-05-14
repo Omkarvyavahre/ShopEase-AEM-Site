@@ -1,0 +1,36 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='cq.dam.components.scene7.dimensionalmedia,cq.dam.components.scene7.common.i18n,caf.dimensionalmedia', defer=true}">
+	${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<div data-sly-use.dmInfo="dimensionalmedia_sly.js"
+	 data-sly-test="${(dmInfo.isDMS7Enabled && !dmInfo.isDMEnabled) || dmInfo.isWCMDisabled}"
+	 data-sly-unwrap>
+	<!-- /* Viewer container when there is an asset */ -->
+	<!-- /* do not remove this non-breaking space */ -->&nbsp;
+	<div data-sly-test="${dmInfo.asset.path}" class="${dmInfo.placeholder.dropCSS} caf-watermark-large caf-watermark-3d">
+		<div id="${dmInfo.componentId}"
+			 data-current-page="${currentPage.path}"
+			 data-page-locale="${dmInfo.pageLocale}"
+			 data-asset-path="${dmInfo.asset.path}"
+			 data-asset-id="${dmInfo.asset.id}"
+			 data-asset-name="${dmInfo.asset.name}"
+			 data-asset-type="${dmInfo.asset.s7damType}"
+			 data-viewer-type="${dmInfo.asset.viewerType}"
+			 data-imageserver="${dmInfo.asset.imageserver}"
+			 data-viewer-path="${dmInfo.asset.viewerPath}"
+			 data-jcrpath="${dmInfo.jcrPath}"
+			 data-contenturl="${dmInfo.asset.contenturl}"
+			 data-config="${dmInfo.asset.config}"
+			 data-modelurl="${dmInfo.asset.modelUrl}"
+			 data-wcmdisabled="${dmInfo.isWCMDisabled}"
+			 class="s7dm-dimensional-media">
+		</div>
+	</div>
+	<!-- /* Placeholder when there is no content */ -->
+	<div data-sly-test="${!dmInfo.asset.path}"
+		 class="${dmInfo.placeholder.css}"
+		 data-emptytext="${dmInfo.placeholder.text}"></div>
+
+</div>

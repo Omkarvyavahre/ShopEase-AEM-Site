@@ -1,0 +1,10 @@
+{
+  "queue.name": "CAF Sling Jobs - Add Rendition",
+  "queue.topics": [
+    "com/caf/core/jobs/addrendition"
+  ],
+  "queue.type": "$[env:QUEUE_ADD_RENDITION;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.retries": 1,
+  "queue.keepJobs": true
+}

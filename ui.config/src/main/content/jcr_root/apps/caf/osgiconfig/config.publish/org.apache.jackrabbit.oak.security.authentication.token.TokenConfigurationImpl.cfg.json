@@ -1,0 +1,4 @@
+{
+  "tokenExpiration": "3600000",
+  "tokenRefresh": true
+}

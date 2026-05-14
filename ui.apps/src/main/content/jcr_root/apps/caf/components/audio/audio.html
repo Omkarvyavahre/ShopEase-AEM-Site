@@ -1,0 +1,13 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.components.audio', async=true}">
+     ${clientlibs.cssIncludes @ context="unsafe"}
+</sly>
+
+<div class="cmp-audioplayer caf-audioplayer"
+     data-sly-use.audioPlayer="com.nbc.ubd.caf.core.models.AudioComponentModel">
+
+     <audio controls controlsList="nodownload">
+          <source src="${audioPlayer.path}" type="${audioPlayer.mimeType}">
+     </audio>
+
+</div>

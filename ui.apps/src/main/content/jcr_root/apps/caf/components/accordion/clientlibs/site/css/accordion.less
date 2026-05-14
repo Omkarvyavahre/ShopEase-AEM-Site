@@ -1,0 +1,85 @@
+
+.cmp-accordion__header {
+  margin: 0;
+}
+
+.cmp-accordion__button {
+  display: block;
+  width: 100%;
+
+  text-align: left;
+}
+
+.cmp-accordion__panel {
+  &--hidden {
+    display: none;
+  }
+
+  &--expanded {
+    display: block;
+  }
+}
+
+
+.cmp-accordion {
+
+  * {
+    color: var(--nbcu-color-neutral-1);
+  }
+
+  a {
+    color: var(--nbcu-color-purple-1);
+  }
+
+  .cmp-accordion__button {
+
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+    padding: 1.5rem 0;
+    text-align: left;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .accordion-icon {
+      .accordion-icon--minus {
+        display: none;
+      }
+
+      &.accordion-icon-close {
+        .accordion-icon--plus {
+          display: none;
+        }
+
+        .accordion-icon--minus {
+          display: block;
+        }
+      }
+    }
+
+    .accordion-icon {
+      font-size: 20px;
+      transform: scale(1, -1);
+    }
+
+    .accordion-icon-close {
+      transform: scale(1, 1);
+    }
+
+    .cmp-accordion__panel--expanded,
+    .accordion:hover {
+      background-color: transparent;
+    }
+
+  }
+
+  .cmp-accordion__panel {
+    padding: 0 16px;
+    overflow: hidden;
+    margin-top: 8px;
+    margin-bottom: 20px;
+  }
+}

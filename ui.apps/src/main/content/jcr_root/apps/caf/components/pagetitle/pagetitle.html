@@ -1,0 +1,8 @@
+<sly data-sly-use.pageTitleModel="com.nbc.ubd.caf.core.models.PageTitleModel"/>
+
+<div
+  class="cmp-pagetitle ${properties['cssClassName']}"
+  data-cmp-is="pagetitle"
+>
+  ${pageTitleModel.pageTitle @ i18n}
+</div>

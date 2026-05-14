@@ -1,0 +1,151 @@
+.user-preferences {
+  display: none;
+  width: 450px;
+  padding: 5px 14px 14px;
+  margin-left: 25px;
+}
+
+.user-preferences label.user-preference-label {
+  margin-left: 5px;
+}
+
+.user-preferences .option {
+  display: flex; /* Use flexbox for easier alignment */
+  align-items: center; /* Align items vertically */
+  margin-bottom: 12px;
+}
+
+.user-preferences .theme-preference .first {
+  margin-top: 9px;
+}
+
+.user-preferences .theme-preference-radio {
+  width: auto;
+  margin-right: 5px;
+}
+
+.user-preferences .header {
+  padding: 3px 10px 3px;
+  margin: -5px -14px 15px;
+  background-color: rgb(64, 0, 147);
+  color: #d0d0d0;
+  border-bottom: 1px solid gray;
+}
+
+.user-preferences .tags-container {
+  display: block;
+}
+
+.user-preferences .input {
+  margin-bottom: 15px;
+}
+
+.user-preferences input {
+  outline-color: rgb(224, 224, 224);
+  width: 400px;
+}
+
+.user-preferences hr {
+  border: 0.5px solid gray;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.user-preferences .user-tags {
+  margin-top: 20px;
+}
+
+.user-preferences .add-more {
+  display: block;
+  margin-left: 10px;
+}
+
+#tags-container-show-featured-ip .add-more,
+#tags-container-show-browse-by-asset-type .add-more {
+  margin-bottom: 30px;
+}
+
+.user-preferences .submit-button {
+  float: right;
+}
+
+.user-preferences .action-buttons {
+  margin-top: 50px;
+}
+
+.user-preferences .add-more,
+.user-preferences .add-more:hover,
+.user-preferences .remove-button,
+.user-preferences .remove-button:hover {
+  cursor: pointer;
+}
+
+.user-preferences .add-more img {
+  position: relative;
+  top: 4px;
+}
+
+.user-preferences .remove-button {
+  position: relative;
+  top: 6px;
+}
+
+.ui-autocomplete {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.ui-autocomplete-category {
+  font-weight: bold;
+  padding: 0.2em 0.4em;
+  margin: 0.8em 0 0.2em;
+  line-height: 1.5;
+}
+
+#circle-loader {
+  position: absolute;
+  left: 68px;
+  width: 50%;
+  margin: auto;
+  border: 8px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 8px solid #343434;
+  border-bottom: 8px solid #343434;
+  width: 60px;
+  height: 60px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+#circle-loader-submit {
+  position: relative;
+  top: 28px;
+  margin: auto;
+  border: 4px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 4px solid #343434;
+  border-bottom: 4px solid #343434;
+  width: 25px;
+  height: 25px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

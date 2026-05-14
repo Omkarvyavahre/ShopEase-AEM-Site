@@ -1,0 +1,8 @@
+{
+  "protectExternalId": false,
+  "protectExternalIdentities": "Warn",
+  "systemPrincipalNames": [
+    "sling-distribution",
+    "caf-serviceuser-write"
+  ]
+}

@@ -1,0 +1,37 @@
+<style>
+	.cmp-details-video {
+		display: flex;
+		justify-content: center;
+	}
+</style>
+
+<sly data-sly-use.video="com.nbc.ubd.caf.core.models.CustomVideoImpl"
+	 data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+	 data-sly-use.playerTemplate="templates/player.html"
+	 data-sly-test.ready="${video.ready}"
+	 data-sly-test="${!video.hideVideoComponent}">
+
+	<h4 class="ui header center aligned"
+		data-sly-test="${!video.isVideoAsset}">
+		${properties['invalidFormatMsg'] @ i18n}
+	</h4>
+
+	<div class="caf-watermark-large with-watermark left-float-important">
+		<sly data-sly-test="${video.isVideoAsset}">
+			<sly data-sly-test="${properties.computedProperty =='thumbnail'}">
+				<sly data-sly-call="${playerTemplate.image @ image = video}" />
+			</sly>
+			<sly data-sly-test="${properties.computedProperty !='thumbnail'}">
+				<sly data-sly-call="${playerTemplate.video @ video = video}" />
+			</sly>
+		</sly>
+	</div>
+
+	<sly data-sly-call="${placeholderTemplate.placeholder @ isEmpty=!ready}"></sly>
+
+	<style>
+		/* hide image component on page */
+		.cmp-details-image { display: none; }
+	</style>
+
+</sly>

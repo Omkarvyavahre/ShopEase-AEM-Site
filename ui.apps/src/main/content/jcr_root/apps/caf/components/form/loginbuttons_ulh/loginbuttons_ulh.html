@@ -1,0 +1,70 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='ulh.content.loginbuttons', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.loginButtonsModel="com.nbc.ubd.caf.core.models.LoginButtonsModel">
+</sly>
+
+<img src="/content/dam/public/login-background.png" class="bg">
+
+<div class="hidden" id="use_caf_for_sso">${loginButtonsModel.useCAFForSSO}</div>
+
+<form id="cafregistration">
+
+    <div class="caf-registration">
+
+        <div class="login-wrapper">
+            <div class="peacock-bg">
+                <div class="login-container">
+                    <div class="login-header">
+                        <img height="75" src="/content/dam/public/nbcu-pe-licensee/logos/universal-products-experiences-logo.svg"/>
+                    </div>
+                    <div class="login-form">
+
+                        <div class="login-column">
+                            <div id="api" class="form">
+
+                                Choose an appropriate option below to log in or register for a new account.
+                            </div>
+
+                        </div>
+                        <div class="login-oauth-section">
+                            <input id="externalButton" type="button" value="External Users (Licensees)"
+                                   onclick="login_externalButtonClick('ulh')" class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+                        <div class="login-oauth-section">
+                            <input id="ssoButton" type="button" value="NBCU Single Sign-On"
+                                   onclick="login_ssoButtonClick('ulh')" class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+                        <div class="login-oauth-section">
+                            <input id="regButton" type="button" value="New External User Registration"
+                                   onclick="login_regButtonClick()" class="nbu-btn submit-btn-filled"/>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div id="circle-loader"></div>
+
+                <div class="nbu-footer">
+                    <div>
+                        © <span class="year"></span> NBCUniversal and related marks are trademarks of NBCUniversal LLC. Individual programs and
+                        marks are the property of their respective owners. All rights reserved.
+                    </div>
+                    <div class="pad-top-10">
+                        <a target="_blank" href="https://www.nbcuniversalprivacy.com/privacy?brandA=Universal_Brand_Development&intake=Universal_Brand_Development">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+<!-- analytics data layer base -->
+<sly data-sly-resource="${'.' @ resourceType='caf/components/datalayer-base'}"></sly>

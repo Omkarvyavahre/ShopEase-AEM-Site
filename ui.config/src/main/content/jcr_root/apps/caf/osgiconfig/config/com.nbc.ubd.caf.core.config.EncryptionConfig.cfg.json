@@ -1,0 +1,3 @@
+{
+  "encryption.salt": "$[secret:ENCRYPTION_SALT]"
+}

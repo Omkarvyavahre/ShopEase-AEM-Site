@@ -1,0 +1,6 @@
+{
+  "org.apache.sling.commons.log.level": "WARN",
+  "org.apache.sling.commons.log.names": [
+    "com.adobe.granite.distribution.journal.sync.exporter.UserSyncMessageExporter"
+  ]
+}

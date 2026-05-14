@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:designPath="/libs/settings/wcm/designs/default"
+        cq:lastModified="{Date}2025-02-03T18:57:16.138-05:00"
+        cq:lastModifiedBy="admin"
+        cq:template="/libs/cq/workflow/templates/model"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="ULH: User Registration Request"
+        sling:resourceType="cq/workflow/components/pages/model"
+        lastSynced="{Date}2025-02-03T18:57:18.942-05:00">
+        <flow
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="foundation/components/parsys">
+            <participant
+                jcr:created="{Date}2025-02-03T15:34:51.732-05:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2025-02-03T15:35:27.646-05:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="GAM Review of ULH Registration"
+                sling:resourceType="cq/workflow/components/model/participant">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PARTICIPANT="administrators"/>
+            </participant>
+            <or
+                jcr:created="{Date}2025-02-03T15:35:46.603-05:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2025-02-03T15:39:29.907-05:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                branchName1="Approved"
+                branchName2="Rejected"
+                branchOrder="[0,1]"
+                default1="true"
+                orSplit="true">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process_504993336
+                        jcr:created="{Date}2025-02-03T18:55:41.735-05:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2025-02-03T18:57:16.134-05:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Final automation with notification to user"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.nbc.ubd.caf.core.workflow.RegistrationCreateUserShell"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_504993336>
+                    <process
+                        jcr:created="{Date}2025-02-03T15:37:51.344-05:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2025-02-03T18:57:08.461-05:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Add user to B2C and publish user nodes"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.nbc.ubd.caf.core.workflow.RegistrationPublishUser"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process
+                        jcr:created="{Date}2025-02-03T15:36:42.039-05:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2025-02-03T15:37:21.448-05:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Reject the request"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.nbc.ubd.caf.core.workflow.RegistrationReject"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process>
+                </_x0032_>
+            </or>
+        </flow>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/caf" mode="merge"/>
+    <filter root="/conf/caf/renderconditions" mode="replace"/>
+    <filter root="/conf/caf/services" mode="replace"/>
+    <filter root="/conf/caf/sling:configs" mode="replace"/>
+    <filter root="/conf/caf/settings/dam" mode="replace"/>
+    <filter root="/conf/caf/settings/notification" mode="replace"/>
+
+    <!-- metadata schema / facets -->
+    <filter root="/conf/global/settings/dam/search/facets/assets" mode="replace"/>
+    <filter root="/conf/global/settings/dam/adminui-extension/jcr:content" mode="update"/>
+    <filter root="/conf/global/settings/dam/adminui-extension/metadataschema/caf-default" mode="replace"/>
+    <filter root="/conf/global/settings/dam/adminui-extension/metadataschema/parks-default" mode="replace"/>
+    <filter root="/conf/global/settings/dam/adminui-extension/foldermetadataschema/caf-schema-folders" mode="replace"/>
+    <filter root="/conf/global/settings/dam/adminui-extension/foldermetadataschema/parks-schema-folders" mode="replace"/>
+
+    <!-- ASC templates -->
+    <filter root="/conf/asset-share-commons/settings/wcm/templates/page-content" mode="update"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/template-types/page" mode="update"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/templates/content-rail-template-dark" mode="replace"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/templates/details-template-dark" mode="replace"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/templates/search-template-dark" mode="replace"/>
+
+    <!-- CAF templates -->
+    <filter root="/conf/caf/settings/wcm/templates/caf-announcements-template" mode="replace"/>
+    <filter root="/conf/caf/settings/wcm/templates/caf-collections-template" mode="replace"/>
+    <filter root="/conf/caf/settings/wcm/templates/caf-empty-template-onecolumn" mode="replace"/>
+    <filter root="/conf/caf/settings/wcm/template-types/caf-page-onecolumn" mode="replace"/>
+
+    <!-- template policies -->
+    <filter root="/conf/asset-share-commons/settings/wcm/policies/asset-share-commons/components/structure/search-page" mode="replace"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/policies/asset-share-commons/components/structure/details-page" mode="replace"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/policies/asset-share-commons/components/structure/page" mode="replace"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/policies/wcm/foundation/components/responsivegrid/caf_announcements_policy" mode="replace"/>
+    <filter root="/conf/asset-share-commons/settings/wcm/policies/caf/components/asset-share-commons/structure/user-menu/caf_usermenu_policy" mode="replace"/>
+
+    <!-- languages / translation -->
+    <filter root="/etc/languages" mode="replace"/>
+    <filter root="/conf/global/settings/translation" mode="replace"/>
+
+    <!-- email templates -->
+    <filter root="/etc/notification/email-templates"/>
+
+    <!-- CAF-specific workflows -->
+    <filter root="/conf/global/settings/workflow/models/asset-request-workflow" />
+    <filter root="/conf/global/settings/workflow/models/early-asset-release-request-workflow" />
+    <filter root="/conf/global/settings/workflow/models/request_for_activation" />
+    <filter root="/conf/global/settings/workflow/models/user-registration-request" />
+    <filter root="/conf/global/settings/workflow/models/caf-asset-post-processing" />
+    <filter root="/conf/global/settings/workflow/models/caf-custom-post-processing-renditions" />
+
+    <filter root="/var/workflow/models/asset-request-workflow" />
+    <filter root="/var/workflow/models/early-asset-release-request-workflow" />
+    <filter root="/var/workflow/models/request_for_activation" />
+    <filter root="/var/workflow/models/user-registration-request" />
+    <filter root="/var/workflow/models/caf-asset-post-processing" />
+    <filter root="/var/workflow/models/caf-custom-post-processing-renditions" />
+
+    <!-- ULH-specific workflows -->
+    <filter root="/conf/global/settings/workflow/models/ulh-user-registration-request" />
+    <filter root="/var/workflow/models/ulh-user-registration-request" />
+
+    <!-- workflow launchers -->
+    <filter root="/conf/global/settings/workflow/launcher/config/caf-asset-post-processing" mode="replace"/>
+    <filter root="/conf/global/settings/workflow/launcher/config/caf-folder-post-processing" mode="replace"/>
+
+    <!-- user registrations on author -->
+    <filter root="/content/caf" mode="merge"/>
+    <filter root="/content/caf/us/en/shopease" mode="replace"/>
+
+    <filter root="/content/usergenerated/registrations" mode="update"/>
+
+    <filter root="/etc/acs-commons/lists" mode="replace"/>
+    <filter root="/etc/acs-commons/lists/caf-forms" mode="update"/>
+
+</workspaceFilter>

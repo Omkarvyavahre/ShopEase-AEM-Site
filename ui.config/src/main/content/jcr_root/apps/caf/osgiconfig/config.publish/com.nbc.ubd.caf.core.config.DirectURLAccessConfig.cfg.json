@@ -1,0 +1,4 @@
+{
+  "pdf.watermark.check.enabled": "$[env:DIRECT_PDF_WATERMARK_CHECK;default=true]",
+  "video.watermark.check.enabled": "$[env:DIRECT_VIDEO_WATERMARK_CHECK;default=true]"
+}

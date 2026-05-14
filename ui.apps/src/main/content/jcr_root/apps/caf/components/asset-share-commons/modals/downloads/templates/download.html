@@ -1,0 +1,122 @@
+<template
+        data-sly-template.download="${ @ download }"
+        data-sly-use.downloadsListsTemplate="templates/downloads-lists.html"
+>
+  <tbody>
+  <tr>
+    <td colspan="6"><hr class="cmp-modal-downloads__row-delimiter" /></td>
+  </tr>
+  </tbody>
+  <tbody class="ui accordion">
+  <tr class="ui accordion-title">
+    <td
+            class="image cmp-modal-downloads__col--archive-name accordion-trigger"
+    >
+      <img
+              src="${download.path}.renditions/list/asset.rendition"
+              alt="${download.name}"
+      />
+    </td>
+
+    <!--/* Download archive name */-->
+    <td
+            class="cmp-modal-downloads__col--archive-name accordion-trigger"
+            data-sly-test="${download.name != null}"
+    >
+      <i
+              data-sly-test="${download.status != 'PROCESSING'}"
+              class="${download.archive ? 'dropdown' : ''} icon"
+      ></i>
+      <i data-sly-test="${download.status == 'PROCESSING'}" class="icon"></i>
+      ${download.name}
+    </td>
+
+    <td
+            class="cmp-modal-downloads__col--archive-name accordion-trigger"
+            data-sly-test="${download.name == null && download.status == 'FAILED' }"
+    >
+      <i class="${download.archive ? 'dropdown' : ''} icon"></i>
+
+      ${ properties.failedDownloadName || 'FAILED DOWNLOAD' @ i18n }
+    </td>
+
+    <!--/* Status */-->
+    <td class="cmp-modal-downloads__col--status accordion-trigger">
+      <sly data-sly-test="${download.status == 'PROCESSING'}"
+      >${properties.processingStatus || 'Processing' @ i18n}</sly
+      >
+      <sly data-sly-test="${download.status == 'PARTIALLY_SUCCESSFUL'}"
+      >${properties.partiallySuccessfulStatus || 'Partially Successful' @
+        i18n}</sly
+      >
+      <sly data-sly-test="${download.status == 'SUCCESSFUL'}"
+      >${properties.successfulStatus || 'Successful' @ i18n}</sly
+      >
+      <sly data-sly-test="${download.status == 'FAILED'}"
+      >${properties.failedStatus || 'Failed' @ i18n}</sly
+      >
+    </td>
+
+    <!--/* File size -->
+    <td class="cmp-modal-downloads__col--file-size accordion-trigger">
+      ${download.formattedTotalSize || 0}
+    </td>
+
+    <!--/* Progress/Download */-->
+    <td
+            class="cmp-modal-downloads__col--action"
+            data-asset-share-id="download-archive"
+            data-asset-share-asset="${download.assetpath}"
+            data-asset-share-download-id="${download.id}"
+    >
+      <!--
+                          <span data-sly-test="${download.status == 'PROCESSING'}"
+                                class="ui disabled right labeled icon button">
+                              ${download.progress}%
+                              <i class="download icon"></i>
+                          </span>
+          -->
+
+      <a
+              data-sly-test="${download.status == 'SUCCESSFUL' || download.status == 'PARTIALLY_SUCCESSFUL'}"
+              href="${download.getURI}"
+              class="ui positive primary right labeled icon button vertical-middle smaller"
+      >
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="#fff"
+        >
+          <path
+                  d="M260-200q-74.85 0-127.42-52.23Q80-304.46 80-379.31q0-68.77 47-122.07 47-53.31 116.85-57.24 10.07-74.3 74.61-136.61Q383-757.54 460-757.54q16.08 0 28.04 11.96T500-717.54v291.23l82.46-82L610.77-480 480-349.23 349.23-480l28.31-28.31 82.46 82v-291.23q-75.23 3.23-127.62 65.42Q280-589.92 280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41h480q42 0 71-29t29-71q0-42-29-71t-71-29h-60v-80q0-49.54-22-91.04-22-41.5-58-68.96v-47.62q56.31 31.16 88.15 86.97Q720-584.85 720-520v40h24.62q57.46 1.85 96.42 42.19Q880-397.46 880-340q0 58.85-40.58 99.42Q798.85-200 740-200H260Zm220-298.77Z"
+          />
+        </svg>
+        ${properties.downloadButton || 'Download' @ i18n}
+      </a>
+    </td>
+
+    <!--/* Remove */-->
+    <!--<td class="cmp-modal-downloads__col--action">
+          <button data-asset-share-id="remove-from-downloads"
+             data-asset-share-download-id="${download.id}"
+             class="ui right labeled icon button">
+              <i class="trash icon"></i>
+          </button>
+      </td>-->
+  </tr>
+
+  <tr
+          class="ui accordion-content"
+          data-sly-test="${download.successes.size > 0 || download.failures.size > 0 }"
+  >
+    <td colspan="4">
+      <div
+              class="cmp-modal-downloads__artifacts"
+              data-sly-call="${downloadsListsTemplate.downloadsLists @ successes = download.successes, failures = download.failures}"
+      ></div>
+    </td>
+  </tr>
+  </tbody>
+</template>

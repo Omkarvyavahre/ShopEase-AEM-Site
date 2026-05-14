@@ -1,0 +1,13 @@
+{
+  "id": "caf",
+  "client.id": "$[env:OAUTH_CLIENT_ID]",
+  "client.secret": "$[secret:OAUTH_CLIENT_SECRET]",
+  "oauth.default.group": "$[env:OAUTH_DEFAULT_GROUP]",
+  "token.url.key": "$[secret:USER_REGISTRATION_TOKEN_URL_KEY]",
+  "reg.url": "$[env:USER_REGISTRATION_REG_URL]",
+  "reg.sub.key": "$[secret:USER_REGISTRATION_REG_SUBSCRIPTION_KEY]",
+  "reg.app.name": "$[env:USER_REGISTRATION_REG_APP_NAME]",
+  "mtls.enabled": "$[env:USER_REGISTRATION_MTLS_ENABLED;default=false]",
+  "mtls.cert.path": "$[env:USER_REGISTRATION_MTLS_CERT_PATH]",
+  "mtls.p": "$[secret:USER_REGISTRATION_MTLS_P]"
+}

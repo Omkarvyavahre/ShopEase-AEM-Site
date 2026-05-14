@@ -1,0 +1,40 @@
+label.switchify.switchify-label {
+  display: inline-block;
+}
+
+label.switchify.switchify-label > input.switchified {
+  display: none;
+}
+
+label.switchify.switchify-label > span.switchify-switch {
+  display: block;
+  background-color: #cecece;
+  height: 1em;
+  width: 1.6em;
+  position: relative;
+  border: 1px solid #cecece;
+  border-radius: 1em;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+label.switchify.switchify-label > span.switchify-switch::after {
+  content: "";
+  background-color: #fff;
+  display: block;
+  height: .9em;
+  width: .9em;
+  position: absolute;
+  border-radius: 1em;
+  left: 0;
+  top: -.01em;
+  transition: left 0.25s;
+}
+
+label.switchify.switchify-label > input.switchified:checked + span.switchify-switch {
+  background-color: rgb(64, 0, 147);
+  border-color: gray;
+}
+
+label.switchify.switchify-label > input.switchified:checked + span.switchify-switch::after {
+  left: calc(38.5% - 1em);
+}

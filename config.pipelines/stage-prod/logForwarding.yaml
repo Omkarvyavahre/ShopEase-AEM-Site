@@ -1,0 +1,13 @@
+kind: "LogForwarding"
+version: "1"
+metadata:
+  envTypes: ["prod"]
+data:
+  azureBlob:
+    default:
+      enabled: true
+      storageAccountName: "cafdatalakeprod"
+      container: "caf-aem-logs-prod"
+      sasToken: "${{AZURE_LOGS_SAS_TOKEN}}"
+    cdn:
+      enabled: true

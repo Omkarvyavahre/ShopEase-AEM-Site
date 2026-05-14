@@ -1,0 +1,464 @@
+<!--/*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ~ Copyright 2016 Adobe
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/-->
+
+
+<style type="text/css">
+    .form-style-1 {
+        margin:10px auto;
+        /*max-width: 400px;*/
+        padding: 20px 12px 10px 20px;
+        font: 13px "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+
+        width: 40%;
+        background-color: #fff;
+        color: #000;
+        box-shadow: 0 14px 8px 0 rgba(0, 0, 0, 0.2), 0 16px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+
+    .form-style-1 li {
+        padding: 0;
+        display: block;
+        list-style: none;
+        margin: 10px 0 0 0;
+    }
+    .form-style-1 label{
+        margin:0 0 3px 0;
+        padding:0px;
+        display:block;
+        font-weight: bold;
+    }
+    .form-style-1 input[type=text],
+    .form-style-1 input[type=date],
+    .form-style-1 input[type=datetime],
+    .form-style-1 input[type=number],
+    .form-style-1 input[type=search],
+    .form-style-1 input[type=time],
+    .form-style-1 input[type=url],
+    .form-style-1 input[type=email],
+    textarea,
+    select{
+        box-sizing: border-box;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        border:1px solid #BEBEBE;
+        padding: 7px;
+        margin:0px;
+        -webkit-transition: all 0.30s ease-in-out;
+        -moz-transition: all 0.30s ease-in-out;
+        -ms-transition: all 0.30s ease-in-out;
+        -o-transition: all 0.30s ease-in-out;
+        outline: none;
+        width: 500px;
+    }
+    .form-style-1 input[type=text]:focus,
+    .form-style-1 input[type=date]:focus,
+    .form-style-1 input[type=datetime]:focus,
+    .form-style-1 input[type=number]:focus,
+    .form-style-1 input[type=search]:focus,
+    .form-style-1 input[type=time]:focus,
+    .form-style-1 input[type=url]:focus,
+    .form-style-1 input[type=email]:focus,
+    .form-style-1 textarea:focus,
+    .form-style-1 select:focus{
+        -moz-box-shadow: 0 0 8px #88D5E9;
+        -webkit-box-shadow: 0 0 8px #88D5E9;
+        box-shadow: 0 0 8px #88D5E9;
+        border: 1px solid #88D5E9;
+    }
+    .form-style-1 .field-divided{
+        width: 49%;
+    }
+
+    .form-style-1 .field-long{
+        width: 100%;
+    }
+    .form-style-1 .field-select{
+        width: 100%;
+    }
+    .form-style-1 .field-textarea{
+        height: 100px;
+    }
+    .form-style-1 input[type=submit], .form-style-1 input[type=button]{
+        background: #4B99AD;
+        padding: 8px 15px 8px 15px;
+        border: none;
+        color: #fff;
+    }
+    .form-style-1 input[type=submit]:hover, .form-style-1 .cmp-form-button, .form-style-1 input[type=button]:hover{
+        height: 30px;
+        width: 100px;
+        box-shadow:none;
+        -moz-box-shadow:none;
+        -webkit-box-shadow:none;
+    }
+
+    .form-style-1 .required{
+        color:red;
+    }
+
+    .form-style-1 .option{
+        font-weight: normal;
+        vertical-align: middle;
+    }
+
+    .form-style-1 .option-ddl{
+        width: auto;
+    }
+
+    .form-style-1 .cmp-form-options__field-label{
+        display: inline-block;
+        padding-right: 6px;
+    }
+
+    .form-style-1 .option-cbx {
+        vertical-align: middle;
+    }
+
+    .form-style-1 .cmp-form-options__field cmp-form-options__field--checkbox {
+        margin-top:1px;
+    }
+
+    .form-style-1 .cmp-form-options__field--multi-drop-down {
+        height: 200px;
+    }
+
+</style>
+
+<script>
+
+    function hideAll() {
+        $('.form-field').parent().hide();
+        $('#request-form-submit').parent().hide();
+        $('#request-asset-type').parent().show();
+
+        $('#summary').prop('required', false);
+        $('#due-date').prop('required', false);
+        $('#character-name').prop('required', false);
+        $('#asset-format').prop('required', false);
+        $('#company').prop('required', false);
+        $('#department').prop('required', false);
+        $('#name').prop('required', false);
+        $('#email').prop('required', false);
+        $('#contract-number').prop('required', false);
+        $('#region').prop('required', false);
+        $('#propertiesrequested').prop('required', false);
+        $('#signed-work-for-hire-nda').prop('required', false);
+        $('#access-expiration-date').prop('required', false);
+        $('#intended-use').prop('required', false);
+        $('#isbn-upc-number').prop('required', false);
+        $('#additional-details-description').prop('required', false);
+        $('#reason-for-access').prop('required', false);
+        $('#request-description').prop('required', false);
+        $('#request-title').prop('required', false);
+        $('#av-file-start-end-timecodes').prop('required', false);
+        $('#do-clips-contain-sound-music').prop('required', false);
+        $('#do-clips-contain-talent-actors').prop('required', false);
+        $('#description-context-of-usage').prop('required', false);
+        $('#additional-ips').prop('required', false);
+        $('#clearance-sought').prop('required', false);
+        $('#name-meeting-name-date-for-watermark').prop('required', false);
+        $('#meeting-date').prop('required', false);
+        $('#partner-name-account-name').prop('required', false);
+        $('#location-or-platform').prop('required', false);
+        $('#number-external-meeting-attendees').prop('required', false);
+        $('#security').prop('required', false);
+        $('#delivery-instructions-and-additional-notes').prop('required', false);
+        $('#reference-file-names').prop('required', false);
+        $('#av-file-start-end-timecodes').prop('required', false);
+        $('#action').prop('required', false);
+        $('#episode-number').prop('required', false);
+        $('#intended-use').prop('required', false);
+        $('#asset-description').prop('required', false);
+    }
+
+    function cshow(id, required = false) {
+        $(id).parent().parent().show();
+        $(id).parent().parent().parent().show();
+
+        $(id).prop('required', required);
+    }
+
+    $(function() {
+        $('#request-asset-type').change(function () {
+            hideAll();
+
+            $('#request-form-submit').parent().show();
+
+            switch (this.value) {
+                case '3d-model-components':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#character-name');
+                    cshow('#asset-format', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#isbn-upc-number');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'asset-preview-pack':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested', true);
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#isbn-upc-number');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'film-clips':
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#propertiesrequested', true);
+                    cshow('#access-expiration-date', true);
+                    cshow('#intended-use', true);
+                    cshow('#isbn-upc-number', true);
+                    cshow('#additional-details-description', true);
+                    cshow('#av-file-start-end-timecodes', true);
+                    cshow('#do-clips-contain-sound-music', true);
+                    cshow('#do-clips-contain-talent-actors', true);
+                    cshow('#description-context-of-usage', true);
+                    cshow('#additional-ips');
+                    cshow('#clearance-sought', true);
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'high-res-trailer':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested', true);
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'caf-style-guide-access':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#intended-use');
+                    cshow('#isbn-upc-number');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'caf-user-account-update':
+                    break;
+                case 'limited-use-files':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested', true);
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#isbn-upc-number');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'marketing-av-toolkit':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#asset-format', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'presentation-materials-not-available-on-caf':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#asset-format', true);
+                    cshow('#department');
+                    cshow('#region');
+                    cshow('#asset-description', true);
+                    cshow('#name-meeting-name-date-for-watermark', true);
+                    cshow('#meeting-date', true);
+                    cshow('#partner-name-account-name', true);
+                    cshow('#location-or-platform', true);
+                    cshow('#number-external-meeting-attendees', true);
+                    cshow('#security', true);
+                    cshow('#delivery-instructions-and-additional-notes', true);
+                    cshow('#reason-for-access', true);
+                    cshow('#request-description', true);
+                    cshow('#request-title', true);
+                    break;
+                case 'reference-files':
+                    cshow('#summary', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#isbn-upc-number');
+                    cshow('#additional-details-description');
+                    cshow('#reference-file-names');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'script':
+                    cshow('#summary', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#additional-details-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'sound-files':
+                    cshow('#summary', true);
+                    cshow('#due-date', true);
+                    cshow('#character-name');
+                    cshow('#asset-format', true);
+                    cshow('#company', true);
+                    cshow('#department');
+                    cshow('#name', true);
+                    cshow('#email', true);
+                    cshow('#contract-number', true);
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#additional-details-description');
+                    cshow('#av-file-start-end-timecodes');
+                    cshow('#action');
+                    cshow('#episode-number');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                case 'stills':
+                    break;
+                case 'other':
+                    cshow('#summary', true);
+                    cshow('#company');
+                    cshow('#department');
+                    cshow('#name');
+                    cshow('#email');
+                    cshow('#contract-number');
+                    cshow('#region');
+                    cshow('#propertiesrequested');
+                    cshow('#signed-work-for-hire-nda');
+                    cshow('#access-expiration-date');
+                    cshow('#intended-use');
+                    cshow('#asset-description');
+                    cshow('#reason-for-access');
+                    cshow('#request-description');
+                    cshow('#request-title');
+                    break;
+                default:
+                    $('#request-form-submit').parent().hide();
+            };
+        });
+
+        if ($('#request-asset-type').length) {
+            hideAll();
+        }
+    });
+
+</script>
+
+<div class="form-style-1">
+    <form data-sly-use.container="com.adobe.cq.wcm.core.components.models.form.Container"
+          data-sly-use.grid="com.day.cq.wcm.foundation.model.responsivegrid.ResponsiveGrid"
+          method="${container.method}" action="${container.action}" id="${container.id}" name="${container.name}"
+          enctype="${container.enctype}"
+    >
+        <div data-sly-test="${container.errorMessages}"
+             data-sly-list.item="${container.errorMessages}"
+             class="cmp-form-error">
+            <p class="cmp-form-error__item">${item}</p>
+        </div>
+        <input type="hidden" name=":formstart" value="${resource.path}"/>
+        <input type="hidden" name="_charset_" value="utf-8"/>
+        <input data-sly-test="${container.redirect}" type="hidden" name=":redirect" value="${container.redirect @ extension='html'}"/>
+        <sly data-sly-repeat.paragraph="${grid.paragraphs}"
+             data-sly-resource="${paragraph.path @ resourceType=paragraph.resourceType, decorationTagName='div', cssClassName=paragraph.cssClass}"></sly>
+        <sly data-sly-resource="${resource.path @ resourceType=container.resourceTypeForDropArea, appendPath='/*', decorationTagName='div', cssClassName='new section aem-Grid-newComponent'}"
+             data-sly-test="${wcmmode.edit || wcmmode.preview}"></sly>
+    </form>
+</div>

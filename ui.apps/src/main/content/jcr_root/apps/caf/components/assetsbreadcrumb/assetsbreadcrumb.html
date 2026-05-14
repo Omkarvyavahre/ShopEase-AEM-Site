@@ -1,0 +1,14 @@
+<sly
+  data-sly-use.linksModel="com.nbc.ubd.caf.core.models.AssetsBreadcrumbModel"
+/>
+
+<div class="cmp-caf-assets-breadcrumb ui basic segment">
+  <sly data-sly-test.hashMap="${linksModel.linksMap}">
+    <h4 class="ui header">${'LOCATION' @ i18n}</h4>
+    <sly data-sly-list.keyName="${hashMap}">
+      <a href="${hashMap[keyName]}">${keyName}</a>
+
+      <sly data-sly-test="${!keyNameList.last}"> > </sly>
+    </sly>
+  </sly>
+</div>

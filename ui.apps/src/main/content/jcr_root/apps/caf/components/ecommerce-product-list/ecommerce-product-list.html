@@ -1,0 +1,29 @@
+<sly data-sly-use.catalog="com.nbc.ubd.caf.core.models.ShopEaseProductListModel"/>
+<sly data-sly-set.shopeaseRoot="${currentPage.name == 'shopease' ? currentPage : currentPage.parent}"/>
+<section class="ecom-products" id="ecom-products">
+    <div class="ecom-products__heading">
+        <h2>Trending Products</h2>
+    </div>
+    <div id="seDealsBanner" class="se-deals-banner">🔥 Deals Applied</div>
+    <div class="ecom-products__grid">
+        <article class="ecom-product-card se-card"
+                 data-sly-repeat="${catalog.products}"
+                 data-category="${item.category}"
+                 data-name="${item.name}"
+                 data-price="${item.listPrice}"
+                 data-discount="${item.discountPercent}">
+            <a class="ecom-product-card__detail" href="${shopeaseRoot.path}/product-details.html?product=${item.slug}">
+                <span class="ecom-product-card__thumb">
+                    <img src="${item.imageUrl @ context='uri'}" alt="${item.name}" loading="lazy"/>
+                </span>
+                <h3>${item.name}</h3>
+            </a>
+            <p class="ecom-product-card__category se-category">${item.categoryLabel}</p>
+            <span class="se-discount-badge" data-sly-test="${item.onSale}">${item.discountPercent}% OFF</span>
+            <p class="ecom-product-card__price se-original-price" data-sly-test="${item.onSale}">$${item.listPriceLabel}</p>
+            <p class="ecom-product-card__price se-price">$${item.salePriceLabel}</p>
+            <p class="ecom-product-card__rating se-rating">Rating: ${item.rating}</p>
+            <button class="se-add-cart" type="button">Add to Cart</button>
+        </article>
+    </div>
+</section>

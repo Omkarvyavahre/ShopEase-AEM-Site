@@ -1,0 +1,14 @@
+{
+  "id": "ulh",
+  "domain.name": "$[env:DOMAIN_NAME_ULH;default=universallicenseehub.nbcuni.com]",
+  "login.page.uri": "$[env:LOGIN_PAGE_URI_ULH;default=/content/nbcu-pe-licensees/login.html]",
+  "reg.page.uri": "$[env:REG_PAGE_URI_ULH;default=/content/nbcu-pe-licensees/register.html]",
+  "content.root": "$[env:CONTENT_ROOT_ULH;default=/content/nbcu-pe-licensees]",
+  "login.querystring.hook": "$[env:LOGIN_QUERYSTRING_HOOK_ULH;default=ulh]",
+  "oauth.client.id": "$[env:OAUTH_CLIENT_ID_ULH]",
+  "oauth.p.value": "$[env:OAUTH_P_VALUE_ULH;default=B2C_1A_ULH_SIGNUP_SIGNIN_TOTP]",
+  "use.caf.for.sso": "$[env:SSO_USE_CAF_PROD_REDIRECT_ULH;default=false]",
+  "recaptcha.enable": "$[env:RECAPTCHA_ENABLE_ULH]",
+  "recaptcha.html.key": "$[env:RECAPTCHA_HTML_KEY_ULH]",
+  "recaptcha.api.key": "$[secret:RECAPTCHA_API_KEY_ULH]"
+}

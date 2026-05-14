@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+
+    <!-- caf nodes -->
+    <filter root="/apps/caf/clientlibs"/>
+    <filter root="/apps/caf/components"/>
+    <filter root="/apps/caf/i18n"/>
+
+    <!-- ulh nodes -->
+    <filter root="/apps/ulh/clientlibs"/>
+
+    <!-- OOTB AEM adjustments -->
+    <filter root="/apps/dam/gui/content/assets" mode="replace"/>
+    <filter root="/apps/wcm/core/resources/languages" mode="update"/>
+    <filter root="/apps/granite/ui/content/userproperties" mode="update"/>
+    <filter root="/apps/granite/security/content/v2/groupeditor" mode="replace"/>
+    <filter root="/apps/granite/security/content/v2/usereditor" mode="replace"/>
+
+    <!-- OOTB AEM manage publication adjustments -->
+    <filter root="/apps/cq/gui/components"/>
+    <filter root="/apps/cq/gui/content/common/managepublicationwizard"/>
+
+    <!-- OOTB tag edit page additions -->
+    <filter root="/apps/cq/tagging"/>
+
+    <!-- CAF custom search indexes -->
+    <filter root="/oak:index/nbcu.cafproperties-1-custom-1"/>
+    <filter root="/oak:index/nbcu.cafaudit-1-custom-2"/>
+
+    <!-- CAF customizations to OOTB search indexes -->
+    <filter root="/oak:index/damAssetLucene-13-custom-2"/>
+    <filter root="/oak:index/cqPageLucene-custom-1"/>
+    <filter root="/oak:index/authorizables-custom-6"/>
+    <filter root="/oak:index/ntFolderDamLucene-9-custom-4"/>
+    
+</workspaceFilter>

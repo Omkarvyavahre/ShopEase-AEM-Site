@@ -1,0 +1,116 @@
+<template
+        data-sly-template.download="${ @ download }"
+        data-sly-use.downloadsListsTemplate="templates/downloads-lists.html"
+>
+  <tr>
+    <td colspan="6"><hr class="cmp-modal-downloads__row-delimiter" /></td>
+  </tr>
+  <tr>
+    <td class="v-middle">
+      ${ download.userEmail }
+    </td>
+
+    <td class="v-middle">
+      ${ download.startDate }
+    </td>
+
+    <td class="v-middle">
+      ${ download.endDate }
+    </td>
+
+    <!--/* Download archive name */-->
+    <td data-sly-test="${download.name != null}" class="v-middle">
+      <span class="${download.archive ? 'downloads-artifacts-toggle' : ''}">
+        <i class="icon"></i>
+        <a href="${download.archive ? '' : download.detailsPageUrl}" class="download-details-link">
+          <sly data-sly-test="${download.name.trim == 'filename pending'}">
+            <i class="neutral-color">${'filename pending' @ i18n}</i>
+          </sly>
+          <sly data-sly-test="${download.name.trim != 'filename pending'}">
+            ${download.name}
+          </sly>
+        </a>
+        <sly data-sly-test="${download.archive}">
+          <span class="accordion-icon hide">
+              <span class="accordion-icon--plus">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff">
+                  <path d="M460-460H240v-40h220v-220h40v220h220v40H500v220h-40v-220Z"></path>
+                </svg>
+              </span>
+              <span class="accordion-icon--minus">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff">
+                  <path d="M240-460v-40h480v40H240Z"></path>
+                </svg>
+              </span>
+            </span>
+        </sly>
+      </span>
+
+      <sly data-sly-test="${download.successes.size > 0 || download.failures.size > 0 }">
+        <div class="downloads-artifacts-list"
+             data-sly-call="${downloadsListsTemplate.downloadsLists @ successes = download.successes, failures = download.failures}"
+        ></div>
+      </sly>
+    </td>
+
+    <td class="v-middle">
+      <sly data-sly-test="${download.formattedTotalSize != '0 B'}">
+        ${download.formattedTotalSize || 0}
+      </sly>
+    </td>
+
+    <td class="v-middle"
+        data-sly-test="${download.name == null && download.status == 'FAILED' }"
+    >
+      <i class="${download.archive ? 'dropdown' : ''} icon"></i>
+
+      ${ properties.failedDownloadName || 'FAILED DOWNLOAD' @ i18n }
+    </td>
+
+    <!--/* Status */-->
+    <td class="v-middle">
+      <sly data-sly-test="${download.status == 'PROCESSING'}"
+      >${properties.processingStatus || 'Processing' @ i18n}</sly
+      >
+      <sly data-sly-test="${download.status == 'PARTIALLY_SUCCESSFUL'}"
+      >${properties.partiallySuccessfulStatus || 'Partially Successful' @
+        i18n}</sly
+      >
+      <sly data-sly-test="${download.status == 'SUCCESSFUL'}"
+      >${properties.successfulStatus || 'Successful' @ i18n}</sly
+      >
+      <sly data-sly-test="${download.status == 'FAILED'}"
+      >${properties.failedStatus || 'Failed' @ i18n}</sly
+      >
+    </td>
+
+    <!--/* Progress/Download */-->
+    <td class="v-middle">
+      <a data-sly-test="${download.showRetry == true}"
+         data-asset-share-id="${download.showRetry ? 'download-asset-caf' : ''}"
+         data-asset-share-asset="${download.showRetry ? download.path : ''}"
+         data-asset-share-download-id="${download.downloadRequestId}"
+         data-asset-share-u='{"name": "${download.userDisplayName}", "email": "${download.userEmail}", "uid": "${download.userId}"}'
+         class="button download-link"
+         href="${download.showRetry ? '' : download.url}"
+      >
+        <span class="download-link-text">
+            Retry
+          </span>
+      </a>
+    </td>
+    <td class="hide">
+      <!-- additional metadata to be scraped for analytics purposes, as a Map<String, String> -->
+      <sly data-sly-test.mappedList="${download.mappedMetadataItems}">
+        <sly data-sly-list.hashMap="${mappedList}">
+          <sly data-sly-list.keyName="${hashMap}" class="caf-metadata-values">
+            <span class="caf-metadata-asset-values" data-asset-path="${hashMap['assetPath']}" data-metadata-key="${keyName}">${hashMap[keyName]}</span>
+          </sly>
+          <span class="caf-watermarked-download-downloadRequestId">${download.downloadRequestId}</span>
+          <span class="caf-watermarked-download-aemRequestId">${download.aemRequestId}</span>
+          <span class="caf-watermarked-download-url">${download.url}</span>
+        </sly>
+      </sly>
+    </td>
+  </tr>
+</template>

@@ -1,0 +1,16 @@
+{
+      "handler.name": "caf-b2c-oauth-config-id-1",
+      "user.expirationTime": "20m",
+      "user.autoMembership": "",
+      "user.propertyMapping": [],
+      "user.pathPrefix": "",
+      "user.membershipExpTime": "1h",
+      "user.membershipNestingDepth": "1",
+      "user.dynamicMembership": false,
+      "user.disableMissing": true,
+      "group.expirationTime": "1d",
+      "group.autoMembership": "",
+      "group.propertyMapping": "",
+      "group.pathPrefix": "",
+      "enableRFC7613UsercaseMappedProfile": false
+}

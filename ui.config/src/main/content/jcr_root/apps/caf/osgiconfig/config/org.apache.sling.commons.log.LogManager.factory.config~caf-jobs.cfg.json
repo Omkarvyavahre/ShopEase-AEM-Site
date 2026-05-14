@@ -1,0 +1,6 @@
+{
+  "org.apache.sling.commons.log.level": "$[env:LOGLEVEL_CAFJOBS;default=INFO]",
+  "org.apache.sling.commons.log.names": [
+    "com.nbc.ubd.caf.core.jobs"
+  ]
+}

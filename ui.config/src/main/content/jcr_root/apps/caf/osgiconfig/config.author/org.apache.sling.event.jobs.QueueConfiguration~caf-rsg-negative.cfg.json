@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF RSG Sling Jobs - Negative",
+  "queue.topics": [
+    "com/caf/core/jobs/rsg/negative-property"
+  ],
+  "queue.type": "$[env:QUEUE_RSG_NEGATIVE;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

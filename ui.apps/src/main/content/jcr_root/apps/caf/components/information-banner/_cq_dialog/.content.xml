@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="nt:unstructured"
+          jcr:title="Information Banner Properties"
+          sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+
+                    <!-- Toggle Field -->
+                    <isEnabled jcr:primaryType="nt:unstructured"
+                               sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                               text="Enable Banner"
+                               fieldLabel="Enable Banner"
+                               name="./isEnabled"
+                               uncheckedValue="{Boolean}false"
+                               value="{Boolean}true"/>
+
+                    <!-- Text Field -->
+                    <message jcr:primaryType="nt:unstructured"
+                             sling:resourceType="cq/gui/components/authoring/dialog/richtext"
+                             fieldLabel="Message Text"
+                             name="./message"
+                             useFixedInlineToolbar="{Boolean}true">
+                        <rtePlugins jcr:primaryType="nt:unstructured">
+                            <format jcr:primaryType="nt:unstructured"
+                                    features="[]" />
+                            <justify jcr:primaryType="nt:unstructured"
+                                    features="[]" />
+                            <links jcr:primaryType="nt:unstructured"
+                                   features="[modifylink,unlink]" />
+                            <lists jcr:primaryType="nt:unstructured"
+                                    features="[]" />
+                        </rtePlugins>
+                    </message>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>
+
+

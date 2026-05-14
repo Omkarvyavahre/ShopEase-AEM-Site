@@ -1,0 +1,15 @@
+{
+  "link.predated.prefix": "",
+  "link.invalid.remove": false,
+  "link.invalid.prefix": "",
+  "link.expired.suffix": "",
+  "link.predated.suffix": "",
+  "link.invalid.suffix": "",
+  "link.wcmmodes": [
+    "PREVIEW",
+    "DISABLED"
+  ],
+  "link.expired.remove": true,
+  "link.predated.remove": true,
+  "link.expired.prefix": ""
+}

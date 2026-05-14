@@ -1,0 +1,73 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.structure.downloads-page', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+        data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+        data-sly-set.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"
+        data-sly-use.downloads="com.nbc.ubd.caf.core.models.CustomDownloads"
+        data-sly-use.downloadTemplate="templates/download.html"
+        data-sly-test="${!config.aemClassic}"
+>
+  <sly data-sly-test="${!wccmode.disabled}"></sly>
+
+  <div
+          data-asset-share-downloads-count="${downloads.downloads.size}"
+          class="cmp-modal-downloads"
+  >
+
+    <sly data-sly-test.hasDownloads="${downloads.downloads.size > 0}"></sly>
+
+    <div>
+      <table class="table-downloads"
+             data-sly-test="${hasDownloads}"
+      >
+        <thead class="cmp-modal-downloads__table-header">
+        <tr>
+          <th></th>
+          <th data-sort="fileName" class="sortable table-downloads-filename">
+            ${'FILE NAME' @ i18n } <span class="sort-icon"></span>
+          </th>
+          <th data-sort="status" class="sortable">
+            ${ properties.statusColumnTitle || 'Status' @ i18n } <span class="sort-icon"></span>
+          </th>
+          <th data-sort="size" class="sortable">
+            ${ properties.downloadSizeTitle || 'Size' @ i18n } <span class="sort-icon"></span>
+          </th>
+          <th class="cmp-modal-downloads__col--file-action"></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <sly data-sly-list.download="${downloads.downloads}">
+          <sly
+                  data-sly-call="${downloadTemplate.download @ download = download}"
+          />
+        </sly>
+        </tbody>
+      </table>
+    </div>
+
+    <p
+            data-sly-test="${!hasDownloads}"
+            class="cmp-modal-downloads__empty-text"
+    >
+      ${properties['emptyText'] || "No downloads pending" @ i18n}
+    </p>
+  </div>
+
+
+</sly>
+
+<!--/* AEM Classic notice to authors */-->
+<sly data-sly-test="${config.aemClassic && !wccmode.disabled}">
+  <center>
+    <h2>
+      Asset Share Commons' Downloads Modal only works on AEM as a Cloud Service.
+    </h2>
+    <p>Please refrain from using this component on AEM 6.5.</p>
+  </center>
+</sly>

@@ -1,0 +1,40 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.details.title', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+        data-sly-test.asset="${modelCache['com.adobe.aem.commons.assetshare.content.AssetModel']}"
+        data-sly-use.title="com.adobe.aem.commons.assetshare.components.details.Title"
+        data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+        data-sly-test.ready="${title.ready}"
+>
+  <h1 class="ui header caf-asset-title">
+    <a
+            href="#"
+            data-asset-share-id="return-link"
+            data-asset-share-asset="${asset.path}"
+    >
+      <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="42px"
+              viewBox="0 -960 960 960"
+              width="42px"
+              fill="#fff"
+      >
+        <path
+                d="M560-267.69 347.69-480 560-692.31 588.31-664l-184 184 184 184L560-267.69Z"
+        />
+      </svg>
+    </a>
+    <div class="content asset-title">${title.title}</div>
+  </h1>
+</sly>
+<sly data-sly-call="${placeholderTemplate.placeholder @ isEmpty=!ready}"></sly>
+
+<style>
+  a:hover {
+    color: #ead9ff !important;
+  }
+</style>

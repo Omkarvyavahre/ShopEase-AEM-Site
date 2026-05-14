@@ -1,0 +1,4 @@
+{
+  "author.servlet.u": "$[env:USER_REGISTRATION_AUTHOR_SERVLET_U;default=admin]",
+  "author.servlet.p": "$[secret:USER_REGISTRATION_AUTHOR_SERVLET_P;default=admin]"
+}

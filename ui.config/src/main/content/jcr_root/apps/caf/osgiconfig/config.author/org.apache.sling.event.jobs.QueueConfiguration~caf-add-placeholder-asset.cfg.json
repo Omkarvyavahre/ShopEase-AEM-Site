@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Asset Placeholder Sling Jobs - Unordered",
+  "queue.topics": [
+    "com/caf/core/jobs/import-placeholder-asset"
+  ],
+  "queue.type": "$[env:QUEUE_ADD_PLACEHOLDER_ASSET;default=UNORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": false
+}

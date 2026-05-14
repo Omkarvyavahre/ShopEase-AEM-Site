@@ -1,0 +1,12 @@
+{
+  "smtp.host": "$[env:AEM_PROXY_HOST;default=proxy.tunnel]",
+  "smtp.port": "$[env:EMAIL_PORT;default=30465]",
+  "smtp.user": "$[env:EMAIL_USERNAME;default=apikey]",
+  "smtp.password": "$[secret:EMAIL_PASSWORD]",
+  "from.address": "$[env:EMAIL_FROMADDRESS;default=donotreply-caf@nbcuni.com]",
+  "smtp.ssl": "$[env:EMAIL_SSL;default=true]",
+  "smtp.starttls": "$[env:EMAIL_STARTTLS;default=true]",
+  "smtp.requiretls": "$[env:EMAIL_REQUIRETLS;default=true]",
+  "debug.email": "$[env:EMAIL_DEBUG;default=false]",
+  "oauth.flow": "$[env:EMAIL_OAUTH;default=false]"
+}

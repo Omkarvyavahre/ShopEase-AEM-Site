@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="nt:unstructured">
+    <content jcr:primaryType="nt:unstructured">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs jcr:primaryType="nt:unstructured">
+                <items jcr:primaryType="nt:unstructured">
+                    <details jcr:primaryType="nt:unstructured">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns jcr:primaryType="nt:unstructured">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <col2 jcr:primaryType="nt:unstructured">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <form jcr:primaryType="nt:unstructured">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <authorizableId
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/security/components/form/authorizableidtextfield"
+                                                            fieldLabel="Email Address / User ID"
+                                                            emptyText="Enter an email address for all DAM users. Non-email is only for service accounts."
+                                                            graniteResourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                            name="authorizableId"
+                                                            required="{Boolean}true"/>
+                                                    <profileProps
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <firstName
+                                                                    granite:class="first-name"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="First Name"
+                                                                    name="./profile/givenName"
+                                                                    required="{Boolean}true"/>
+                                                            <lastName
+                                                                    granite:class="last-name"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Last Name"
+                                                                    name="./profile/familyName"
+                                                                    required="{Boolean}true"/>
+                                                            <company
+                                                                    granite:class="company-name"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Company Name"
+                                                                    name="./profile/companyName"
+                                                                    required="{Boolean}true"/>
+                                                            <jobRole
+                                                                    granite:class="job-role"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Job Role"
+                                                                    name="./profile/jobRole"/>
+                                                            <contractNumber
+                                                                    granite:class="contract-number"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Contract Number provided by user (may not be accurate or up to date)"
+                                                                    name="./profile/contractNumber"/>
+                                                            <phone
+                                                                    granite:class="phone"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Phone Number"
+                                                                    name="./profile/phoneNumber"/>
+                                                            <street
+                                                                    granite:class="street"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Street"
+                                                                    name="./profile/street"/>
+                                                            <city
+                                                                    granite:class="city"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="City"
+                                                                    name="./profile/city"/>
+                                                            <postalCode
+                                                                    granite:class="postal-code"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Postal Code"
+                                                                    name="./profile/postalCode"/>
+                                                            <country
+                                                                    granite:class="country"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                                    fieldLabel="Country/Region"
+                                                                    name="./profile/country">
+                                                                <datasource
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/security/components/datasource/countrydatasource"/>
+                                                            </country>
+                                                            <about
+                                                                    granite:class="about"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                                                    fieldLabel="Internal Notes"
+                                                                    name="./profile/aboutMe"/>
+                                                            <title
+                                                                    granite:class="title"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:hideResource="{Boolean}true"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Title"
+                                                                    name="./profile/title"/>
+                                                            <email
+                                                                    granite:class="email"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:hideResource="{Boolean}true"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Email"
+                                                                    name="./profile/email"/>
+                                                            <jobTitle
+                                                                    granite:class="job-title"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:hideResource="{Boolean}true"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Job Title"
+                                                                    name="./profile/jobTitle"/>
+                                                            <gender
+                                                                    granite:class="gender"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:hideResource="{Boolean}true"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                                    fieldLabel="Gender"
+                                                                    name="./profile/gender">
+                                                                <items jcr:primaryType="nt:unstructured">
+                                                                    <default
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            text="Select"
+                                                                            value="\0"/>
+                                                                    <male
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            text="male"
+                                                                            value="male"/>
+                                                                    <female
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            text="female"
+                                                                            value="female"/>
+                                                                </items>
+                                                            </gender>
+                                                            <section-caf-manual-groups-expiration
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="dam/gui/components/admin/schemafield"
+                                                                    fieldLabel="CAF Manual Groups Expiration Settings"
+                                                                    resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                                                <granite:data
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        metaType="section"/>
+                                                                <granite:rendercondition
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="caf/components/renderconditions/mgroupcheck"/>
+                                                            </section-caf-manual-groups-expiration>
+                                                            <caf-groups-expiration-overrides
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    cq:showOnEdit="{Boolean}true"
+                                                                    cq:showOnCreate="{Boolean}false"
+                                                                    disabled="{Boolean}true">
+                                                                <granite:rendercondition
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="caf/components/renderconditions/mgroupcheck"/>
+                                                                <field jcr:primaryType="nt:unstructured"
+                                                                       sling:resourceType="granite/ui/components/coral/foundation/container"
+                                                                       name="./profile/caf-groups-expiration-overrides">
+                                                                    <items jcr:primaryType="nt:unstructured">
+                                                                        <datasource
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="caf/components/services/user-groups-expiration">
+                                                                            <granite:data
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    uri="/conf/caf/services/user-groups-expiration"
+                                                                                    queryString="userPath=${suffixPath @ context='uri'}"/>
+                                                                        </datasource>
+                                                                        <caf-group-id
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="Group Id (read-only)"
+                                                                                name="caf:group-id"
+                                                                                disabled="{Boolean}true"
+                                                                                readOnly="{Boolean}true"
+                                                                        />
+                                                                        <caf-date-added
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                                                                fieldLabel="Date Added to Group (MM-DD-YYYY) (read-only)"
+                                                                                name="caf:date-added"
+                                                                                readOnly="{Boolean}true"
+                                                                                disabled="{Boolean}true"
+                                                                                displayFormat="MM-DD-YYYY"
+                                                                        />
+                                                                        <caf-default-expiration-days
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                                                                fieldLabel="Default Expiration Days for this Group (read-only)"
+                                                                                disabled="{Boolean}true"
+                                                                                readOnly="{Boolean}true"
+                                                                                name="caf:default-expiration-days"
+                                                                        />
+                                                                        <caf-override-expiration-days
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                                                fieldLabel="Expiration Days Override (leave empty to accept default)"
+                                                                                name="caf:override-expiration-days"
+                                                                                emptyText="If necessary, select an override value">
+                                                                            <caf-override-expiration-daysTypeHint
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                                                                                    name="caf:override-expiration-days@TypeHint"
+                                                                                    value="Long"/>
+                                                                            <items jcr:primaryType="nt:unstructured">
+                                                                                <blank
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        text=""
+                                                                                        value="0"/>
+                                                                                <ninety
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        text="90"
+                                                                                        value="90"/>
+                                                                                <one80
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        text="180"
+                                                                                        value="180"/>
+                                                                                <three65
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        text="365"
+                                                                                        value="365"/>
+                                                                            </items>
+                                                                        </caf-override-expiration-days>
+                                                                    </items>
+                                                                </field>
+                                                            </caf-groups-expiration-overrides>
+                                                            <section-caf-from-publish-tier
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="dam/gui/components/admin/schemafield"
+                                                                    fieldLabel="CAF values synced from publish tier"
+                                                                    resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                                                <granite:data
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        metaType="section"/>
+                                                            </section-caf-from-publish-tier>
+                                                            <caf-publish-tier-lastActivityTime
+                                                                    cq:showOnCreate="{Boolean}false"
+                                                                    granite:class="last-activity-time"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/datepicker"
+                                                                    fieldLabel="Last CAF activity date (read-only)"
+                                                                    name="./profile/caf:lastActivityTime"
+                                                                    type="datetime"
+                                                                    emptyText="No activity recorded"
+                                                                    disabled="{Boolean}true"
+                                                                    displayTimezoneMessage="{Boolean}true"
+                                                                    readOnly="{Boolean}true"/>
+                                                            <caf-publish-tier-groups-multifield
+                                                                    cq:showOnCreate="{Boolean}false"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="dam/gui/components/admin/schemafield"
+                                                                    fieldLabel="Groups this user is in on publish (read-only)"
+                                                                    resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    readOnly="{Boolean}true"
+                                                                    disabled="{Boolean}true"
+                                                                    multiple="{Boolean}true"
+                                                                    typeHint="String[]"
+                                                                    showEmptyInReadOnly="{Boolean}false">
+                                                                <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                                                        name="./profile/caf:groupsList"
+                                                                        readOnly="{Boolean}true"
+                                                                        disabled="{Boolean}true"
+                                                                        resourceType="granite/ui/components/coral/foundation/form/textfield">
+                                                                    <granite:data
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            cq-msm-lockable="./caf:groupsList"
+                                                                            metaType="text"
+                                                                            readOnly="{Boolean}true"
+                                                                            disabled="{Boolean}true"
+                                                                            requiredCascading="default"
+                                                                            visibilityCascading="default"/>
+                                                                </field>
+                                                            </caf-publish-tier-groups-multifield>
+                                                            <caf-publish-tier-rsg-propertyid-multifield
+                                                                    cq:showOnCreate="{Boolean}false"
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="dam/gui/components/admin/schemafield"
+                                                                    fieldLabel="RSG Property ids for this user on publish (read-only)"
+                                                                    resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    readOnly="{Boolean}true"
+                                                                    disabled="{Boolean}true"
+                                                                    multiple="{Boolean}true"
+                                                                    typeHint="String[]"
+                                                                    showEmptyInReadOnly="{Boolean}false">
+                                                                <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="dam/gui/components/admin/schemafield"
+                                                                        name="./profile/caf:searchRsgIds"
+                                                                        readOnly="{Boolean}true"
+                                                                        disabled="{Boolean}true"
+                                                                        resourceType="granite/ui/components/coral/foundation/form/textfield">
+                                                                    <granite:data
+                                                                            jcr:primaryType="nt:unstructured"
+                                                                            cq-msm-lockable="./caf:searchRsgIds"
+                                                                            metaType="text"
+                                                                            readOnly="{Boolean}true"
+                                                                            disabled="{Boolean}true"
+                                                                            requiredCascading="default"
+                                                                            visibilityCascading="default"/>
+                                                                </field>
+                                                            </caf-publish-tier-rsg-propertyid-multifield>
+                                                            <password
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:hideResource="{Boolean}false"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/password"
+                                                                    fieldLabel="Password (for internal administrative accounts only)"
+                                                                    name="rep:password"
+                                                                    retype="rep:re-password">
+                                                                <granite:rendercondition
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                                        expression="${requestPathInfo.suffix == null}"/>
+                                                            </password>
+                                                            <re-password
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:hideResource="{Boolean}false"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/password"
+                                                                    fieldLabel="Retype Password (for internal administrative accounts only)"
+                                                                    name="rep:re-password">
+                                                                <granite:rendercondition
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/renderconditions/simple"
+                                                                        expression="${requestPathInfo.suffix == null}"/>
+                                                            </re-password>
+                                                        </items>
+                                                    </profileProps>
+                                                </items>
+                                            </form>
+                                        </items>
+                                    </col2>
+                                </items>
+                            </columns>
+                        </items>
+                    </details>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

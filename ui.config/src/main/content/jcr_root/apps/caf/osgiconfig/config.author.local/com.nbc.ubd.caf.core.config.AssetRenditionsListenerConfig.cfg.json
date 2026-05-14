@@ -1,0 +1,6 @@
+{
+  "renditions.settings": [
+    "1280:1280:tif|tiff:images/jpeg:jpeg"
+  ],
+  "azure.url": "$[env:AZURE_WATERMARKING_HOST;default=http://localhost:7071]/api/RequestRendition"
+}

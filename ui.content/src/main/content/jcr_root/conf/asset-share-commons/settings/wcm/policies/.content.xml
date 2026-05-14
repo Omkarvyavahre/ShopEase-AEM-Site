@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:rep="internal"
+    jcr:mixinTypes="[rep:AccessControllable]"
+    jcr:primaryType="cq:Page">
+    <wcm jcr:primaryType="nt:unstructured">
+        <foundation jcr:primaryType="nt:unstructured">
+            <components jcr:primaryType="nt:unstructured">
+                <responsivegrid jcr:primaryType="nt:unstructured">
+                    <caf_announcements_policy
+                        jcr:description="Isolates the components that can be used for email / web announcements."
+                        jcr:lastModified="{Date}2022-09-15T17:33:31.088-04:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="CAF Announcements"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        components="[/libs/core/wcm/components/download/v2/download,/libs/core/wcm/components/image/v2/image,/libs/core/wcm/components/text/v2/text,/libs/core/wcm/components/title/v3/title,/libs/foundation/components/form/hidden]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2022-09-15T13:40:02.920-04:00"
+                            cq:lastReplicated_publish="{Date}2022-09-15T13:40:02.920-04:00"
+                            cq:lastReplicatedBy="admin"
+                            cq:lastReplicatedBy_publish="admin"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </caf_announcements_policy>
+                </responsivegrid>
+            </components>
+        </foundation>
+    </wcm>
+	<asset-share-commons jcr:primaryType="nt:unstructured">
+        <components jcr:primaryType="nt:unstructured">
+            <structure jcr:primaryType="nt:unstructured">
+                <search-page jcr:primaryType="nt:unstructured">
+                    <policy_1505596518330
+                        jcr:lastModified="{Date}2023-02-23T21:12:37.327+05:30"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Light Theme"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        clientlibs="[]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2023-02-08T11:45:15.437Z"
+                            cq:lastReplicated_publish="{Date}2023-02-08T11:45:15.437Z"
+                            cq:lastReplicatedBy="divya.e.t@pwc.com"
+                            cq:lastReplicatedBy_publish="divya.e.t@pwc.com"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </policy_1505596518330>
+                    <policy_1507903461206
+                        jcr:lastModified="{Date}2023-02-23T21:11:14.917+05:30"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Dark Theme"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        clientlibs="[]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2023-02-22T14:47:35.057Z"
+                            cq:lastReplicated_publish="{Date}2023-02-22T14:47:35.057Z"
+                            cq:lastReplicatedBy="pat.gargiulo@nbcuni.com"
+                            cq:lastReplicatedBy_publish="pat.gargiulo@nbcuni.com"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </policy_1507903461206>
+                </search-page>
+				<page jcr:primaryType="nt:unstructured">
+                    <policy_1505683782054
+                        jcr:lastModified="{Date}2023-02-23T21:19:41.545+05:30"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Light Theme"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        clientlibs="[]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2022-07-03T22:01:29.363Z"
+                            cq:lastReplicated_publish="{Date}2022-07-03T22:01:29.363Z"
+                            cq:lastReplicatedBy="warren.j.barton@pwc.com"
+                            cq:lastReplicatedBy_publish="warren.j.barton@pwc.com"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </policy_1505683782054>
+                    <policy_1507904573557
+                        jcr:lastModified="{Date}2023-02-23T21:13:06.550+05:30"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Dark Theme"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        clientlibs="[]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2023-01-24T13:14:17.932Z"
+                            cq:lastReplicated_publish="{Date}2023-01-24T13:14:17.932Z"
+                            cq:lastReplicatedBy="svc-migration-2"
+                            cq:lastReplicatedBy_publish="svc-migration-2"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </policy_1507904573557>
+                </page>
+				<details-page jcr:primaryType="nt:unstructured">
+                    <policy_1507903894205
+                        jcr:lastModified="{Date}2023-02-23T21:11:30.790+05:30"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Dark Theme"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        clientlibs="[]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2023-01-24T13:15:08.470Z"
+                            cq:lastReplicated_publish="{Date}2023-01-24T13:15:08.470Z"
+                            cq:lastReplicatedBy="svc-migration-2"
+                            cq:lastReplicatedBy_publish="svc-migration-2"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </policy_1507903894205>
+                    <policy_1505268753836
+                            jcr:lastModified="{Date}2023-03-05T20:41:10.365-05:00"
+                            jcr:lastModifiedBy="admin"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Asset Share Commons - Asset Details"
+                            sling:resourceType="wcm/core/components/policy/policy"
+                            components="[group:Asset Share Commons - Content,group:Asset Share Commons - Details,/apps/caf/components/pdfviewer]">
+                        <jcr:content
+                                cq:lastReplicated="{Date}2022-10-20T20:56:19.896Z"
+                                cq:lastReplicated_publish="{Date}2022-10-20T20:56:19.896Z"
+                                cq:lastReplicatedBy="warren.j.barton@pwc.com"
+                                cq:lastReplicatedBy_publish="warren.j.barton@pwc.com"
+                                cq:lastReplicationAction="Activate"
+                                cq:lastReplicationAction_publish="Activate"
+                                jcr:mixinTypes="[cq:ReplicationStatus]"
+                                jcr:primaryType="nt:unstructured"/>
+                    </policy_1505268753836>
+                    <policy_1507904632283
+                        jcr:lastModified="{Date}2023-02-23T21:12:10.433+05:30"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Light Theme"
+                        sling:resourceType="wcm/core/components/policy/policy"
+                        clientlibs="[]">
+                        <jcr:content
+                            cq:lastReplicated="{Date}2023-01-24T13:14:58.535Z"
+                            cq:lastReplicated_publish="{Date}2023-01-24T13:14:58.535Z"
+                            cq:lastReplicatedBy="svc-migration-2"
+                            cq:lastReplicatedBy_publish="svc-migration-2"
+                            cq:lastReplicationAction="Activate"
+                            cq:lastReplicationAction_publish="Activate"
+                            jcr:mixinTypes="[cq:ReplicationStatus]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </policy_1507904632283>
+                </details-page>
+			</structure>
+		</components>
+    </asset-share-commons>		
+    <caf jcr:primaryType="nt:unstructured">
+        <components jcr:primaryType="nt:unstructured">
+            <asset-share-commons jcr:primaryType="nt:unstructured">
+                <structure jcr:primaryType="nt:unstructured">
+                    <user-menu jcr:primaryType="nt:unstructured">
+                        <caf_usermenu_policy
+                            jcr:lastModified="{Date}2022-10-12T20:01:48.053+05:30"
+                            jcr:lastModifiedBy="admin"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="CAF User Menu Policy"
+                            sling:resourceType="wcm/core/components/policy/policy"
+                            greeting="Hello,"
+                            logInLabel="Log In"
+                            logInLink="/content/asset-share-commons/login.html"
+                            logOutLabel="Log Out"
+                            logOutLink="/system/sling/logout.html">
+                            <jcr:content jcr:primaryType="nt:unstructured"/>
+                        </caf_usermenu_policy>
+                    </user-menu>
+                </structure>
+            </asset-share-commons>
+        </components>
+    </caf>
+    <rep:policy/>
+</jcr:root>

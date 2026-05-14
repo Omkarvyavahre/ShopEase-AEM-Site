@@ -1,0 +1,4 @@
+{
+    "enabled": "$[env:DOWNLOAD_SERVLET_ENABLED;default=true]",
+    "asset.download.prezip.maxcontentsize": "$[env:DOWNLOAD_SERVLET_PREZIP_MAX;default=53687091200]"
+}

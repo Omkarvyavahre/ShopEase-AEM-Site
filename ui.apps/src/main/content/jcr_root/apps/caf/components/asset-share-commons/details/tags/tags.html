@@ -1,0 +1,28 @@
+
+<sly data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+     data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+     data-sly-set.asset="${modelCache['com.adobe.aem.commons.assetshare.content.AssetModel']}"
+     data-sly-use.field="com.adobe.aem.commons.assetshare.components.details.Tags"
+     data-sly-test.ready="${field.ready}">
+
+    <sly data-sly-test.emptyValue="${!field.empty}">
+
+        <div class="cmp cmp-details-tags">
+
+            <div class="ui basic segment caf-metadata-parent ${properties['cssClassName']}">
+                <h4 class="ui header caf-metadata-field-name" data-sly-test="${!properties['hideLabel']}">${properties['label'] @ i18n}</h4>
+
+                <p data-sly-test.empty="${field.tagTitles.size == 0}">${properties['emptyText'] @ i18n}</p>
+
+                <div class="ui labels"
+                     data-sly-list.tagTitle="${field.tagTitles}">
+                    <div class="ui basic large label caf-metadata-field-values">
+                        ${tagTitle}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </sly>
+</sly>

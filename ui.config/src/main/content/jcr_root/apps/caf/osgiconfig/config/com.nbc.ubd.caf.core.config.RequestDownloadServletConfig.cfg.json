@@ -1,0 +1,11 @@
+{
+  "number.of.days.for.downloads.history": "$[env:DOWNLOADS_HISTORY_DAYS;default=3]",
+  "number.of.days.for.admin.downloads.history": "$[env:DOWNLOADS_HISTORY_DAYS_ADMIN;default=7]",
+  "allow_user_retry": "$[env:DOWNLOADS_ENABLE_USER_RETRY;default=false]",
+  "allow_admin_retry": "$[env:DOWNLOADS_ENABLE_ADMIN_RETRY;default=false]",
+  "enable.watermarking.retries": "$[env:DOWNLOADS_ENABLE_AUTO_RETRY;default=false]",
+  "auto.retry.minutes": "$[env:DOWNLOADS_WATERMARKING_RETRY_MINUTES;default=75]",
+  "auto_retry_job_minutes": "$[env:DOWNLOADS_WATERMARKING_RETRY_JOB_MINUTES;default=15]",
+  "auto_retry_max_attempts": "$[env:DOWNLOADS_WATERMARKING_RETRY_MAX_ATTEMPTS;default=5]",
+  "processing.minutes.retry.threshold": "$[env:DOWNLOADS_PROCESSING_MINUTES;default=30]"
+}

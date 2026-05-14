@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Manage CUGs and Users Sling Jobs",
+  "queue.topics": [
+    "com/caf/core/jobs/managecugs"
+  ],
+  "queue.type": "$[env:QUEUE_MANAGECUGS;default=UNORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

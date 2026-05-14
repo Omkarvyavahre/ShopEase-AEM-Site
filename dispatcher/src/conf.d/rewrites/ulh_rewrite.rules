@@ -1,0 +1,38 @@
+
+# prevent access to ULH pages when using the CAF domain
+#RewriteCond %{HTTP_HOST} ^creativeassets\.nbcuni\.com$ [NC]
+#RewriteCond %{REQUEST_URI} ^/content/nbcu-pe-licensees/.*$
+#RewriteRule ^.*$ - [F,L]  # This will return a 403 Forbidden for matched requests
+
+# prevent access to CAF pages when using the ULH domain
+RewriteCond %{HTTP_HOST} ^universallicenseehub\.nbcuni\.com$ [NC]
+RewriteCond %{REQUEST_URI} ^/content/asset-share-commons/.*$
+RewriteRule ^.*$ - [F,L]  # This will return a 403 Forbidden for matched requests
+
+# Relative ULH saml_login from root to conf node path
+RewriteRule ^/ulh/saml_login$ /conf/caf/services/redirect-saml-ulh/saml_login [NC,PT,L]
+
+# Absolute ULH saml_login from root to conf node path
+RewriteCond %{HTTP_HOST} ^universallicenseehub\.nbcuni\.com$ [NC]
+RewriteRule ^/saml_login$ /conf/caf/services/redirect-saml-ulh/saml_login [NC,PT,L]
+
+# rewrite for root redirect
+RewriteCond %{HTTP_HOST} ^universallicenseehub\.nbcuni\.com$ [NC]
+RewriteRule ^/?$ /content/nbcu-pe-licensees/en/home.html [PT,L,QSA]
+
+# default ULH redirect
+RewriteCond %{HTTP_HOST} ^universallicenseehub\.nbcuni\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/apps
+RewriteCond %{REQUEST_URI} !^/bin
+RewriteCond %{REQUEST_URI} !^/content
+RewriteCond %{REQUEST_URI} !^/etc
+RewriteCond %{REQUEST_URI} !^/home
+RewriteCond %{REQUEST_URI} !^/libs
+RewriteCond %{REQUEST_URI} !^/saml_login
+RewriteCond %{REQUEST_URI} !^/system
+RewriteCond %{REQUEST_URI} !^/tmp
+RewriteCond %{REQUEST_URI} !^/var
+RewriteCond %{REQUEST_URI} !^/security
+RewriteCond %{REQUEST_URI} !^/aem
+RewriteCond %{REQUEST_URI} (.html|.jpe?g|.png|.svg)$
+RewriteRule ^/(.*)$ /content/nbcu-pe-licensees/$1 [PT,L,QSA]

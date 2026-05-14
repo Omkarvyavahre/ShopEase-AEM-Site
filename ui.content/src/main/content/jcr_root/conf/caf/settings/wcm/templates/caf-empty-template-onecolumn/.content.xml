@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    jcr:primaryType="cq:Template">
+    <jcr:content
+        cq:lastModified="{Date}2022-06-27T16:09:55.327Z"
+        cq:lastModifiedBy="warren.j.barton@pwc.com"
+        cq:templateType="/conf/caf/settings/wcm/template-types/caf-page-onecolumn"
+        jcr:description="CAF Empty One Column Template with Dark Theme enabled."
+        jcr:primaryType="cq:PageContent"
+        jcr:title="CAF Empty One Column Template "
+        status="enabled"/>
+</jcr:root>

@@ -1,0 +1,31 @@
+
+<template data-sly-template.card="${@ asset = result, config = config, assetShareCollectionConfig = assetShareCollectionConfig }">
+
+    <article
+            data-asset-share-id="asset"
+            data-asset-share-asset="${asset.path}"
+            id="${asset.path}"
+            class="ui card cmp-card">
+
+        <a class="image cmp-image__wrapper--card" href="${asset.searchPageUrl}${asset.path}">
+            <img src="${asset.thumbnail || properties['missingImage'] @ context = 'attribute'}"
+                 class="cmp-image--card"
+                 alt="${asset.properties['title']}"/>
+        </a>
+
+        <a class="featured-a" href="${asset.searchPageUrl}${asset.path}">
+            <div class="featured-content">
+                ${asset.title}
+            </div>
+        </a>
+
+
+    </article>
+
+</template>
+
+<template data-sly-template.noResults="${@ search = search, config = config }">
+    <h1 class="ui center aligned header">
+        ${properties['noResultsText'] @ i18n}
+    </h1>
+</template>

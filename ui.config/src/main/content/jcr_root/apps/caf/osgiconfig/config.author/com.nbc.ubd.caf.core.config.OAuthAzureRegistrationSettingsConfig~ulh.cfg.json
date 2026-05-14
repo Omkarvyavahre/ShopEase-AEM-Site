@@ -1,0 +1,13 @@
+{
+  "id": "ulh",
+  "client.id": "$[env:OAUTH_CLIENT_ID_ULH]",
+  "client.secret": "$[secret:OAUTH_CLIENT_SECRET_ULH]",
+  "oauth.default.group": "$[env:OAUTH_DEFAULT_GROUP_ULH]",
+  "token.url.key": "$[secret:USER_REGISTRATION_TOKEN_URL_KEY_ULH]",
+  "reg.url": "$[env:USER_REGISTRATION_REG_URL_ULH]",
+  "reg.sub.key": "$[secret:USER_REGISTRATION_REG_SUBSCRIPTION_KEY_ULH]",
+  "reg.app.name": "$[env:USER_REGISTRATION_REG_APP_NAME_ULH]",
+  "mtls.enabled": "$[env:USER_REGISTRATION_MTLS_ENABLED_ULH]",
+  "mtls.cert.path": "$[env:USER_REGISTRATION_MTLS_CERT_PATH_ULH]",
+  "mtls.p": "$[secret:USER_REGISTRATION_MTLS_P_ULH]"
+}

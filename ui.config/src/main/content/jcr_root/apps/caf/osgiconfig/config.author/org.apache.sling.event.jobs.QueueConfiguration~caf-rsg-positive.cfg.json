@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF RSG Sling Jobs - Positive",
+  "queue.topics": [
+    "com/caf/core/jobs/rsg/positive-property"
+  ],
+  "queue.type": "$[env:QUEUE_RSG_POSITIVE;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

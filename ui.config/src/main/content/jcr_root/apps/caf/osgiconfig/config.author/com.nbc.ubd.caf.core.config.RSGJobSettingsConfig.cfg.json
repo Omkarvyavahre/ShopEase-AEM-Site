@@ -1,0 +1,12 @@
+{
+  "rsgHostname": "$[env:RSG_SFTP_HOSTNAME;default=proxy.tunnel]",
+  "rsgPort": "$[env:RSG_SFTP_PORT;default=30022]",
+  "rsgU": "$[env:RSG_SFTP_U;default=nbcunidm]",
+  "rsgP": "$[secret:RSG_SFTP_P]",
+  "rsgFolder": "$[env:RSG_SFTP_FOLDER;default=TEST_FromNBCUNI]",
+  "rsgEnabled": "$[env:RSG_ENABLED;default=true]",
+  "doCheckTermDates": "$[env:RSG_DO_CHECK_TERM_DATES;default=false]",
+  "doRemovals": "$[env:RSG_DO_REMOVALS;default=true]",
+  "doReplication": "$[env:RSG_DO_REPLICATION;default=true]",
+  "doReplicateAllGroups": "$[env:RSG_DO_REPLICATE_ALL_GROUPS;default=true]"
+}

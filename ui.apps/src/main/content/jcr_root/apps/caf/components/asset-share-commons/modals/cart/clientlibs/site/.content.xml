@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          jcr:primaryType="cq:ClientLibraryFolder"
+          categories="[caf.cart]"
+          dependencies="[asset-share-commons.cart,asset-share-commons.site.semantic-ui.modal,asset-share-commons.site.semantic-ui.components.modals.license,asset-share-commons.site.semantic-ui.components.modals.download,asset-share-commons.site.semantic-ui.components.modals.share]"
+          jsProcessor="[min:gcc,default:none]"
+          allowProxy="{Boolean}true"/>

@@ -1,0 +1,16 @@
+{
+  "facets.enabled": "$[env:SEARCH_FACETS_ENABLED;default=true]",
+  "add.default.asc.excluded.paths": "$[env:SEARCH_ADD_DEFAULT_ASC_EXCLUDED_PATHS;default=true]",
+  "embargo.enabled": "$[env:SEARCH_EMBARGO_ENABLED;default=false]",
+  "embargo.pod.enabled": "$[env:SEARCH_EMBARGO_POD_ENABLED;default=false]",
+  "do.allowed.and.excluded.path.rollups": "$[env:SEARCH_DO_PATH_ROLLUPS;default=false]",
+  "do.empty.cug.check": "$[env:SEARCH_DO_EMPTY_CUG_CHECK;default=false]",
+  "filter.by.rsg.ids": "$[env:SEARCH_FILTER_BY_RSG_IDS;default=true]",
+  "do.query.path.exclusions": "$[env:SEARCH_DO_QUERY_EXCLUSIONS;default=false]",
+  "do.query.cache": "$[env:SEARCH_DO_QUERY_CACHE;default=true]",
+  "search.query.cache.duration.minutes": "$[env:SEARCH_QUERY_CACHE_DURATION_MINUTES;default=5]",
+  "ignore.querystring.paths": "$[env:SEARCH_IGNORE_QUERYSTRING_PATHS;default=true]",
+  "do.download.access.check": "$[env:SEARCH_DOWNLOAD_ACCESS_CHECK;default=false]",
+  "do.watermark.check": "$[env:SEARCH_WATERMARK_CHECK;default=true]",
+  "do.external.user.queries": "$[env:SEARCH_EXTERNAL_USER_QUERIES;default=false]"
+}

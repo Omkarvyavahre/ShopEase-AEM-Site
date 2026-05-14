@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="nt:unstructured">
+    <content jcr:primaryType="nt:unstructured">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs jcr:primaryType="nt:unstructured">
+                <items jcr:primaryType="nt:unstructured">
+                    <details jcr:primaryType="nt:unstructured">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns jcr:primaryType="nt:unstructured">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <col2 jcr:primaryType="nt:unstructured">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <form jcr:primaryType="nt:unstructured">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <authorizableId
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/security/components/form/authorizableidtextfield"
+                                                            fieldLabel="ID"
+                                                            graniteResourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                            name="authorizableId"
+                                                            required="{Boolean}true"/>
+                                                    <groupName
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                            fieldLabel="Name"
+                                                            name="./profile/givenName"/>
+                                                    <groupDescription
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                                            fieldLabel="Description"
+                                                            name="./profile/aboutMe"/>
+
+                                                    <section-expiration
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="dam/gui/components/admin/schemafield"
+                                                            fieldLabel="CAF Manual Group Membership Expiration Settings"
+                                                            resourceType="dam/gui/coral/components/admin/schemaforms/formbuilder/sectionfield">
+                                                        <granite:rendercondition
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="caf/components/renderconditions/mgroupcheck"/>
+                                                        <granite:data
+                                                                jcr:primaryType="nt:unstructured"
+                                                                metaType="section"/>
+                                                    </section-expiration>
+                                                    <caf-default-expiration-days
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                                            fieldLabel="Global Default Expiration Days for Manual Group Memberships (read-only)"
+                                                            name="./profile/caf:default-expiration-days"
+                                                            readOnly="{Boolean}true"
+                                                            value=""
+                                                            granite:class="js-caf-default-expiration">
+                                                        <granite:rendercondition
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="caf/components/renderconditions/mgroupcheck"/>
+                                                    </caf-default-expiration-days>
+                                                    <caf-override-expiration-days
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                            fieldLabel="Expiration Days Override for this Group (leave blank to accept the global default)"
+                                                            name="./profile/caf:override-expiration-days"
+                                                            emptyText="If necessary, select an override value">
+                                                        <caf-override-expiration-daysTypeHint
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                                                                name="./profile/caf:override-expiration-days@TypeHint"
+                                                                value="Long"/>
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <blank
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    text=""
+                                                                    value="0"/>
+                                                            <ninety
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    text="90"
+                                                                    value="90"/>
+                                                            <one80
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    text="180"
+                                                                    value="180"/>
+                                                            <three65
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    text="365"
+                                                                    value="365"/>
+                                                        </items>
+                                                        <granite:rendercondition
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="caf/components/renderconditions/mgroupcheck"/>
+                                                    </caf-override-expiration-days>
+                                                </items>
+                                            </form>
+                                        </items>
+                                    </col2>
+                                </items>
+                            </columns>
+                        </items>
+                    </details>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

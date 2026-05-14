@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="cq:Page">
+    <jcr:content
+            cq:designPath="/libs/settings/wcm/designs/default"
+            cq:lastModified="{Date}2023-03-24T14:37:48.265Z"
+            cq:lastModifiedBy="durga.kavali@pwc.com"
+            cq:template="/libs/cq/workflow/templates/model"
+            jcr:primaryType="cq:PageContent"
+            jcr:title="CAF: Asset Request Workflow"
+            sling:resourceType="cq/workflow/components/pages/model"
+            lastSynced="{Date}2023-03-24T14:37:54.851Z"
+            workflowStages="[Review,Approve,Reject]">
+        <flow
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="foundation/components/parsys">
+            <process
+                    jcr:lastModified="{Date}2023-03-24T14:37:48.255Z"
+                    jcr:lastModifiedBy="durga.kavali@pwc.com"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="Send email notification"
+                    sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                        jcr:primaryType="nt:unstructured"
+                        PROCESS="com.nbc.ubd.caf.core.workflow.SendAssetRequestEmail"
+                        PROCESS_AUTO_ADVANCE="true"/>
+            </process>
+            <participant
+                    jcr:lastModified="{Date}2023-03-22T15:44:38.742Z"
+                    jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="GAM Approval"
+                    sling:resourceType="cq/workflow/components/model/participant">
+                <metaData
+                        jcr:primaryType="nt:unstructured"
+                        DO_NOTIFY="true"
+                        PARTICIPANT="philip.wang@pwc.com"/>
+            </participant>
+            <or_1314797101
+                    jcr:lastModified="{Date}2023-03-03T16:36:03.448+05:30"
+                    jcr:lastModifiedBy="admin"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="Approve Reject"
+                    sling:resourceType="cq/workflow/components/model/or"
+                    branches="2"
+                    branchName1="approve"
+                    branchName2="reject"
+                    branchOrder="[0,1]"
+                    orSplit="true">
+                <_x0031_
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/flow/components/parsys">
+                    <participant
+                            jcr:lastModified="{Date}2023-03-22T15:55:55.305Z"
+                            jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Confirm that the asset exists in AEM"
+                            sling:resourceType="cq/workflow/components/model/participant">
+                        <metaData
+                                jcr:primaryType="nt:unstructured"
+                                DO_NOTIFY="true"
+                                PARTICIPANT="philip.wang@pwc.com"
+                                workflowStage="Approve"/>
+                    </participant>
+                    <or
+                            jcr:lastModified="{Date}2023-03-22T15:53:07.935Z"
+                            jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Approval or Rejection"
+                            sling:resourceType="cq/workflow/components/model/or"
+                            branches="2"
+                            branchName1="Exists"
+                            branchName2="Does Not Exist"
+                            branchOrder="[0,1]"
+                            default1="true"
+                            orSplit="true">
+                        <_x0031_
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="cq/flow/components/parsys">
+                            <participant
+                                    jcr:lastModified="{Date}2023-03-22T15:54:01.944Z"
+                                    jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                                    jcr:primaryType="nt:unstructured"
+                                    jcr:title="Manually set access and release asset"
+                                    sling:resourceType="cq/workflow/components/model/participant">
+                                <metaData
+                                        jcr:primaryType="nt:unstructured"
+                                        DO_NOTIFY="true"
+                                        PARTICIPANT="philip.wang@pwc.com"/>
+                            </participant>
+                        </_x0031_>
+                        <_x0032_
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="cq/flow/components/parsys">
+                            <dynamic_participant_
+                                    jcr:lastModified="{Date}2023-03-22T15:56:56.432Z"
+                                    jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                                    jcr:primaryType="nt:unstructured"
+                                    jcr:title="Does the asset exist to be added to AEM?"
+                                    sling:resourceType="cq/workflow/components/model/dynamic_participant">
+                                <metaData
+                                        jcr:primaryType="nt:unstructured"
+                                        DYNAMIC_PARTICIPANT="/libs/workflow/scripts/projects/AssignToPreviousComplete.ecma"/>
+                            </dynamic_participant_>
+                            <or
+                                    jcr:lastModified="{Date}2023-03-22T15:58:28.080Z"
+                                    jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                                    jcr:primaryType="nt:unstructured"
+                                    jcr:title="Asset exists to be added to AEM?"
+                                    sling:resourceType="cq/workflow/components/model/or"
+                                    branches="2"
+                                    branchName1="Yes - Provide asset(s)"
+                                    branchName2="No - Provide comments and recommendations"
+                                    branchOrder="[0,1]"
+                                    orSplit="true">
+                                <_x0031_
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/flow/components/parsys">
+                                    <participant_copy
+                                            jcr:lastModified="{Date}2023-03-22T15:54:01.944Z"
+                                            jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                                            jcr:primaryType="nt:unstructured"
+                                            jcr:title="Manually set access and release asset"
+                                            sling:resourceType="cq/workflow/components/model/participant">
+                                        <metaData
+                                                jcr:primaryType="nt:unstructured"
+                                                DO_NOTIFY="true"
+                                                PARTICIPANT="philip.wang@pwc.com"/>
+                                    </participant_copy>
+                                </_x0031_>
+                                <_x0032_
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/flow/components/parsys">
+                                    <participant_1491141662
+                                            jcr:lastModified="{Date}2023-03-22T15:59:50.109Z"
+                                            jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                                            jcr:primaryType="nt:unstructured"
+                                            jcr:title="Provide comments and recommendations"
+                                            sling:resourceType="cq/workflow/components/model/participant">
+                                        <metaData
+                                                jcr:primaryType="nt:unstructured"
+                                                DO_NOTIFY="true"
+                                                PARTICIPANT="philip.wang@pwc.com"/>
+                                    </participant_1491141662>
+                                </_x0032_>
+                            </or>
+                        </_x0032_>
+                    </or>
+                </_x0031_>
+                <_x0032_
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/flow/components/parsys">
+                    <dynamic_participant
+                            jcr:lastModified="{Date}2023-03-22T16:02:29.866Z"
+                            jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Asset Rejected"
+                            sling:resourceType="cq/workflow/components/model/dynamic_participant">
+                        <metaData
+                                jcr:primaryType="nt:unstructured"
+                                DO_NOTIFY="true"
+                                DYNAMIC_PARTICIPANT="/libs/workflow/scripts/projects/AssignToPreviousComplete.ecma"
+                                PROCESS_ARGS="Asset-VP Review Rejected"/>
+                    </dynamic_participant>
+                </_x0032_>
+            </or_1314797101>
+        </flow>
+    </jcr:content>
+</jcr:root>

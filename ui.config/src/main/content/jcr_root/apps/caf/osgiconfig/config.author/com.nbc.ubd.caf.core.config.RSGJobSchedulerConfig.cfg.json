@@ -1,0 +1,4 @@
+{
+  "pst.hour": "$[env:RSG_SCHEDULE_PST_HOUR;default=1]",
+  "minute": "$[env:RSG_SCHEDULE_MINUTE;default=15]"
+}

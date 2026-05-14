@@ -1,0 +1,8 @@
+{
+  "org.apache.sling.commons.log.level": "WARN",
+  "org.apache.sling.commons.log.names": [
+    "com.day.cq.search",
+    "org.apache.jackrabbit.oak.query",
+    "org.apache.jackrabbit.oak.plugins.index"
+  ]
+}

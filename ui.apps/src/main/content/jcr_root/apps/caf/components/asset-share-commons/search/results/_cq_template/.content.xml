@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    cardResultResourceType="/apps/caf/components/asset-share-commons/search/results/result/card"
+    guessTotal="{Long}100"
+    layout="card"
+    limit="{Long}24"
+    listResultResourceType="/apps/caf/components/asset-share-commons/search/results/result/list"
+    loadMoreLabel="Load more"
+    noResultsText="Your search did not match any assets."
+    orderBy="@jcr:score"
+    orderBySort="desc"
+    paths="[/content/dam]"/>

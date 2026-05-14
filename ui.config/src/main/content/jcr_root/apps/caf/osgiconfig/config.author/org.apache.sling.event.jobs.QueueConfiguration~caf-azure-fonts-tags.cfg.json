@@ -1,0 +1,12 @@
+{
+  "queue.name": "CAF Azure Sling Jobs",
+  "queue.topics": [
+    "com/caf/core/jobs/azureupdatefonts",
+    "com/caf/core/jobs/azureupdatefontsuploadstatus",
+    "com/caf/core/jobs/updateTagsInAzureTopic"
+  ],
+  "queue.type": "ORDERED",
+  "queue.maxparallel": 1,
+  "queue.retries": 1,
+  "queue.keepJobs": true
+}

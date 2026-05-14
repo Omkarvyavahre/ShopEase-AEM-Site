@@ -1,0 +1,6 @@
+{
+  "runDefaultWorkflow": true,
+  "postProcWorkflowsByPath": [
+    "/content/dam/caf/en:/var/workflow/models/caf-custom-post-processing-renditions"
+  ]
+}

@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          jcr:mixinTypes="[granite:InternalArea]"
+          jcr:primaryType="cq:Page">
+    <jcr:content
+            jcr:primaryType="nt:unstructured"
+            jcr:title="Assets Admin Search Rail"
+            sling:resourceType="granite/ui/components/coral/foundation/container"
+            maxGeneratedOrder="20"
+            predicatesConfig="/mnt/overlay/settings/dam/search/facets/formbuilderconfig/predicatetypes">
+        <items jcr:primaryType="nt:unstructured">
+            <fulltext
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/fulltextpredicate"
+                    emptyText="Enter Keyword(s)"
+                    fieldLabel="Fulltext Predicate"
+                    listOrder="1"
+                    metaType="fulltext"/>
+            <pathbrowser
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/pathbrowserpredicate"
+                    emptyText="Select Search Directory"
+                    fieldLabel="Path Browser"
+                    labelled="Select the repository folder to filter searches."
+                    listOrder="2"
+                    metaType="pathbrowser"
+                    nodeTypes="nt:folder, sling:Folder, sling:OrderedFolder"
+                    rootPath="/content/dam"/>
+            <searchtype
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/searchtypepredicate"
+                    fieldLabel="Show"
+                    metaType="searchtype"/>
+            <caf-studio
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Studio"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:studio"
+                    rootPath="/content/cq:tags/caf-tags/studio"/>
+            <caf-ip-family
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF IP Family"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:ip-family"
+                    rootPath="/content/cq:tags/caf-tags/ip-family"/>
+            <caf-property
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Property"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:property"
+                    rootPath="/content/cq:tags/caf-tags/property"/>
+            <caf-contentengine
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Content Engine"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:contentengine"
+                    rootPath="/content/cq:tags/caf-tags/content-engine"/>
+            <caf-assettype
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Asset Type"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:assettype"
+                    rootPath="/content/cq:tags/caf-tags/asset-type"/>
+            <caf-assetcategory-hidden
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Parent Asset Categories (without Asset Types)"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:assetcategory"
+                    rootPath="/content/cq:tags/caf-tags/asset-type"/>
+            <caf-regions-countries
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Regions and Countries"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:regions-countries"
+                    rootPath="/content/cq:tags/caf-tags/regions-and-countries"/>
+            <caf-regions
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Parent Regions (without Countries)"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:regions"
+                    rootPath="/content/cq:tags/caf-tags/regions-and-countries"/>
+            <caf-category
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Category"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:category"
+                    rootPath="/content/cq:tags/caf-tags/category"/>
+            <caf-seasontype
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Season Type"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:season-type"
+                    rootPath="/content/cq:tags/caf-tags/seasons"/>
+            <caf-eventtype
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Event Type"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:eventtype"
+                    rootPath="/content/cq:tags/caf-tags/event-types"/>
+            <caf-character
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Character"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:character"
+                    rootPath="/content/cq:tags/caf-tags/character"/>
+            <caf-partner
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    fieldLabel="CAF Partner"
+                    listOrder="2"
+                    metaType="tags"
+                    name="jcr:content/metadata/caf:partner"
+                    rootPath="/content/cq:tags/caf-tags/partner"/>
+            <mimetype
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/omnisearchpredicates/filetypepredicate"
+                    fieldLabel="File Type"
+                    headingLevel="3"
+                    isSuggestable="{Boolean}true"
+                    listOrder="3"
+                    metaType="filetypelist"
+                    name="jcr:content/metadata/dc:format"
+                    open="{Boolean}false"
+                    optionPaths="/libs/dam/content/predicates/omnisearch/mimetypes"
+                    text="File Type"
+                    value="true"/>
+            <dms7
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <granite:rendercondition
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/foundation/renderconditions/and">
+                    <dms7feature
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/foundation/renderconditions/feature"
+                            feature="com.adobe.dam.asset.scene7.feature.flag"/>
+                </granite:rendercondition>
+                <items jcr:primaryType="nt:unstructured">
+                    <dmscene7
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/optionspredicate"
+                            fieldLabel="File Type"
+                            isSuggestable="{Boolean}true"
+                            listOrder="3"
+                            metaType="listoptions"
+                            name="jcr:content/metadata/dc:format"
+                            open="{Boolean}false"
+                            optionPaths="/libs/dam/content/predicates/dmscene7"
+                            text="Dynamic Media"
+                            value="true"/>
+                </items>
+            </dms7>
+            <filesize
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/filesizepredicate"
+                    fieldLabel="File Size"
+                    listOrder="4"
+                    metaType="filesize"
+                    name="jcr:content/metadata/dam:size"
+                    open="{Boolean}false"
+                    optionPaths="[/libs/dam/options/predicates/filesize]"
+                    text="File Size"/>
+            <createdcontainer
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <createddate
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/omnisearchpredicates/daterangepredicate"
+                            afterLabel="Created After"
+                            beforeLabel="Created Before"
+                            displayedFormat="D MMMM YYYY hh:mm a"
+                            fieldLabel="Created Date"
+                            listOrder="27"
+                            metaType="daterange"
+                            name="jcr:created"
+                            numericOffset="1"
+                            open="{Boolean}false"
+                            text="Created Date"/>
+                    <createdbygroup
+                            granite:class="group-predicate--overflow-visible"
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                            fieldLabel="Created By"
+                            headingLevel="3"
+                            listOrder="28"
+                            metaType="createdbygroup"
+                            open="{Boolean}false"
+                            text="Created By">
+                        <items jcr:primaryType="nt:unstructured">
+                            <createdbypredicate
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/userpredicate"
+                                    emptyText="Created By"
+                                    fieldLabel="Created By"
+                                    listOrder="29"
+                                    metaType="user"
+                                    name="jcr:createdBy"
+                                    text="Created By"/>
+                        </items>
+                    </createdbygroup>
+                </items>
+            </createdcontainer>
+            <assetlastmodified
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/omnisearchpredicates/daterangepredicate"
+                    afterLabel="Modified After"
+                    beforeLabel="Modified Before"
+                    displayedFormat="D MMMM YYYY hh:mm a"
+                    fieldLabel="Last Modified"
+                    listOrder="5"
+                    metaType="daterange"
+                    name="jcr:content/jcr:lastModified"
+                    numericOffset="1"
+                    open="{Boolean}false"
+                    text="Last Modified"/>
+            <lastmodifiedbycontainer
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <lastmodifiedbygroup
+                            granite:class="group-predicate--overflow-visible"
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                            fieldLabel="Last Modified By"
+                            headingLevel="3"
+                            listOrder="30"
+                            metaType="lastmodifiedbygroup"
+                            open="{Boolean}false"
+                            text="Last Modified By">
+                        <items jcr:primaryType="nt:unstructured">
+                            <lastmodifiedbypredicate
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/userpredicate"
+                                    emptyText="Last Modified By"
+                                    fieldLabel="Last Modified By"
+                                    listOrder="31"
+                                    metaType="user"
+                                    name="jcr:content/jcr:lastModifiedBy"
+                                    text="Last Modified By"/>
+                        </items>
+                    </lastmodifiedbygroup>
+                </items>
+            </lastmodifiedbycontainer>
+            <languagecontainer
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <languagegroup
+                            granite:class="group-predicate--overflow-visible"
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                            fieldLabel="Language"
+                            headingLevel="3"
+                            listOrder="35"
+                            metaType="languagegroup"
+                            open="{Boolean}false"
+                            text="Language">
+                        <items jcr:primaryType="nt:unstructured">
+                            <languagepredicate
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/languagepredicate"
+                                    emptyText="Language"
+                                    fieldLabel="Language"
+                                    listOrder="36"
+                                    metaType="language"
+                                    name="language"
+                                    text="Language"/>
+                        </items>
+                    </languagegroup>
+                </items>
+            </languagecontainer>
+            <statusgroup
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                    fieldLabel="Status"
+                    headingLevel="3"
+                    listOrder="21"
+                    metaType="statusgroup"
+                    open="{Boolean}false"
+                    text="Status">
+                <items jcr:primaryType="nt:unstructured">
+                    <publish
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/publishpredicate"
+                            fieldLabel="Publish"
+                            headingLevel="4"
+                            isSuggestable="{Boolean}true"
+                            listOrder="6"
+                            metaType="publish"
+                            name="jcr:content/cq:lastReplicationAction"
+                            open="{Boolean}false"
+                            optionPaths="/libs/dam/options/predicates/publish"
+                            singleSelect="{Boolean}true"
+                            text="Publish"
+                            value="true"/>
+                    <publishedcontainer
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                        <items jcr:primaryType="nt:unstructured">
+                            <publisheddate
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="dam/gui/coral/components/admin/customsearch/omnisearchpredicates/daterangepredicate"
+                                    afterLabel="Published After"
+                                    beforeLabel="Published Before"
+                                    displayedFormat="D MMMM YYYY hh:mm a"
+                                    fieldLabel="Published Date"
+                                    listOrder="32"
+                                    metaType="daterange"
+                                    name="jcr:content/cq:lastReplicated"
+                                    numericOffset="1"
+                                    open="{Boolean}false"
+                                    text="Published Date"/>
+                            <publishedbygroup
+                                    granite:class="group-predicate--overflow-visible"
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                                    fieldLabel="Last Published By"
+                                    headingLevel="3"
+                                    listOrder="33"
+                                    metaType="lastpublishedbygroup"
+                                    open="{Boolean}false"
+                                    text="Last Published By">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <publishedbypredicate
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/userpredicate"
+                                            emptyText="Last Published By"
+                                            fieldLabel="Last Published By"
+                                            listOrder="34"
+                                            metaType="user"
+                                            name="jcr:content/cq:lastReplicatedBy"
+                                            text="Last Published By"/>
+                                </items>
+                            </publishedbygroup>
+                        </items>
+                    </publishedcontainer>
+                    <status
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/statuspredicate"
+                            fieldLabel="Approval"
+                            headingLevel="4"
+                            isSuggestable="{Boolean}true"
+                            listOrder="7"
+                            metaType="status"
+                            name="jcr:content/metadata/dam:status"
+                            open="{Boolean}false"
+                            optionPaths="/libs/dam/options/predicates/status"
+                            singleSelect="{Boolean}true"
+                            text="Approval"
+                            value="true"/>
+                    <checkout
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/checkoutpredicate"
+                            fieldLabel="Checkout"
+                            headingLevel="4"
+                            isSuggestable="{Boolean}true"
+                            listOrder="8"
+                            metaType="checkout"
+                            name="jcr:content/cq:drivelock"
+                            open="{Boolean}false"
+                            optionPaths="/libs/dam/options/predicates/checkout"
+                            singleSelect="{Boolean}true"
+                            text="Checkout"/>
+                    <checkedoutbypredicate
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/checkedoutbypredicate"
+                            emptyText="Checked Out By"
+                            fieldLabel="Checked Out By"
+                            listOrder="9"
+                            metaType="checkedoutby"
+                            name="jcr:content/cq:drivelock"
+                            text="Checked Out By"/>
+                    <expirystatus
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/expiredassetpredicate"
+                            fieldLabel="Expiry"
+                            headingLevel="4"
+                            listOrder="10"
+                            metaType="expirystatus"
+                            name="jcr:content/metadata/prism:expirationDate"
+                            open="{Boolean}false"
+                            text="Expiry"
+                            value="true"/>
+                    <dmpublish
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/publishpredicate"
+                            fieldLabel="Dynamic Media"
+                            listOrder="11"
+                            metaType="publish"
+                            name="jcr:content/metadata/dam:scene7FileStatus"
+                            open="{Boolean}false"
+                            optionPaths="/libs/dam/options/predicates/dmpublish"
+                            singleSelect="{Boolean}true"
+                            text="Dynamic Media"
+                            title="Dynamic Media Publish Predicate"
+                            value="true">
+                        <granite:rendercondition
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/foundation/renderconditions/feature"
+                                feature="com.adobe.dam.asset.scene7.feature.flag"/>
+                    </dmpublish>
+                </items>
+            </statusgroup>
+            <orientation
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    emptyText="Orientation"
+                    fieldLabel="Orientation"
+                    listOrder="13"
+                    metaType="tags"
+                    name="jcr:content/metadata/cq:tags"
+                    open="{Boolean}false"
+                    rootPath="[properties:orientation]"
+                    text="Orientation"/>
+            <style
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/gui/components/coral/common/admin/customsearch/searchpredicates/tagspredicate"
+                    emptyText="Style"
+                    fieldLabel="Style"
+                    listOrder="14"
+                    metaType="tags"
+                    name="jcr:content/metadata/cq:tags"
+                    open="{Boolean}false"
+                    rootPath="[properties:style]"
+                    text="Style"/>
+            <insightsgroup
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                    fieldLabel="Insights"
+                    headingLevel="3"
+                    listOrder="22"
+                    metaType="insightsgroup"
+                    open="{Boolean}false"
+                    text="Insights">
+                <items jcr:primaryType="nt:unstructured">
+                    <usagescore
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/rangepredicate"
+                            fieldLabel="Range Predicate"
+                            globalMinOffset="1"
+                            headingLevel="4"
+                            listOrder="17"
+                            metaType="range"
+                            name="jcr:content/usages/dam:score"
+                            text="Usage Score"/>
+                    <impressionscore
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/rangepredicate"
+                            fieldLabel="Range Predicate"
+                            globalMinOffset="1"
+                            headingLevel="4"
+                            listOrder="18"
+                            metaType="range"
+                            name="jcr:content/performance/dam:impressionCount"
+                            text="Impression Score"/>
+                    <clickscore
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/rangepredicate"
+                            fieldLabel="Range Predicate"
+                            globalMinOffset="1"
+                            headingLevel="4"
+                            listOrder="19"
+                            metaType="range"
+                            name="jcr:content/performance/dam:clickCount"
+                            text="Click Score"/>
+                    <channels
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/optionspredicate"
+                            headingLevel="4"
+                            listOrder="20"
+                            metaType="listoptions"
+                            name="jcr:content/usages/usedBy"
+                            optionPaths="/libs/dam/options/predicates/solutions"
+                            selectAllMode="{Boolean}true"
+                            text="Channels"
+                            value="true"/>
+                </items>
+            </insightsgroup>
+            <stock
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <granite:rendercondition
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/foundation/renderconditions/and">
+                    <stockfeature
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/foundation/renderconditions/feature"
+                            feature="com.adobe.dam.asset.stock.feature.flag"/>
+                </granite:rendercondition>
+                <items jcr:primaryType="nt:unstructured">
+                    <stockgroup
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/grouppredicate"
+                            fieldLabel="Adobe Stock"
+                            headingLevel="3"
+                            listOrder="23"
+                            metaType="stockgroup"
+                            open="{Boolean}false"
+                            text="Adobe Stock">
+                        <items jcr:primaryType="nt:unstructured">
+                            <licensestate
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/optionspredicate"
+                                    headingLevel="4"
+                                    listOrder="24"
+                                    metaType="listoptions"
+                                    name="jcr:content/metadata/stock:isLicensed"
+                                    optionPaths="/libs/dam/options/predicates/stock/licensestate"
+                                    selectAllMode="{Boolean}true"
+                                    text="License State"
+                                    value="true"/>
+                            <filenumber
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="/libs/dam/gui/coral/components/admin/customsearch/searchpredicates/propertypredicate"
+                                    emptyText="Enter Adobe Stock File #"
+                                    equalsIgnoreCase="{Boolean}false"
+                                    fieldLabel="File Number"
+                                    headingLevel="4"
+                                    listOrder="25"
+                                    metaType="property"
+                                    name="jcr:content/metadata/stock:id"
+                                    open="{Boolean}true"
+                                    text="File Number"
+                                    value="true"/>
+                        </items>
+                    </stockgroup>
+                </items>
+            </stock>
+            <mainasset
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                    listOrder="16"
+                    metaType="hidden"
+                    name="mainasset"
+                    value="true"/>
+            <memberof
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/memberofpredicate"
+                    fieldLabel="Member of  Collection"
+                    metaType="memberof"
+                    name="memberOf"
+                    text="Collection"/>
+            <hidden
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/hiddenpredicate"/>
+            <asset
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                    metaType="hidden"
+                    name="group.2_group.type"
+                    value="dam:Asset"/>
+            <directory
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                    disabled="{Boolean}true"
+                    metaType="hidden"
+                    name="group.1_group.type"
+                    value="nt:folder"/>
+            <typeor
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                    metaType="hidden"
+                    name="group.p.or"
+                    value="true"/>
+            <excludepaths
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                    metaType="hidden"
+                    name="excludepaths"
+                    value="(.*)?(jcr:content|rep:policy)(/.*)?"/>
+            <similaritysearch
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/similaritysearchpredicate"
+                    metaType="similaritysearch"/>
+            <colorcontainer
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                <granite:rendercondition
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/renderconditions/featuretoggle"
+                        toggleName="ft_cq-4295351"/>
+                <items jcr:primaryType="nt:unstructured">
+                    <color
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/assetcolorpredicate"
+                            metaType="colorsearch"/>
+                </items>
+            </colorcontainer>
+            <contentfragment
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="dam/gui/coral/components/admin/customsearch/searchpredicates/multipathvaluepropertypredicate"
+                    emptyText="Select Content Fragment Model"
+                    fieldLabel="Content Fragment Model"
+                    listOrder="26"
+                    metaType="multipathvalueproperty"
+                    name="jcr:content/data/cq:model"
+                    nodeTypes="cq:Template"
+                    pickerSrc="/mnt/overlay/dam/cfm/content/cfmpicker/picker.html?_charset_=utf-8&amp;root=%2fconf&amp;selectionCount=multiple&amp;nodeTypes=cq%3aTemplate"
+                    rootPath="/conf"
+                    suggestionSrc="/mnt/overlay/dam/content/cfm-model/suggestion.0.4.html?_charset_=utf-8{&amp;query}"
+                    text="Content Fragment Model"/>
+        </items>
+    </jcr:content>
+</jcr:root>

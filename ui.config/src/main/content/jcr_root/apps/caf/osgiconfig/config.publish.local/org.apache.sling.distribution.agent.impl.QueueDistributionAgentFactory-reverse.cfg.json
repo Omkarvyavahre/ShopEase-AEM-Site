@@ -1,0 +1,4 @@
+{
+    "name": "reverse",
+    "agent.target": "(name=reverse)"
+}

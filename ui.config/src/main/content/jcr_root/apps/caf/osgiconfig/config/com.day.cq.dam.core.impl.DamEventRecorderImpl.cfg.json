@@ -1,0 +1,14 @@
+{
+  "eventrecorder.enabled": true,
+  "eventrecorder.eventtypes": [
+    "ACCEPTED",
+    "ASSET_CREATED",
+    "REJECTED",
+    "DOWNLOADED",
+    "VERSIONED",
+    "METADATA_UPDATED",
+    "ASSET_VIEWED",
+    "ASSET_SHARED",
+    "ASSET_PUBLISHED"
+  ]
+}

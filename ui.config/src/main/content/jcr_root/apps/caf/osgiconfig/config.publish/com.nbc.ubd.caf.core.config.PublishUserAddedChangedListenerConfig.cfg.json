@@ -1,0 +1,5 @@
+{
+  "disable.execution": "$[env:DISABLE_EXECUTION_LISTENER_PUBLISHUSERADDEDCHANGED;default=false]",
+  "disable.user.sync": "$[env:DISABLE_EXECUTION_LISTENER_PUBLISHUSERADDEDCHANGED_USERSYNC;default=false]",
+  "disable.save.groups": "$[env:DISABLE_EXECUTION_LISTENER_PUBLISHUSERADDEDCHANGED_SAVEGROUPS;default=false]"
+}

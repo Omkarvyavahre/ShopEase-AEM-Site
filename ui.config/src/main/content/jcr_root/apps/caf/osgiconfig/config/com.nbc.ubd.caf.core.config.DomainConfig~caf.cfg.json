@@ -1,0 +1,13 @@
+{
+  "id": "caf",
+  "domain.name": "$[env:CAF_DOMAIN_NAME;default=creativeassets.nbcuni.com]",
+  "login.page.uri": "$[env:CAF_LOGIN_PAGE_URI;default=/content/asset-share-commons/login.html]",
+  "reg.page.uri": "$[env:CAF_REG_PAGE_URI;default=/content/asset-share-commons/register.html]",
+  "content.root": "$[env:CAF_CONTENT_ROOT;default=/content/asset-share-commons]",
+  "login.querystring.hook": "$[env:CAF_LOGIN_QUERYSTRING_HOOK;default=caf]",
+  "oauth.client.id": "$[env:OAUTH_CLIENT_ID]",
+  "oauth.p.value": "$[env:OAUTH_P_VALUE;default=B2C_1A_CAF_SIGNUP_SIGNIN_TOTP]",
+  "recaptcha.enable": "$[env:RECAPTCHA_ENABLE]",
+  "recaptcha.html.key": "$[env:RECAPTCHA_HTML_KEY]",
+  "recaptcha.api.key": "$[secret:RECAPTCHA_API_KEY]"
+}

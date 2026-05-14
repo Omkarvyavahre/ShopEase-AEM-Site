@@ -1,0 +1,727 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.content.admintools', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<div id="test1"></div>
+<div id="jsGrid"></div>
+
+
+<div id="admin-tools">
+  <div
+          class="admin-tool"
+          data-modal="form-azure-user-management"
+          data-modal-title="Create / Reset Azure Users"
+  >
+    <div class="admin-tool__anchor">
+      <div class="admin-tool__segment">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="80px"
+                viewBox="0 -960 960 960"
+                width="80px"
+                fill="#fff"
+                class="admin-tool__icon"
+        >
+          <path
+                  d="M662.26-162.08q-6.41 0-12.81-1.48-6.39-1.49-11.99-5.21l-93.84-54.61q-11.41-6.56-17.51-17.61-6.11-11.06-6.11-24.16v-108.7q0-13.1 6.11-24.16 6.1-11.05 17.51-17.61l93.84-54.61q5.62-3.72 12.04-5.21 6.43-1.48 12.85-1.48t12.35 1.86q5.92 1.85 11.45 4.83L780-415.62q11.49 6.56 18.05 17.61 6.57 11.06 6.57 24.16v108.7q0 13.1-6.57 24.16-6.56 11.05-18.05 17.61l-93.83 54.71q-5.48 3.13-11.49 4.86-6.01 1.73-12.42 1.73ZM400-504.62q-49.5 0-84.75-35.25T280-624.62q0-49.5 35.25-84.75T400-744.62q49.5 0 84.75 35.25T520-624.62q0 49.5-35.25 84.75T400-504.62ZM120-215.38v-65.85q0-27.62 13.92-47.77 13.93-20.15 39.31-32.08 48.69-23.69 100.39-39 51.69-15.3 126.38-15.3h9.38q3.7 0 8.93.46-4.16 10.3-6.58 20.19-2.42 9.88-4.65 19.35H400q-67.15 0-117.12 13.76-49.96 13.77-90.57 35.62-18.23 9.62-25.27 20.15-7.04 10.54-7.04 24.62v25.85h252q2.92 9.46 7.15 20.34 4.23 10.89 9.31 19.66H120Zm280-329.24q33 0 56.5-23.5t23.5-56.5q0-33-23.5-56.5t-56.5-23.5q-33 0-56.5 23.5t-23.5 56.5q0 33 23.5 56.5t56.5 23.5Zm0-80Zm12 369.24Zm161.69-138.31 88.62 51.15 88.61-51.15-88.61-50.93-88.62 50.93Zm106.31 188 89.23-51.51v-108.95L680-312.38v106.69Zm-124.62-51.23 89.24 52.23v-106.69l-89.24-53v107.46Z"
+          />
+        </svg>
+        <div class="admin-tool__title">
+          Create / Reset Azure Users
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#000"
+                  class="admin-tool__chevron"
+          >
+            <path
+                    d="m531.69-480-184-184L376-692.31 588.31-480 376-267.69 347.69-296l184-184Z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+          class="admin-tool"
+          data-modal="form-path-management"
+          data-modal-title="Folder Actions"
+  >
+    <div class="admin-tool__anchor">
+      <div class="admin-tool__segment">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="80px"
+                viewBox="0 -960 960 960"
+                width="80px"
+                fill="#fff"
+                class="admin-tool__icon"
+        >
+          <path
+                  d="M313-333.46 482.54-503 454-531.54 313-390.31l-56.23-56.23L228.46-418 313-333.46Zm263 0 64-64 64 64L731.54-361l-64-64 64-64L704-516.54l-64 64-64-64L548.46-489l64 64-64 64L576-333.46ZM184.62-200q-27.62 0-46.12-18.5Q120-237 120-264.62v-430.76q0-27.62 18.5-46.12Q157-760 184.62-760h199.23l80 80h311.53q27.62 0 46.12 18.5Q840-643 840-615.38v350.76q0 27.62-18.5 46.12Q803-200 775.38-200H184.62Zm0-40h590.76q10.77 0 17.7-6.92 6.92-6.93 6.92-17.7v-350.76q0-10.77-6.92-17.7-6.93-6.92-17.7-6.92H447.77l-80-80H184.62q-10.77 0-17.7 6.92-6.92 6.93-6.92 17.7v430.76q0 10.77 6.92 17.7 6.93 6.92 17.7 6.92ZM160-240v-480 480Z"
+          />
+        </svg>
+        <div class="admin-tool__title">
+          Folder Actions
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#000"
+                  class="admin-tool__chevron"
+          >
+            <path
+                    d="m531.69-480-184-184L376-692.31 588.31-480 376-267.69 347.69-296l184-184Z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+          class="admin-tool"
+          data-modal="form-user-management"
+          data-modal-title="User Admin"
+  >
+    <div class="admin-tool__anchor">
+      <div class="admin-tool__segment">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="80px"
+                viewBox="0 -960 960 960"
+                width="80px"
+                fill="#fff"
+                class="admin-tool__icon"
+        >
+          <path
+                  d="M480-504.62q-49.5 0-84.75-35.25T360-624.62q0-49.5 35.25-84.75T480-744.62q49.5 0 84.75 35.25T600-624.62q0 49.5-35.25 84.75T480-504.62ZM200-215.38v-65.85q0-24.77 14.42-46.35 14.43-21.57 38.81-33.5 56.62-27.15 113.31-40.73 56.69-13.57 113.46-13.57 56.77 0 113.46 13.57 56.69 13.58 113.31 40.73 24.38 11.93 38.81 33.5Q760-306 760-281.23v65.85H200Zm40-40h480v-25.85q0-13.31-8.58-25-8.57-11.69-23.73-19.77-49.38-23.92-101.83-36.65-52.45-12.73-105.86-12.73t-105.86 12.73Q321.69-349.92 272.31-326q-15.16 8.08-23.73 19.77-8.58 11.69-8.58 25v25.85Zm240-289.24q33 0 56.5-23.5t23.5-56.5q0-33-23.5-56.5t-56.5-23.5q-33 0-56.5 23.5t-23.5 56.5q0 33 23.5 56.5t56.5 23.5Zm0-80Zm0 369.24Z"
+          />
+        </svg>
+        <div class="admin-tool__title">
+          User Admin
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#000"
+                  class="admin-tool__chevron"
+          >
+            <path
+                    d="m531.69-480-184-184L376-692.31 588.31-480 376-267.69 347.69-296l184-184Z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+          class="admin-tool"
+          data-modal="form-group-management"
+          data-modal-title="Group Admin"
+  >
+    <div class="admin-tool__anchor">
+      <div class="admin-tool__segment">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="80px"
+                viewBox="0 -960 960 960"
+                width="80px"
+                fill="#fff"
+                class="admin-tool__icon"
+        >
+          <path
+                  d="M103.85-215.38v-65.85q0-27.85 14.42-47.89 14.42-20.03 38.76-32.02 52.05-24.78 103.35-39.51 51.31-14.73 123.47-14.73 72.15 0 123.46 14.73 51.31 14.73 103.35 39.51 24.34 11.99 38.76 32.02 14.43 20.04 14.43 47.89v65.85h-560Zm640 0v-67.7q0-34.77-14.08-65.64-14.07-30.87-39.92-52.97 29.46 6 56.77 16.65 27.3 10.66 54 23.96 26 13.08 40.77 33.47 14.76 20.4 14.76 44.53v67.7h-112.3Zm-360-289.24q-49.5 0-84.75-35.25t-35.25-84.75q0-49.5 35.25-84.75t84.75-35.25q49.5 0 84.75 35.25t35.25 84.75q0 49.5-35.25 84.75t-84.75 35.25Zm290.77-120q0 49.5-35.25 84.75t-84.75 35.25q-2.54 0-6.47-.57-3.92-.58-6.46-1.27 20.33-24.9 31.24-55.24 10.92-30.34 10.92-63.01t-11.43-62.44q-11.42-29.77-30.73-55.62 3.23-1.15 6.46-1.5 3.23-.35 6.47-.35 49.5 0 84.75 35.25t35.25 84.75ZM143.85-255.38h480v-25.85q0-14.08-7.04-24.62-7.04-10.53-25.27-20.15-44.77-23.92-94.39-36.65-49.61-12.73-113.3-12.73-63.7 0-113.31 12.73-49.62 12.73-94.39 36.65-18.23 9.62-25.27 20.15-7.03 10.54-7.03 24.62v25.85Zm240-289.24q33 0 56.5-23.5t23.5-56.5q0-33-23.5-56.5t-56.5-23.5q-33 0-56.5 23.5t-23.5 56.5q0 33 23.5 56.5t56.5 23.5Zm0 289.24Zm0-369.24Z"
+          />
+        </svg>
+        <div class="admin-tool__title">
+          Group Admin
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#000"
+                  class="admin-tool__chevron"
+          >
+            <path
+                    d="m531.69-480-184-184L376-692.31 588.31-480 376-267.69 347.69-296l184-184Z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+          class="admin-tool"
+          data-modal-title="Downloads Admin"
+  >
+    <a href="./admin-tools/downloads.html">
+      <div class="admin-tool__anchor">
+      <div class="admin-tool__segment">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="80px"
+                viewBox="0 -960 960 960"
+                width="80px"
+                fill="#fff"
+                class="admin-tool__icon"
+        >
+          <path
+                  d="M662.26-162.08q-6.41 0-12.81-1.48-6.39-1.49-11.99-5.21l-93.84-54.61q-11.41-6.56-17.51-17.61-6.11-11.06-6.11-24.16v-108.7q0-13.1 6.11-24.16 6.1-11.05 17.51-17.61l93.84-54.61q5.62-3.72 12.04-5.21 6.43-1.48 12.85-1.48t12.35 1.86q5.92 1.85 11.45 4.83L780-415.62q11.49 6.56 18.05 17.61 6.57 11.06 6.57 24.16v108.7q0 13.1-6.57 24.16-6.56 11.05-18.05 17.61l-93.83 54.71q-5.48 3.13-11.49 4.86-6.01 1.73-12.42 1.73ZM400-504.62q-49.5 0-84.75-35.25T280-624.62q0-49.5 35.25-84.75T400-744.62q49.5 0 84.75 35.25T520-624.62q0 49.5-35.25 84.75T400-504.62ZM120-215.38v-65.85q0-27.62 13.92-47.77 13.93-20.15 39.31-32.08 48.69-23.69 100.39-39 51.69-15.3 126.38-15.3h9.38q3.7 0 8.93.46-4.16 10.3-6.58 20.19-2.42 9.88-4.65 19.35H400q-67.15 0-117.12 13.76-49.96 13.77-90.57 35.62-18.23 9.62-25.27 20.15-7.04 10.54-7.04 24.62v25.85h252q2.92 9.46 7.15 20.34 4.23 10.89 9.31 19.66H120Zm280-329.24q33 0 56.5-23.5t23.5-56.5q0-33-23.5-56.5t-56.5-23.5q-33 0-56.5 23.5t-23.5 56.5q0 33 23.5 56.5t56.5 23.5Zm0-80Zm12 369.24Zm161.69-138.31 88.62 51.15 88.61-51.15-88.61-50.93-88.62 50.93Zm106.31 188 89.23-51.51v-108.95L680-312.38v106.69Zm-124.62-51.23 89.24 52.23v-106.69l-89.24-53v107.46Z"
+          />
+        </svg>
+        <div class="admin-tool__title">
+          Downloads Admin
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#000"
+                  class="admin-tool__chevron"
+          >
+            <path
+                    d="m531.69-480-184-184L376-692.31 588.31-480 376-267.69 347.69-296l184-184Z"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+    </a>
+  </div>
+</div>
+
+<form
+        id="form-azure-user-management"
+        class="ui modal modals cmp-modal transition hidden"
+>
+  <div class="close icon">
+    <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="24px"
+            viewBox="0 -960 960 960"
+            width="24px"
+            fill="#000"
+    >
+      <path
+              d="M256-227.69 227.69-256l224-224-224-224L256-732.31l224 224 224-224L732.31-704l-224 224 224 224L704-227.69l-224-224-224 224Z"
+      />
+    </svg>
+  </div>
+  <div class="header modal-header"></div>
+
+  <!-- Azure management -->
+  <div class="form-azure-management">
+    <div class="login-form">
+      <div class="login-column">
+        <div class="submitted hidden"></div>
+
+        <div class="form">
+          <div class="field email-field">
+            <span class="error error-email hidden">
+              <i class="bx bx-error-circle error-icon"></i>
+              <p class="error-text">Please enter a valid email address.</p>
+            </span>
+            <div class="input-field">
+              <input
+                      type="email"
+                      placeholder="Email Address"
+                      class="email"
+                      name="email"
+                      id="email"
+              />
+            </div>
+          </div>
+
+          <div class="field firstname-field">
+            <span class="error error-firstname hidden">
+              <i class="bx bx-error-circle error-icon"></i>
+              <p class="error-text">First Name is required.</p>
+            </span>
+            <div class="input-field">
+              <input
+                      id="firstname"
+                      type="text"
+                      placeholder="First Name"
+                      class="firstname"
+                      name="firstname"
+              />
+              <i class="bx bx-hide show-hide"></i>
+            </div>
+          </div>
+
+          <div class="field lastname-field">
+            <span class="error error-lastname hidden">
+              <i class="bx bx-error-circle error-icon"></i>
+              <p class="error-text">Last Name is required.</p>
+            </span>
+            <div class="input-field">
+              <input
+                      id="lastname"
+                      type="text"
+                      placeholder="Last Name"
+                      class="lastname"
+                      name="lastname"
+              />
+              <i class="bx bx-hide show-hide"></i>
+            </div>
+          </div>
+
+          <div class="radio-buttons">
+            <div class="option radio-button first">
+              <input
+                      id="azure-create-account"
+                      type="radio"
+                      value="azure-create-account"
+                      name="action"
+              />
+              <label for="azure-create-account">Create Azure User</label>
+            </div>
+            <div class="option radio-button first">
+              <input
+                      id="azure-create-account-ulh"
+                      type="radio"
+                      value="azure-create-account-ulh"
+                      name="action"
+              />
+              <label for="azure-create-account">Create Azure User - ULH</label>
+            </div>
+
+            <div class="option radio-button first">
+              <input
+                      id="azure-reset-mfa"
+                      type="radio"
+                      value="azure-reset-mfa"
+                      name="action"
+              />
+              <label for="azure-reset-mfa">Reset Microsoft Authenticator</label>
+            </div>
+            <div class="option radio-button first">
+              <input
+                      id="azure-reset-mfa-ulh"
+                      type="radio"
+                      value="azure-reset-mfa-ulh"
+                      name="action"
+              />
+              <label for="azure-reset-mfa">Reset Microsoft Authenticator - ULH</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="circle-loader"></div>
+  <div class="modal-footer">
+    <div class="action-buttons actions">
+      <div class="ui deny button text-button">Cancel</div>
+
+      <button
+              type="submit"
+              class="ui primary submit button vertical-middle smaller"
+      >
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="#fff"
+        >
+          <path
+                  d="m422.46-323.69 255.85-255.85L650-607.85 422.46-380.31l-114-114L280.15-466l142.31 142.31ZM480.13-120q-74.67 0-140.41-28.34-65.73-28.34-114.36-76.92-48.63-48.58-76.99-114.26Q120-405.19 120-479.87q0-74.67 28.34-140.41 28.34-65.73 76.92-114.36 48.58-48.63 114.26-76.99Q405.19-840 479.87-840q74.67 0 140.41 28.34 65.73 28.34 114.36 76.92 48.63 48.58 76.99 114.26Q840-554.81 840-480.13q0 74.67-28.34 140.41-28.34 65.73-76.92 114.36-48.58 48.63-114.26 76.99Q554.81-120 480.13-120Zm-.13-40q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+          />
+        </svg>
+        Submit
+      </button>
+    </div>
+  </div>
+</form>
+
+<form
+        id="form-path-management"
+        class="ui modal modals cmp-modal transition hidden"
+>
+  <div class="close icon">
+    <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="24px"
+            viewBox="0 -960 960 960"
+            width="24px"
+            fill="#000"
+    >
+      <path
+              d="M256-227.69 227.69-256l224-224-224-224L256-732.31l224 224 224-224L732.31-704l-224 224 224 224L704-227.69l-224-224-224 224Z"
+      />
+    </svg>
+  </div>
+  <div class="header modal-header"></div>
+
+  <!-- Path management -->
+  <div class="form-path-management">
+    <div class="login-form">
+      <div class="login-column">
+        <div class="submitted hidden"></div>
+
+        <div class="form">
+          <div class="admin-label">Folder Actions</div>
+          <div class="field folder-field">
+            <span class="error error-path hidden">
+              <i class="bx bx-error-circle error-icon"></i>
+              <p class="error-text">Please enter a valid folder path.</p>
+            </span>
+            <div class="input-field">
+              <input
+                      type="text"
+                      placeholder="Folder Path"
+                      class="path"
+                      name="path"
+                      id="path"
+              />
+              <br />
+              <input
+                      type="text"
+                      class="datepicker"
+                      placeholder="Start date for downloads"
+                      name="path-startdate"
+                      id="path-startdate"
+              />
+              <br />
+              <input
+                      type="text"
+                      class="datepicker"
+                      placeholder="End date for downloads"
+                      name="path-enddate"
+                      id="path-enddate"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="radio-buttons">
+          <div class="option radio-button first">
+            <input
+                    id="path-downloads"
+                    type="radio"
+                    value="path-downloads"
+                    name="action"
+            />
+            <label for="path-downloads">Get Downloads List from Folder</label>
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="path-permissions-author"
+                    type="radio"
+                    value="path-permissions-author"
+                    name="action"
+            />
+            <label for="path-permissions-author">Get Author Permissions</label>
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="path-permissions-publish"
+                    type="radio"
+                    value="path-permissions-publish"
+                    name="action"
+            />
+            <label for="path-permissions-publish"
+            >Get Publish Permissions</label
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="circle-loader"></div>
+    <div class="modal-footer">
+      <div class="action-buttons actions">
+        <div class="ui deny button text-button">Cancel</div>
+
+        <button
+                type="submit"
+                class="ui primary submit button vertical-middle smaller"
+        >
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#fff"
+          >
+            <path
+                    d="m422.46-323.69 255.85-255.85L650-607.85 422.46-380.31l-114-114L280.15-466l142.31 142.31ZM480.13-120q-74.67 0-140.41-28.34-65.73-28.34-114.36-76.92-48.63-48.58-76.99-114.26Q120-405.19 120-479.87q0-74.67 28.34-140.41 28.34-65.73 76.92-114.36 48.58-48.63 114.26-76.99Q405.19-840 479.87-840q74.67 0 140.41 28.34 65.73 28.34 114.36 76.92 48.63 48.58 76.99 114.26Q840-554.81 840-480.13q0 74.67-28.34 140.41-28.34 65.73-76.92 114.36-48.58 48.63-114.26 76.99Q554.81-120 480.13-120Zm-.13-40q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+          Submit
+        </button>
+      </div>
+
+      <div id="jsGrid-pathManagement"></div>
+    </div>
+  </div>
+</form>
+
+<form
+        id="form-user-management"
+        class="ui modal modals cmp-modal transition hidden"
+>
+
+  <div class="close icon">
+    <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="24px"
+            viewBox="0 -960 960 960"
+            width="24px"
+            fill="#000"
+    >
+      <path
+              d="M256-227.69 227.69-256l224-224-224-224L256-732.31l224 224 224-224L732.31-704l-224 224 224 224L704-227.69l-224-224-224 224Z"
+      />
+    </svg>
+  </div>
+  <div class="header modal-header"></div>
+
+  <!-- User management -->
+  <div class="form-user-management">
+    <div class="login-form">
+      <div class="login-column">
+        <div class="submitted hidden"></div>
+
+        <div class="form">
+          <div class="field userid-field">
+            <span class="error error-userid hidden">
+              <i class="bx bx-error-circle error-icon"></i>
+              <p class="error-text">Please enter a valid username.</p>
+            </span>
+            <div class="input-field">
+              <input
+                      type="text"
+                      placeholder="User ID / Email Address"
+                      class="userid"
+                      name="userid"
+                      id="userid"
+              />
+              <br />
+              <input
+                      type="text"
+                      class="datepicker"
+                      placeholder="Start date for downloads"
+                      name="user-startdate"
+                      id="user-startdate"
+              />
+              <br />
+              <input
+                      type="text"
+                      class="datepicker"
+                      placeholder="End date for downloads"
+                      name="user-enddate"
+                      id="user-enddate"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="radio-buttons">
+          <div class="option radio-button first">
+            <input
+                    id="user-downloads"
+                    type="radio"
+                    value="user-downloads"
+                    name="action"
+            />
+            <label for="user-downloads">Get Downloads List</label>
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="user-permissions-author"
+                    type="radio"
+                    value="user-permissions-author"
+                    name="action"
+            />
+            <label for="user-permissions-author">Get Author Permissions</label>
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="user-permissions-publish"
+                    type="radio"
+                    value="user-permissions-publish"
+                    name="action"
+            />
+            <label for="user-permissions-publish"
+            >Get Publish Permissions</label
+            >
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="user-groups-author"
+                    type="radio"
+                    value="user-groups-author"
+                    name="action"
+            />
+            <label for="user-groups-author"
+            >Get Groups User is in on Author</label
+            >
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="user-groups-publish"
+                    type="radio"
+                    value="user-groups-publish"
+                    name="action"
+            />
+            <label for="user-groups-publish"
+            >Get Groups User is in on Publish</label
+            >
+          </div>
+          <div class="option radio-button first">
+            <input
+                    id="user-get-encrypted-id"
+                    type="radio"
+                    value="user-get-encrypted-id"
+                    name="action"
+            />
+            <label for="user-get-encrypted-id"
+            >Get Encrypted User Id for Analytics Lookups</label
+            >
+          </div>
+          <div class="user-get-encrypted-id-output"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="circle-loader"></div>
+    <div class="modal-footer">
+      <div class="action-buttons actions">
+        <div class="ui deny button text-button">Cancel</div>
+
+        <button
+                type="submit"
+                class="ui primary submit button vertical-middle smaller"
+        >
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#fff"
+          >
+            <path
+                    d="m422.46-323.69 255.85-255.85L650-607.85 422.46-380.31l-114-114L280.15-466l142.31 142.31ZM480.13-120q-74.67 0-140.41-28.34-65.73-28.34-114.36-76.92-48.63-48.58-76.99-114.26Q120-405.19 120-479.87q0-74.67 28.34-140.41 28.34-65.73 76.92-114.36 48.58-48.63 114.26-76.99Q405.19-840 479.87-840q74.67 0 140.41 28.34 65.73 28.34 114.36 76.92 48.63 48.58 76.99 114.26Q840-554.81 840-480.13q0 74.67-28.34 140.41-28.34 65.73-76.92 114.36-48.58 48.63-114.26 76.99Q554.81-120 480.13-120Zm-.13-40q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+            />
+          </svg>
+          Submit
+        </button>
+      </div>
+
+      <div id="jsGrid-userManagement"></div>
+    </div>
+  </div>
+</form>
+
+<form
+        id="form-group-management"
+        class="ui modal modals cmp-modal transition hidden"
+>
+  <div class="close icon">
+    <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="24px"
+            viewBox="0 -960 960 960"
+            width="24px"
+            fill="#000"
+    >
+      <path
+              d="M256-227.69 227.69-256l224-224-224-224L256-732.31l224 224 224-224L732.31-704l-224 224 224 224L704-227.69l-224-224-224 224Z"
+      />
+    </svg>
+  </div>
+  <div class="header modal-header"></div>
+
+  <!-- Group management -->
+  <div class="form-group-management">
+    <div class="login-form">
+      <div class="login-column">
+        <div class="submitted hidden"></div>
+
+        <div class="form">
+          <div class="field groupid-field">
+            <span class="error error-groupid hidden">
+              <i class="bx bx-error-circle error-icon"></i>
+              <p class="error-text">Please enter a valid group id.</p>
+            </span>
+            <div class="input-field">
+              <input
+                      type="text"
+                      placeholder="Group Name"
+                      class="groupid"
+                      name="groupid"
+                      id="groupid"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="radio-buttons">
+          <div class="option radio-button first">
+            <input
+                    id="group-members-author"
+                    type="radio"
+                    value="group-members-author"
+                    name="action"
+            />
+            <label for="group-members-author">Get users on Author</label>
+          </div>
+
+          <div class="option radio-button first">
+            <input
+                    id="group-members-publish"
+                    type="radio"
+                    value="group-members-publish"
+                    name="action"
+            />
+            <label for="group-members-publish">Get users on Publish</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="jsGrid-groupManagement"></div>
+  </div>
+
+  <div class="circle-loader"></div>
+  <div class="modal-footer">
+    <div class="action-buttons actions">
+      <div class="ui deny button text-button">Cancel</div>
+
+      <button
+              id="submit-groups-members-on-publish"
+              type="submit"
+              class="ui primary submit button vertical-middle smaller"
+      >
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="#fff"
+        >
+          <path
+                  d="m422.46-323.69 255.85-255.85L650-607.85 422.46-380.31l-114-114L280.15-466l142.31 142.31ZM480.13-120q-74.67 0-140.41-28.34-65.73-28.34-114.36-76.92-48.63-48.58-76.99-114.26Q120-405.19 120-479.87q0-74.67 28.34-140.41 28.34-65.73 76.92-114.36 48.58-48.63 114.26-76.99Q405.19-840 479.87-840q74.67 0 140.41 28.34 65.73 28.34 114.36 76.92 48.63 48.58 76.99 114.26Q840-554.81 840-480.13q0 74.67-28.34 140.41-28.34 65.73-76.92 114.36-48.58 48.63-114.26 76.99Q554.81-120 480.13-120Zm-.13-40q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+          />
+        </svg>
+        Submit
+      </button>
+    </div>
+  </div>
+</form>

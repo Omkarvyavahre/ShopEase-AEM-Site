@@ -1,0 +1,3 @@
+{
+  "disable.execution": "$[env:DISABLE_EXECUTION_JOB_ADDCUG;default=false]"
+}

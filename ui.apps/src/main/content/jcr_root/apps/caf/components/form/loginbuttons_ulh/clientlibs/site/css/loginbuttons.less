@@ -1,0 +1,409 @@
+body {
+  background: #000;
+  color: white;
+}
+
+#attributeList ul li .helpLink {
+  display: none;
+}
+
+#attributeVerification #attributeList ul li #email {
+  width: 100%;
+  float: left;
+  position: relative;
+  z-index: 2;
+}
+
+#api .intro {
+  display: none;
+}
+
+.create #createAccount {
+  padding: 0 0 0 20px;
+  text-align: center;
+}
+
+#attributeList ul li {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+#attributeList ul {
+  padding: 0;
+}
+
+.error {
+  font-size: 14px;
+  color: red;
+}
+
+.intro h2 {
+  display: none;
+}
+
+.login-form a {
+  text-decoration: solid;
+  color: #FCCC27;
+}
+
+.buttons button {
+  cursor: pointer;
+  height: 48px;
+  text-align: center;
+  vertical-align: middle;
+  transition: all .2s ease-in-out;
+  width: 100%;
+  border-radius: 25px;
+  margin: 10px 0;
+  border: 1px solid #FCCC27;
+  background: transparent;
+  color: #FCCC27;
+}
+
+.buttons button:hover {
+  transform: scale(1.02) perspective(1px);
+}
+
+.divider h2 {
+  display: none;
+}
+
+.create {
+  color: white;
+  text-align: center;
+  margin-top: -10px;
+}
+
+.login-background {
+  width: 100%;
+  margin-top: -26%;
+}
+
+.login-wrapper {
+  //background: #000;
+}
+
+.peacock-bg {
+  margin: 37px auto 0;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.login-container {
+  width: 484px;
+  margin-bottom: 50px;
+  display: inline-block;
+}
+
+.login-header {
+  background: #fff 0 0 no-repeat padding-box;
+  border-radius: 20px 20px 0 0;
+  text-align: center;
+  width: 90%;
+  padding: 10px 10px 4px 10px;
+  position: relative;
+  margin-left: 5%;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+
+
+@media screen and (max-width: 600px) {
+  .login-header img {
+    width: 100%
+  }
+}
+
+.modal-close {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 25px;
+  height: 25px;
+  transition: 0.2s all;
+}
+
+.modal-close:hover:before, .modal-close:hover:after {
+  background-color: #FCCC27;
+}
+
+.modal-close:before, .modal-close:after {
+  content: ' ';
+  position: absolute;
+  top: 0;
+  height: 25px;
+  width: 1px;
+  background-color: #fff;
+}
+
+.modal-close:before {
+  transform: rotate(45deg);
+}
+
+.modal-close:after {
+  transform: rotate(-45deg);
+}
+
+.login-form {
+  z-index: 1;
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  background: transparent linear-gradient(40deg, #1F2022 0%, #1D1E21 26%, #1D1E20 77%, #343639 100%) 0 0 no-repeat padding-box;
+}
+
+.login-column {
+  padding: 30px;
+  text-align: left;
+}
+
+.login-partners {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.font-yellow {
+  color: #FCCC27;
+}
+
+.float-right {
+  float: right;
+}
+
+.login-form a {
+  text-decoration: solid;
+}
+
+.login-form label {
+  text-align: left;
+  letter-spacing: 0;
+  color: #FFFFFF;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"],
+.login-form input[type="text"] {
+  background: #000000 0 0 no-repeat padding-box;
+  text-align: left;
+  border: none;
+  color: #fff;
+  width: 100%;
+  height: 48px;
+  margin: 5px 0 15px;
+  padding-left: 5px;
+  border-radius: 8px;
+}
+
+.nbu-btn {
+  cursor: pointer;
+  height: 48px;
+  text-align: center;
+  vertical-align: middle;
+  color: #FFF;
+  border: none;
+  transition: all .2s ease-in-out;
+}
+
+.nbu-btn:hover {
+  transform: scale(1.02) perspective(1px);
+}
+
+.submit-btn {
+  background: transparent linear-gradient(88deg, #40008C 0%, #2A0044 100%) 0 0 no-repeat padding-box;
+  width: 100%;
+  border-radius: 25px;
+  margin: 10px 0;
+}
+
+.submit-btn-filled {
+  background: transparent linear-gradient(88deg, #40008C 0%, #2A0044 100%) 0 0 no-repeat padding-box;
+  width: 100%;
+  border-radius: 25px;
+  margin: 20px 0;
+}
+
+.register-login {
+  color: #fff;
+  text-align: center;
+}
+
+.login-hint {
+  color: #fff;
+  text-align: center;
+}
+
+.login-oauth-section {
+  border-top: 2px solid #000;
+  padding: 30px;
+  text-align: center;
+  color: #fff;
+}
+
+.access-request {
+  text-align: center;
+}
+
+/* welcome page section */
+.nbc-welcome-page {
+  margin: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.welcome-bg {
+  overflow: hidden;
+}
+
+.welcome-image {
+  width: 150%;
+  margin-top: -38%;
+  margin-left: -340px;
+}
+
+.welcome-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+}
+
+.roost-logo {
+  max-width: 340px;
+}
+
+.welcome-text {
+  font-size: 32px;
+  padding: 8px 0 48px 0;
+  margin: 0;
+}
+
+.button-container {
+  display: inline-block;
+}
+
+.nbc-btn {
+  border-radius: 30px;
+  cursor: pointer;
+  min-width: 160px;
+  margin: 8px;
+  transition: all .2s ease-in-out;
+}
+
+.nbc-btn:hover {
+  transform: scale(1.02) perspective(1px);
+}
+
+.-primary {
+  background: #fccc27;
+  background-image: linear-gradient(260deg, rgba(253, 168, 33, 1) 0%, rgba(252, 204, 39, 1) 100%);
+  color: #000;
+  font-size: 14px;
+  line-height: 48px;
+  outline: 0;
+  padding: 0 24px;
+  border: 0;
+}
+
+.-secondary {
+  background: #000;
+  border: 2px solid #fccc27;
+  line-height: 44px;
+  color: #fccc27;
+  padding: 0 24px;
+}
+
+/* footer section */
+.nbu-footer {
+  color: #fff;
+  position: relative;
+  bottom: 0;
+  padding: 20px;
+}
+
+.w-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.w-footer-content {
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+@media only screen and (max-width: 992px) {
+  .welcome-image {
+    width: 200%;
+    margin-top: -50%;
+  }
+
+  .peacock-bg {
+    margin: 60px 0;
+  }
+
+  .login-background {
+    width: 100%;
+    margin-top: -28%;
+  }
+
+  .login-container {
+    max-width: 100%;
+    margin-bottom: 50px;
+    width: 100%;
+  }
+
+  .nbu-footer {
+    position: static;
+  }
+
+  .welcome-footer {
+    margin: 0 -16px;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+#circle-loader {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+}
+
+
+img.bg {
+  /* Set rules to fill background */
+  min-height: 100%;
+  min-width: 1024px;
+
+  /* Set up proportionate scaling */
+  width: 100%;
+  height: auto;
+
+  /* Set up positioning */
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  /* Specific to this particular image */
+  img.bg {
+    left: 50%;
+    margin-left: -512px; /* 50% */
+  }
+}
+
+.form-style-1 {
+  display: none;
+}

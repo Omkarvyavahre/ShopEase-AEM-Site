@@ -1,0 +1,3 @@
+{
+    "jaas.ranking": "$[env:OAUTH_JAAS_RANKING;default=5005]"
+}

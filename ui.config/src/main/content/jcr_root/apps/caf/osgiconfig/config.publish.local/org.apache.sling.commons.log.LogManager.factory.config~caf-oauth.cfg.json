@@ -1,0 +1,7 @@
+{
+  "org.apache.sling.commons.log.names": [
+    "org.apache.sling.auth.core",
+    "com.adobe.granite.auth.oauth"
+  ],
+  "org.apache.sling.commons.log.level": "TRACE"
+}

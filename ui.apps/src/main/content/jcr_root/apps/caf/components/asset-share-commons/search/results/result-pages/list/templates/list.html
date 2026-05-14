@@ -1,0 +1,88 @@
+
+<template data-sly-template.header="${@ search}">
+
+	<thead>
+	<tr>
+		<th>${'Title' @i18n}</th>
+	</tr>
+	</thead>
+
+</template>
+
+<template data-sly-template.row="${@ asset = result, htmlValue=htmlMap[result.path], config = config, assetShareCollectionConfig = assetShareCollectionConfig, index = resultList.index }">
+
+	<sly data-sly-set.uniqueId="accordion-announcements-item-${index}"/>
+
+	<div
+			data-asset-share-id="asset"
+			data-asset-share-asset="${asset.path}"
+			id="${uniqueId}"
+			class="cmp-accordion__item"
+			data-cmp-hook-accordion="item">
+
+		<h3
+				class="cmp-accordion__header">
+			<button id="${uniqueId}-button"
+					aria-expanded="false"
+					class="cmp-accordion__button"
+					type="button"
+					aria-controls="${uniqueId}-panel"
+					data-cmp-hook-accordion="button">
+
+				<span class="cmp-accordion__title">${asset.title}</span>
+
+				<span class="accordion-icon">
+                  <span class="accordion-icon--plus">
+                    <svg
+							xmlns="http://www.w3.org/2000/svg"
+							height="24px"
+							viewBox="0 -960 960 960"
+							width="24px"
+							fill="#fff"
+					>
+                      <path
+							  d="M460-460H240v-40h220v-220h40v220h220v40H500v220h-40v-220Z"
+					  />
+                    </svg>
+                  </span>
+                  <span class="accordion-icon--minus">
+                    <svg
+							xmlns="http://www.w3.org/2000/svg"
+							height="24px"
+							viewBox="0 -960 960 960"
+							width="24px"
+							fill="#fff"
+					>
+                      <path d="M240-460v-40h480v40H240Z" />
+                    </svg>
+                  </span>
+                </span>
+
+			</button>
+		</h3>
+
+		<div
+				data-cmp-hook-accordion="panel"
+				id="${uniqueId}-panel"
+				class="cmp-accordion__panel cmp-accordion__panel--hidden"
+				role="region"
+				aria-hidden="true"
+				aria-labelledby="${uniqueId}-button">
+			${htmlValue @ context = 'html'}
+		</div>
+
+	</div>
+
+</template>
+
+
+<template data-sly-template.noResults="${@ search = search, config = config }">
+	<tr>
+		<td colspan="7">
+			<h1 class="ui center aligned header">
+				${properties['noResultsText'] || 'No results could be found' @ i18n}
+			</h1>
+		</td>
+	</tr>
+</template>
+

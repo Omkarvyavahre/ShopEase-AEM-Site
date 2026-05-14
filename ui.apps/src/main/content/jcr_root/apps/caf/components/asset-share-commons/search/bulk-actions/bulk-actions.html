@@ -1,0 +1,122 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.bulk-actions', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<div class="caf-selectall ui checkbox">
+  <input type="checkbox" name="caf-cbx-selectall" id="caf-cbx-selectall" />
+  <label for="caf-cbx-selectall" class="statistics__label">
+    ${'Select all'@ i18n}
+  </label>
+</div>
+
+<div
+  class="actions cmp-action-buttons caf-selectall-actions"
+  style="display: none"
+>
+  <button
+    class="ui button text-button cmp-action-buttons__button"
+    data-asset-share-id="caf-share-assets-bulk"
+    title="${'share' @ i18n}"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="35px"
+      viewBox="0 -960 960 960"
+      width="35px"
+      fill="#fff"
+    >
+      <path
+        d="M664.43-120q-39.81 0-67.51-27.82-27.69-27.82-27.69-67.56 0-6 5.31-30.31L286.62-416.62q-12.93 15-31.72 23.5-18.8 8.5-40.28 8.5-39.43 0-67.02-28.07Q120-440.77 120-480q0-39.23 27.6-67.31 27.59-28.07 67.02-28.07 21.48 0 40.28 8.5 18.79 8.5 31.72 23.5l287.92-170.16q-2.77-7.77-4.04-15.42-1.27-7.66-1.27-15.66 0-39.74 27.87-67.56Q624.98-840 664.8-840q39.82 0 67.51 27.87Q760-784.25 760-744.43q0 39.81-27.82 67.51-27.82 27.69-67.56 27.69-21.7 0-40-8.89Q606.31-667 593.38-682L305.46-511.08q2.77 7.77 4.04 15.43 1.27 7.65 1.27 15.65t-1.27 15.65q-1.27 7.66-4.04 15.43L593.38-278q12.93-15 31.24-23.88 18.3-8.89 40-8.89 39.74 0 67.56 27.87Q760-255.02 760-215.2q0 39.82-27.87 67.51Q704.25-120 664.43-120Zm.19-40q23.53 0 39.46-15.92Q720-191.85 720-215.38q0-23.54-15.92-39.47-15.93-15.92-39.46-15.92-23.54 0-39.47 15.92-15.92 15.93-15.92 39.47 0 23.53 15.92 39.46Q641.08-160 664.62-160Zm-450-264.62q23.86 0 40-15.92 16.15-15.92 16.15-39.46t-16.15-39.46q-16.14-15.92-40-15.92-23.22 0-38.92 15.92Q160-503.54 160-480t15.7 39.46q15.7 15.92 38.92 15.92Zm450-264.61q23.53 0 39.46-15.92Q720-721.08 720-744.62q0-23.53-15.92-39.46Q688.15-800 664.62-800q-23.54 0-39.47 15.92-15.92 15.93-15.92 39.46 0 23.54 15.92 39.47 15.93 15.92 39.47 15.92Zm0 473.85ZM215.38-480Zm449.24-264.62Z"
+      />
+    </svg>
+    ${'Share' @ i18n}
+  </button>
+  <button
+    class="ui button text-button cmp-action-buttons__button"
+    data-asset-share-id="caf-bulk-add-to-cart"
+    title="${'add to cart' @ i18n}"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="35px"
+      viewBox="0 -960 960 960"
+      width="35px"
+      fill="#fff"
+    >
+      <path
+        d="M460-620v-120H340v-40h120v-120h40v120h120v40H500v120h-40ZM292.31-115.38q-25.31 0-42.66-17.35-17.34-17.35-17.34-42.65 0-25.31 17.34-42.66 17.35-17.34 42.66-17.34 25.31 0 42.65 17.34 17.35 17.35 17.35 42.66 0 25.3-17.35 42.65-17.34 17.35-42.65 17.35Zm375.38 0q-25.31 0-42.65-17.35-17.35-17.35-17.35-42.65 0-25.31 17.35-42.66 17.34-17.34 42.65-17.34t42.66 17.34q17.34 17.35 17.34 42.66 0 25.3-17.34 42.65-17.35 17.35-42.66 17.35ZM80-820v-40h97.92l163.85 344.62h265.38q6.93 0 12.31-3.47 5.39-3.46 9.23-9.61L768.54-780h45.61L662.77-506.62q-8.69 14.62-22.61 22.93t-30.47 8.31H324l-48.62 89.23q-6.15 9.23-.38 20 5.77 10.77 17.31 10.77h435.38v40H292.31q-35 0-52.35-29.39-17.34-29.38-.73-59.38l60.15-107.23L152.31-820H80Z"
+      />
+    </svg>
+    ${'Add to cart' @ i18n}
+  </button>
+  <button
+    class="ui button text-button cmp-action-buttons__button"
+    id="caf-selectall-action-addtocollection"
+    title="${'add to a collection' @ i18n}"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="36px"
+      viewBox="0 -960 960 960"
+      width="36px"
+      fill="#fff"
+    >
+      <path
+        d="M240-180v-555.38q0-27.62 18.5-46.12Q277-800 304.62-800H520v40H304.62q-9.24 0-16.93 7.69-7.69 7.69-7.69 16.93V-242l200-86 200 86v-278h40v340L480-283.08 240-180Zm40-580h240-240Zm400 160v-80h-80v-40h80v-80h40v80h80v40h-80v80h-40Z"
+      />
+    </svg>
+    ${'Add to a collection' @ i18n}
+  </button>
+  <button
+    class="ui button cmp-action-buttons__button smaller"
+    id="caf-selectall-action-download"
+    title="${'download' @ i18n}"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="35px"
+      viewBox="0 -960 960 960"
+      width="35px"
+      fill="#fff"
+    >
+      <path
+        d="M260-200q-74.85 0-127.42-52.23Q80-304.46 80-379.31q0-68.77 47-122.07 47-53.31 116.85-57.24 10.07-74.3 74.61-136.61Q383-757.54 460-757.54q16.08 0 28.04 11.96T500-717.54v291.23l82.46-82L610.77-480 480-349.23 349.23-480l28.31-28.31 82.46 82v-291.23q-75.23 3.23-127.62 65.42Q280-589.92 280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41h480q42 0 71-29t29-71q0-42-29-71t-71-29h-60v-80q0-49.54-22-91.04-22-41.5-58-68.96v-47.62q56.31 31.16 88.15 86.97Q720-584.85 720-520v40h24.62q57.46 1.85 96.42 42.19Q880-397.46 880-340q0 58.85-40.58 99.42Q798.85-200 740-200H260Zm220-298.77Z"
+      />
+    </svg>
+    ${'Download' @ i18n}
+  </button>
+</div>
+
+<form
+  id="caf-selectall-download"
+  data-sly-test="${!legacyMode}"
+  method="post"
+  action="/content/asset-share-commons/en/actions/download/_jcr_content/root/responsivegrid/download.download-asset-renditions.zip"
+  target="download"
+  data-asset-share-id="download-modal"
+  data-asset-share-download-automatic="true"
+>
+  <input
+    id="asset-share-commons__download-modal--timezone"
+    type="hidden"
+    name="timezone"
+    value=""
+  />
+  <script>
+    document.getElementById(
+      "asset-share-commons__download-modal--timezone"
+    ).value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  </script>
+
+  <div style="display: none">
+    <input
+      type="checkbox"
+      class="hidden"
+      name="renditionName"
+      value="original"
+      checked
+    />
+  </div>
+</form>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:lastModified="{Date}2023-05-25T14:33:48.746-04:00"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="3D Audio Categories"
+        sling:resourceType="acs-commons/components/utilities/genericlist">
+        <image
+            jcr:primaryType="nt:unstructured"
+            fileReference="/apps/acs-commons/components/utilities/genericlist/generic-list.png"/>
+        <list jcr:primaryType="nt:unstructured">
+            <item0
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Basic Figures"
+                value="3D"/>
+            <item1
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Collector &amp; Pop Culture Figures"
+                value="3D"/>
+            <item2
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Deluxe Figures"
+                value="3D"/>
+            <item3
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Mini-Figures (boys)"
+                value="3D"/>
+            <item4
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Play-sets"
+                value="3D"/>
+            <item5
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Amusement Arcade Games"
+                value="3D"/>
+            <item6
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Amusement Pinball"
+                value="3D"/>
+            <item7
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Amusement Plush"
+                value="3D"/>
+            <item8
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Capsule Toys"
+                value="3D"/>
+            <item9
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Coin-Operated Ride-Ons"
+                value="3D"/>
+            <item10
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Plaster Molding Sets"
+                value="3D"/>
+            <item11
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Play-Doh"
+                value="3D"/>
+            <item12
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Create Your Own Kits"
+                value="3D"/>
+            <item13
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Model Kits"
+                value="3D"/>
+            <item14
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Adult Building Sets"
+                value="3D"/>
+            <item15
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Electronic Building Sets"
+                value="3D"/>
+            <item16
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Kid Building Sets"
+                value="3D"/>
+            <item17
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Mini-Figure Building Sets (standalone and multi-pa"
+                value="3D"/>
+            <item18
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Fashion Doll Play-sets and Accessories"
+                value="3D"/>
+            <item19
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Fashion Dolls"
+                value="3D"/>
+            <item20
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Large Dolls and Accessories"
+                value="3D"/>
+            <item21
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Mini-Figures (girls)"
+                value="3D"/>
+            <item22
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Small Doll Play-sets and Accessories"
+                value="3D"/>
+            <item23
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Small Dolls"
+                value="3D"/>
+            <item24
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Styling Heads, Role Play and Dress Up (girls)"
+                value="3D"/>
+            <item25
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Jack-in-The-Boxes"
+                value="3D"/>
+            <item26
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Light Up &amp; Glow Toys"
+                value="3D"/>
+            <item27
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Plush Specialty Toys"
+                value="3D"/>
+            <item28
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Puppets"
+                value="3D"/>
+            <item29
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Spinning Toy"
+                value="3D"/>
+            <item30
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Infant/Toddler Plush"
+                value="3D"/>
+            <item31
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Preschool Figures /Playsets &amp; Accessories"
+                value="3D"/>
+            <item32
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Preschool Vehicles"
+                value="3D"/>
+            <item33
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Toddler Figures/Playsets &amp; Accessories"
+                value="3D"/>
+            <item34
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Toddler Push Toy Walkers"
+                value="3D"/>
+            <item35
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Inflatable Toys (Non-Pool)"
+                value="3D"/>
+            <item36
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Basic Vehicles"
+                value="3D"/>
+            <item37
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Blind Bag Figures"
+                value="3D"/>
+            <item38
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Construction Vehicles"
+                value="3D"/>
+            <item39
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Interactive Figures"
+                value="3D"/>
+            <item40
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Pull-Back &amp; Go Vehicles"
+                value="3D"/>
+            <item41
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Trains and Other Vehicles"
+                value="3D"/>
+            <item42
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Prop Masks"
+                value="3D"/>
+            <item43
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Character Figurines (Likeness)"
+                value="3D"/>
+            <item44
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Character Figurines (Non-Likeness)"
+                value="3D"/>
+            <item45
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Costume Masks"
+                value="3D"/>
+            <item46
+                jcr:primaryType="nt:unstructured"
+                jcr:title="3D Puzzles"
+                value="3D"/>
+            <item47
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Electronic Role-Play"
+                value="3D"/>
+            <item48
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Non-Electronic Role-Play"
+                value="3D"/>
+            <item49
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Other Non-Electronic Role-Play"
+                value="3D"/>
+            <item50
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Basic Plush"
+                value="3D"/>
+            <item51
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Feature Plush with Motorized Mechanism"
+                value="3D"/>
+            <item52
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Simple Feature Plush w/Lights, Sounds and/or Simpl"
+                value="3D"/>
+            <item53
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Co-branded die-cast vehicles"
+                value="3D"/>
+            <item54
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Die-Cast Vehicles"
+                value="3D"/>
+            <item55
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Plastic/Lights &amp; Sounds Vehicles"
+                value="3D"/>
+            <item56
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Radio Control Vehicles"
+                value="3D"/>
+            <item57
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Vehicle Playsets"
+                value="3D"/>
+            <item58
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Vehicle Track-sets, Play-sets and Accessories (ele"
+                value="3D"/>
+            <item59
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Vehicle Track-sets, Play-sets and Accessories (non"
+                value="3D"/>
+            <item60
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Charms (Fine)"
+                value="3D"/>
+            <item61
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Earrings (Fine)"
+                value="3D"/>
+            <item62
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Jewelry Sets (Fine)"
+                value="3D"/>
+            <item63
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Necklaces (Fine)"
+                value="3D"/>
+            <item64
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Rings (Fine)"
+                value="3D"/>
+            <item65
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Cologne (3D)"
+                value="3D"/>
+            <item66
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Eau De Parfum (3D, Alcohol Based)"
+                value="3D"/>
+            <item67
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Eau De Senteur (3D, Non-Alcohol Based)"
+                value="3D"/>
+            <item68
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Eau De Toilette (3D, Alcohol Based)"
+                value="3D"/>
+            <item69
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Parfum (3D)"
+                value="3D"/>
+            <item70
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Bar Soaps (Total 3D)"
+                value="3D"/>
+            <item71
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Bath Products (3D)"
+                value="3D"/>
+            <item72
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Liquid Toilet Soaps (3D)"
+                value="3D"/>
+            <item73
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Shower Products (3D)"
+                value="3D"/>
+            <item74
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Shampoos (3D)"
+                value="3D"/>
+            <item75
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Dashboard Figures/Accessories"
+                value="3D"/>
+            <item76
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Garden Dwarfs / Figurines"
+                value="3D"/>
+            <item77
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Bulbs (3D)"
+                value="3D"/>
+            <item78
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Novelty &amp; String Lighting"
+                value="3D"/>
+            <item79
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Prop Reproductions"
+                value="3D"/>
+            <item80
+                jcr:primaryType="nt:unstructured"
+                jcr:title="3D Cup Lids"
+                value="3D"/>
+            <item81
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Animated Seasonal Characters"
+                value="3D"/>
+            <item82
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Hallmark Keepsakes Ornaments"
+                value="3D"/>
+            <item83
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Porch Greeters"
+                value="3D"/>
+            <item84
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Seasonal Lawn Inflatables"
+                value="3D"/>
+            <item85
+                jcr:primaryType="nt:unstructured"
+                jcr:title="3D Decorative Figurines (crystal, porcelain, ceram"
+                value="3D"/>
+            <item86
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Miniature Villages/Cottages"
+                value="3D"/>
+            <item87
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Waterglobes / Snowglobes"
+                value="3D"/>
+            <item88
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Action Figure Accessories"
+                value="3D"/>
+            <item89
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Adult Costumes"
+                value="3D"/>
+            <item90
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Children's Costumes"
+                value="3D"/>
+            <item91
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Costume Accessories"
+                value="3D"/>
+            <item92
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Inflatable Costumes"
+                value="3D"/>
+            <item93
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Pet Costumes"
+                value="3D"/>
+            <item94
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Props, Masks &amp; Replicas"
+                value="3D"/>
+            <item95
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Pinatas"
+                value="3D"/>
+            <item96
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Interactive Figures &amp; Robotics"
+                value="3D"/>
+            <item97
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Augmented Reality"
+                value="3D"/>
+            <item98
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Books with Figurines and Playmat/Scene"
+                value="3D"/>
+            <item99
+                jcr:primaryType="nt:unstructured"
+                jcr:title="3D Colouring Books"
+                value="3D"/>
+            <item100
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Books with Plush"
+                value="3D"/>
+            <item101
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Books with Puppet"
+                value="3D"/>
+        </list>
+    </jcr:content>
+</jcr:root>

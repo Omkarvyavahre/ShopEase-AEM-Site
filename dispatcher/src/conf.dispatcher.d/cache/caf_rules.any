@@ -1,0 +1,40 @@
+#
+# This file contains the cache rules, and can be customized.
+#
+# By default, it includes the default rules.
+#
+
+$include "./default_rules.any"
+
+# Don't cache user json servlet, to avoid watermarking cache
+/0100 {
+    /glob "/libs/granite/security/currentuser.json"
+    /type "deny"
+}
+
+# Don't cache pages by default, to avoid watermarking cache
+/0101 {
+    /glob "/content/asset-share-commons/*"
+    /type "deny"
+}
+
+# Specific pages to cache
+/0102 {
+    /glob "/content/asset-share-commons/login.html"
+    /type "allow"
+}
+
+# Specific pages to cache
+/0103 {
+    /glob "/content/asset-share-commons/register.html"
+    /type "allow"
+}
+
+# Don't cache caf services
+/0200 {
+    /glob "/conf/caf/services/*"
+    /type "deny"
+}
+
+# ULH site caching rules
+$include "./ulh_rules.any"

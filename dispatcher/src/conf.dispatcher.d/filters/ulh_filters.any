@@ -1,0 +1,3 @@
+
+# Allow ULH login redirection path
+/ulh_0101 { /type "allow" /method "GET" /url "/ulh" }

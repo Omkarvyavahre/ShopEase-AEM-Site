@@ -1,0 +1,23 @@
+{
+  "allow.empty":false,
+  "allow.hosts":[
+    "$[env:SSO_ALLOW_HOST_REFERRER]"
+  ],
+  "allow.hosts.regexp":[
+    "https://.*\\.adobe\\.com:443",
+    "https://.*\\.adobe\\.net:443",
+    "https://.*\\.workfront\\.com:443",
+    "https://.*\\.workfront-dev\\.com:443",
+    "https://.*\\.dev\\.workfront\\.tech:443"
+  ],
+  "filter.methods":[
+    "PUT",
+    "DELETE",
+    "COPY",
+    "MOVE"
+  ],
+  "exclude.agents.regexp":[
+  ],
+  "exclude.paths":[
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "expiration.days": "$[env:GROUPS_EXPIRATION_DEFAULT_DAYS;default=365]",
+  "warning.days": "$[env:GROUPS_EXPIRATION_WARNING_DAYS;default=30]",
+  "do.removals": "$[env:GROUPS_EXPIRATION_DO_REMOVALS;default=false]",
+  "pst.hour": "$[env:GROUPS_EXPIRATION_PST_HOUR;default=17]",
+  "minute": "$[env:GROUPS_EXPIRATION_MINUTE;default=15]",
+  "email.address": "$[env:GROUPS_EXPIRATION_EMAIL_ADDRESS;default=wjbarton@gmail.com]"
+}

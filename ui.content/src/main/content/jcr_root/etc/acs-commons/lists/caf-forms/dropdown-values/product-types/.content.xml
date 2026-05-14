@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:lastModified="{Date}2025-10-03T10:22:19.777-04:00"
+        cq:lastModifiedBy="admin"
+        jcr:isCheckedOut="{Boolean}true"
+        jcr:mixinTypes="[mix:versionable]"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Product Types"
+        jcr:uuid="b54cd704-21b2-48fd-bcea-0bba5f5ff1bf"
+        sling:resourceType="acs-commons/components/utilities/genericlist">
+        <image
+            jcr:primaryType="nt:unstructured"
+            fileReference="/apps/acs-commons/components/utilities/genericlist/generic-list.png"/>
+        <list jcr:primaryType="nt:unstructured">
+            <item0
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Activity Books"
+                value="9d1fd48c-4eb5-47df-a3e2-345e142a842b"/>
+            <item1
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Advertising in the Works"
+                value="0594b739-108c-4d32-8616-945761ed722b"/>
+            <item2
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Basic Plush"
+                value="4f51087d-6625-4674-a5f8-389338ffd85b"/>
+            <item3
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Book-a-zines"
+                value="896ed0e3-aece-4e40-8ba1-66d2e21acbd4"/>
+            <item4
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Boys/Tween Boys - Shirts - Long Sleeve"
+                value="9f8b7084-9abb-4901-9b54-5610d98322a8"/>
+            <item5
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Chapter Books"
+                value="2891c13b-db6e-41ab-806b-8aa6b1a758d3"/>
+            <item6
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Character Compilation Magazine"
+                value="d9d4821d-0949-439f-a412-7bc3fd922ecd"/>
+            <item7
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Digital - Online"
+                value="dbf90923-3b0a-4453-ac43-e9b1941593eb"/>
+            <item8
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Digital Magazines"
+                value="6a0777de-b8c5-49ff-ac13-6c5c4ffdd260"/>
+            <item9
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Girls/Tween Girls - Shirts/Blouses - Short Sleeve"
+                value="a8d6741f-7227-42d0-bd48-0728232bcf6d"/>
+            <item10
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Magazines (Stand-Alone)"
+                value="c8ba15cf-5a66-42b8-9861-7c4e03713893"/>
+            <item11
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Magazines (w/Cover Mounts)"
+                value="d86e45a8-592b-4ebc-b318-0f1a0c89045a"/>
+            <item12
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Marketing"
+                value="7945a18e-5a33-412f-a736-f094acd79bdc"/>
+            <item13
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Partworks"
+                value="32cdf231-17bd-4c95-9cb1-0b01a29450b8"/>
+            <item14
+                jcr:primaryType="nt:unstructured"
+                jcr:title="PARTWORKS TEST ISSUE/S"
+                value="6bd9e586-d2c8-4d54-9996-72e068b59fab"/>
+            <item15
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Simple Feature Plush w/Lights, Sounds and/or Simple Non-Electronic Feature"
+                value="a8c21c7b-d25d-428a-bbe2-b81c147e5db7"/>
+        </list>
+    </jcr:content>
+</jcr:root>

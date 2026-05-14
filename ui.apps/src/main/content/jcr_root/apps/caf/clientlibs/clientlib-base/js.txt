@@ -1,0 +1,11 @@
+#base=js
+
+cookie-utils.js
+getlocale.js
+getemail.js
+watermarking.js
+from-homepage.js
+form-validation.js
+datalayer-utils.js
+sort.js
+year.js

@@ -1,0 +1,4 @@
+#base=js
+
+bulk-actions.js
+cart-bulk-actions.js

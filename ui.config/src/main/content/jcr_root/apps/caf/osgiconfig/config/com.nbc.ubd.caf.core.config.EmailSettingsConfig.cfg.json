@@ -1,0 +1,4 @@
+{
+  "admin.email.addresses.as.csv": "$[env:ADMIN_EMAIL_ADDRESSES_AS_CSV]",
+  "send.registration.emails": "$[env:USER_REGISTRATION_SEND_EMAILS;default=true]"
+}

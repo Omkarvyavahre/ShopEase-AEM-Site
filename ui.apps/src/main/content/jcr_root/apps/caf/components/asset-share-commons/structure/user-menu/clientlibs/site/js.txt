@@ -1,0 +1,5 @@
+#base=js
+
+caf-cart-badge.js
+caf-profile.js
+caf-logout.js

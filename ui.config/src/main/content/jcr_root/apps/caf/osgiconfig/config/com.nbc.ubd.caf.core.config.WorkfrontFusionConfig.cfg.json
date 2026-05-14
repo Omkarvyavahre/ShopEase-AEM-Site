@@ -1,0 +1,7 @@
+{
+  "workfront.host.url": "$[env:WORKFRONT_HOST_URL;default=https://upe.sb01.workfront.com]",
+  "workfront.api.key": "7mctxijwk5ihly0vnqlx9x1p4goj1zfe",
+  "workfront.api.version.number": "$[env:WORKFRONT_API_VERSION_NUMBER;default=20.0]",
+  "new.project.form.submissions.url": "$[env:FUSION_WEBHOOK_NEWPROJECT;default=https://hook.fusion.adobe.com/1cazqwyksegi94owwbv4biqutt88od11]",
+  "licensee.submissions.url": "$[env:WORKFRONT_LICENSEE_SUBMISSIONS_URL;default=https://upe.sb01.workfront.com/attask/api/v20.0/project/search?fields=ID,name,status,entryDate,parameterValues&DE:email=%s]"
+}

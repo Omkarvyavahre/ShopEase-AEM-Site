@@ -1,0 +1,33 @@
+.comments-table th {
+  cursor: pointer;
+  user-select: none;
+
+  &::after {
+    content: "";
+    margin-left: 0.5em;
+  }
+
+  &[data-sort-direction="asc"]::after {
+    content: "▲";
+  }
+
+  &[data-sort-direction="desc"]::after {
+    content: "▼";
+  }
+}
+
+
+
+th.sorted-asc::after {
+  content: " ▲";
+  color: #777;
+}
+
+th.sorted-desc::after {
+  content: " ▼";
+  color: #777;
+}
+
+th {
+  cursor: pointer;
+}

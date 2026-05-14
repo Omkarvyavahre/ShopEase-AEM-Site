@@ -1,0 +1,6 @@
+{
+  "p": "$[secret:PERF_TEST_P;default=P3RF_T3ST_*A&JA@Lg9]",
+  "number.of.users": "$[env:PERF_TEST_NUMBER_OF_USERS;default=100]",
+  "email.address": "$[env:PERF_TEST_EMAIL_ADDRESS;default=perftest@nbcuni-notreal.com]",
+  "perf.test.mode": "$[env:PERF_TEST_MODE_ON;default=false]"
+}

@@ -1,0 +1,3 @@
+{
+  "disable.execution": "$[env:DISABLE_EXECUTION_PUBLISH_USER_SYNC_JOB;default=false]"
+}

@@ -1,0 +1,95 @@
+#
+# This file contains the filter ACL, and can be customized.
+#
+# By default, it includes the default filter ACL.
+#
+
+$include "./default_filters.any"
+
+# Allow components JSON model
+/0101 { /type "allow" /extension "json" /selectors "model" /path "/content/*" }
+
+# Allow manifest.webmanifest files located in the content
+/0102 { /type "allow" /extension "webmanifest" /path "/content/*/manifest" }
+
+#############################
+## Asset Share Commons default config
+#############################
+# User profile retrieval (HTTP GET /home/users/ira.profile.json)
+/0201 { /type "allow" /method "GET" /path "/home/users/*" /extension '(json|png)' }
+
+# ContextHub page data
+/0202 { /type "allow" /method "GET" /path "/content/*" /selectors "pagedata" /extension "json" }
+
+# Async Download Framework
+/0300 { /type "allow" /method "GET" /path "/content/dam" /selectors "downloadbinaries" /extension "json" }
+
+# Asset Rendition request
+/0400 { /type "allow" /method "GET" /path "/content/dam/*" /extension "renditions" }
+
+# Asset Rendition downloads
+/0401 { /type "allow" /method "POST" /path "/content/*" /selectors "download-asset-renditions" /extension "zip" }
+
+# Logout
+/0450 { /type "allow" /method "GET" /url "/system/sling/logout" } # Standard logout URL
+/0451 { /type "allow" /method "GET" /url "/system/sling/logout.html" } # Standard logout URL with .html
+
+# SAML Authentication
+/0501 { /type "allow" /method "POST" /url "/system/sling/login/j_security_check" } # SSO login credentials POST
+/0502 { /type "allow" /method "POST" /url "*/saml_login" } # Return SSO POST
+/0503 { /type "allow" /url "/libs/granite/core/content/login.html" } # Standard login page
+/0504 { /type "allow" /url "/libs/granite/security/*" } # Trust store configuration
+/0505 { /type "allow" /url "/libs/granite/ui/*" } # Trust store configuration
+/0506 { /type "allow" /url "/security/*" } # Security settings
+/0507 { /type "allow" /url "/aem/*" } # Security settings
+
+# OAuth
+/0510 { /type "allow" /method "GET" /url "*/oauth/callback" }
+/0511 { /type "allow" /method "GET" /url "*/j_security_check" }
+
+# i18n
+/0512 { /type "allow" /method "GET" /url "/libs/cq/i18n/*" }
+
+#############################
+# CAF-specific dispatcher filter settings
+#############################
+/0520 { /type "allow" /method "GET" /extension "txt" } # for robots.txt
+/0521 { /type "allow" /method "POST" /url "*/assetshare-collections*" } # for adding to collections
+/0522 { /type "allow" /method "POST" /path "/content/*" /selectors "partial" /extension "html" }
+/0523 { /type "allow" /url "/bin/*" }  # allow bin path access
+/0524 { /type "allow" /url "/conf/caf/services/*" } # allow access to resource type-based servlets
+
+# Dynamic Media local viewers
+/0530 { /type "allow" /url "/etc/dam/viewers/*" } # allow access to local dynamic media viewers (3d in particular)
+/0531 { /type "allow" /url "/is/image/*" } # needed on pub for local dynamic media viewers
+
+# Asset Rendition request
+/0540 { /type "allow" /method "GET" /url "/content/dam/*/renditions/*" }
+/0541 { /type "allow" /method "GET" /url "/content/asset-share-commons/*/.renditions/*" }
+
+# Asset extensions
+/0600 { /type "allow" /extension '(bmp|gif|jpeg|jpg|raw)' /path "/content/dam/caf/*" }  # images
+/0601 { /type "allow" /extension '(BMP|GIF|JPEG|JPG|RAW)' /path "/content/dam/caf/*" }  # images capital
+/0602 { /type "allow" /extension '(ai|eps|png|psd|svg|tif|tiff)' /path "/content/dam/caf/*" }  # vectors
+/0603 { /type "allow" /extension '(AI|EPS|PNG|PSD|SVG|TIF|TIFF)' /path "/content/dam/caf/*" }  # vectors capital
+/0604 { /type "allow" /extension '(docx|doc|xls|xlsx|ppt|pptx|key)' /path "/content/dam/caf/*" }  # office docs
+/0605 { /type "allow" /extension '(DOCX|DOC|XLS|XLSX|PPT|PPTX|KEY)' /path "/content/dam/caf/*" }  # office docs capital
+/0606 { /type "allow" /extension '(mov|mp4|mpeg|mpg)' /path "/content/dam/caf/*" }  # video
+/0607 { /type "allow" /extension '(MOV|MP4|MPEG|MPG)' /path "/content/dam/caf/*" }  # video capital
+/0608 { /type "allow" /extension '(3d|3ds|dn|fbx|glb|gltf|mtl|obj|sbsar|stl|usdz)' /path "/content/dam/caf/*" }  # supported 3d formats
+/0609 { /type "allow" /extension '(3D|3DS|DN|FBX|GLB|GLTF|MTL|OBJ|SBSAR|STL|USDZ)' /path "/content/dam/caf/*" }  # supported 3d formats capital
+/0610 { /type "allow" /extension '(zip)' /path "/content/dam/caf/*" }  # zip
+/0611 { /type "allow" /extension '(ZIP)' /path "/content/dam/caf/*" }  # zip capital
+
+# Sitemaps
+# /0700 { /type "allow" /path "/content/*" /selectors '(sitemap|sitemap-index)' /extension "xml" }
+
+# query diagnostics
+/0800 { /type "allow" /url "/libs/granite/operations/content/diagnosistools/*" }
+/0801 { /type "allow" /url "/libs/settings/granite/operations/diagnosis/*" }
+
+# ACS Commons lists
+/0810 { /type "allow" /method "GET" /url "/etc/acs-commons/lists/caf-forms/dropwdown-values/*" }
+
+# ULH entries (to follow after CAF entries)
+$include "./ulh_filters.any"

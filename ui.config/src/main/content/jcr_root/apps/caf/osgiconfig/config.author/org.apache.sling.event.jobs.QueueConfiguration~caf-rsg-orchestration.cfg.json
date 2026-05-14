@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF RSG Sling Jobs - Orchestration",
+  "queue.topics": [
+    "com/caf/core/jobs/rsg/orchestration"
+  ],
+  "queue.type": "$[env:QUEUE_RSG_ORCHESTRATION;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

@@ -1,0 +1,51 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.search.results', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+  data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+  data-sly-test.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"
+  data-sly-test.search="${modelCache['com.adobe.aem.commons.assetshare.search.Search']}"
+  data-sly-test.pagePredicate="${modelCache['com.nbc.ubd.caf.core.models.CustomPagePredicate']}"
+></sly>
+
+<sly data-sly-test="${pagePredicate.showComponent == true}">
+
+  <form
+    role="search"
+    class="ui form results-form"
+    id="${pagePredicate.formId}"
+    action="${currentPage.path @ extension = 'html'}"
+    data-asset-share-action="${currentPage.path @ selectors = 'results', extension = 'html'}"
+    data-asset-share-id="form"
+  >
+    <div class="ui one column grid">
+      <div class="column" data-asset-share-id="layout-container">
+        <!--/* Include this resource w/ default selectors to get the proper initial view */-->
+
+        <sly
+          data-sly-test="${search.layout == 'card'}"
+          data-sly-resource="${'.' @ resourceType = properties['cardResultResourceType']}"
+        ></sly>
+
+        <sly
+          data-sly-test="${search.layout == 'list'}"
+          data-sly-resource="${'.' @ resourceType = properties['listResultResourceType']}"
+        ></sly>
+      </div>
+
+      <!-- /* analytics data */ -->
+      <div data-sly-test="${pagePredicate.a1}" class="hidden a1">${pagePredicate.a1}</div>
+      <div data-sly-test="${pagePredicate.a2}" class="hidden a2">${pagePredicate.a2}</div>
+      <div data-sly-test="${pagePredicate.a3}" class="hidden a3">${pagePredicate.a3}</div>
+      <div data-sly-test="${pagePredicate.a4}" class="hidden a4">${pagePredicate.a4}</div>
+      <div data-sly-test="${pagePredicate.searchPaths}" class="hidden searchPaths"
+           data-sly-list="${pagePredicate.searchPaths}">
+        ${item}${!itemList.last ? ',' : ''}
+      </div>
+
+    </div>
+  </form>
+</sly>

@@ -1,0 +1,4 @@
+{
+  "isAutoReplicationEnabled": true,
+  "getBatchSize": 100000
+}

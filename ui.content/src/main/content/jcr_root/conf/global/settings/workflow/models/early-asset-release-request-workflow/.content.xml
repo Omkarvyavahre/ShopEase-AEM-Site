@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="cq:Page">
+    <jcr:content
+            cq:designPath="/libs/settings/wcm/designs/default"
+            cq:lastModified="{Date}2023-03-24T11:05:16.068Z"
+            cq:lastModifiedBy="durga.kavali@pwc.com"
+            cq:lastReplicated="{Date}2023-03-24T14:01:10.508Z"
+            cq:lastReplicated_publish="{Date}2023-03-24T14:01:10.508Z"
+            cq:lastReplicatedBy="durga.kavali@pwc.com"
+            cq:lastReplicatedBy_publish="durga.kavali@pwc.com"
+            cq:lastReplicationAction="Activate"
+            cq:lastReplicationAction_publish="Activate"
+            cq:template="/libs/cq/workflow/templates/model"
+            jcr:isCheckedOut="{Boolean}true"
+            jcr:mixinTypes="[mix:versionable]"
+            jcr:primaryType="cq:PageContent"
+            jcr:title="CAF: Early Asset Release Request Workflow"
+            jcr:uuid="de5c6aa0-754f-4bf3-8277-3e5e28992800"
+            sling:resourceType="cq/workflow/components/pages/model"
+            lastSynced="{Date}2023-03-24T13:59:33.373Z"
+            workflowStages="[Review,Approve,Reject]">
+        <flow
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="foundation/components/parsys">
+            <process
+                    jcr:lastModified="{Date}2023-03-24T11:05:16.034Z"
+                    jcr:lastModifiedBy="durga.kavali@pwc.com"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="send email notification"
+                    sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                        jcr:primaryType="nt:unstructured"
+                        PROCESS="com.nbc.ubd.caf.core.workflow.SendEarlyAssetReleaseRequestEmail"
+                        PROCESS_AUTO_ADVANCE="true"/>
+            </process>
+            <participant_1906701315
+                    jcr:lastModified="{Date}2023-03-22T12:44:34.165Z"
+                    jcr:lastModifiedBy="divya.e.t@pwc.com"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="VP Review"
+                    sling:resourceType="cq/workflow/components/model/participant">
+                <metaData
+                        jcr:primaryType="nt:unstructured"
+                        DO_NOTIFY="true"
+                        PARTICIPANT="vp_reviewer"
+                        workflowStage="Review"/>
+            </participant_1906701315>
+            <or_1314797101
+                    jcr:lastModified="{Date}2023-03-03T16:36:03.448+05:30"
+                    jcr:lastModifiedBy="admin"
+                    jcr:primaryType="nt:unstructured"
+                    jcr:title="Approve Reject"
+                    sling:resourceType="cq/workflow/components/model/or"
+                    branches="2"
+                    branchName1="approve"
+                    branchName2="reject"
+                    branchOrder="[0,1]"
+                    orSplit="true">
+                <_x0031_
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/flow/components/parsys">
+                    <participant
+                            jcr:lastModified="{Date}2023-03-18T12:09:08.861+05:30"
+                            jcr:lastModifiedBy="admin"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Credit Review"
+                            sling:resourceType="cq/workflow/components/model/participant">
+                        <metaData
+                                jcr:primaryType="nt:unstructured"
+                                DO_NOTIFY="true"
+                                PARTICIPANT="credit_reviewer"
+                                workflowStage="Approve"/>
+                    </participant>
+                    <or
+                            jcr:lastModified="{Date}2023-03-02T13:09:33.975+05:30"
+                            jcr:lastModifiedBy="admin"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Approval or Rejection"
+                            sling:resourceType="cq/workflow/components/model/or"
+                            branches="2"
+                            branchName1="Approve"
+                            branchName2="Reject"
+                            branchOrder="[0,1]"
+                            default1="true"
+                            orSplit="true">
+                        <_x0031_
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="cq/flow/components/parsys">
+                            <participant
+                                    jcr:lastModified="{Date}2023-03-23T13:00:31.509Z"
+                                    jcr:lastModifiedBy="durga.kavali@pwc.com"
+                                    jcr:primaryType="nt:unstructured"
+                                    jcr:title="Legal Review"
+                                    sling:resourceType="cq/workflow/components/model/participant">
+                                <metaData
+                                        jcr:primaryType="nt:unstructured"
+                                        DO_NOTIFY="true"
+                                        PARTICIPANT="legal_reviewer"/>
+                            </participant>
+                            <or_87481118
+                                    jcr:lastModified="{Date}2023-02-28T20:43:58.582+05:30"
+                                    jcr:lastModifiedBy="admin"
+                                    jcr:primaryType="nt:unstructured"
+                                    jcr:title="Approve or Reject"
+                                    sling:resourceType="cq/workflow/components/model/or"
+                                    branches="2"
+                                    branchName1="Approve"
+                                    branchName2="Reject"
+                                    branchOrder="[0,1]"
+                                    orSplit="true">
+                                <_x0031_
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/flow/components/parsys">
+                                    <participant
+                                            jcr:lastModified="{Date}2023-03-23T13:02:24.984Z"
+                                            jcr:lastModifiedBy="durga.kavali@pwc.com"
+                                            jcr:primaryType="nt:unstructured"
+                                            jcr:title="Global Asset Management (GAM) Review  "
+                                            sling:resourceType="cq/workflow/components/model/participant">
+                                        <metaData
+                                                jcr:primaryType="nt:unstructured"
+                                                DO_NOTIFY="true"
+                                                PARTICIPANT="credit_reviewer"/>
+                                    </participant>
+                                    <or
+                                            jcr:lastModified="{Date}2023-03-17T21:47:21.806+05:30"
+                                            jcr:lastModifiedBy="admin"
+                                            jcr:primaryType="nt:unstructured"
+                                            jcr:title="Approve Reject"
+                                            sling:resourceType="cq/workflow/components/model/or"
+                                            branches="2"
+                                            branchName1="Approve"
+                                            branchName2="Reject"
+                                            branchOrder="[0,1]"
+                                            orSplit="true">
+                                        <_x0031_
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="cq/flow/components/parsys">
+                                            <participant
+                                                    jcr:lastModified="{Date}2023-03-17T21:49:03.021+05:30"
+                                                    jcr:lastModifiedBy="admin"
+                                                    jcr:primaryType="nt:unstructured"
+                                                    jcr:title="Approved"
+                                                    sling:resourceType="cq/workflow/components/model/participant">
+                                                <metaData
+                                                        jcr:primaryType="nt:unstructured"
+                                                        DO_NOTIFY="true"
+                                                        PARTICIPANT="admin"/>
+                                            </participant>
+                                        </_x0031_>
+                                        <_x0032_
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="cq/flow/components/parsys">
+                                            <dynamic_participant
+                                                    jcr:lastModified="{Date}2023-03-17T21:48:56.282+05:30"
+                                                    jcr:lastModifiedBy="admin"
+                                                    jcr:primaryType="nt:unstructured"
+                                                    jcr:title="Rejected by GAM"
+                                                    sling:resourceType="cq/workflow/components/model/dynamic_participant">
+                                                <metaData
+                                                        jcr:primaryType="nt:unstructured"
+                                                        DYNAMIC_PARTICIPANT="com.nbc.ubd.caf.core.workflow.AssetParticipantChooser"
+                                                        PROCESS_ARGS="Rejected by GAM"/>
+                                            </dynamic_participant>
+                                        </_x0032_>
+                                    </or>
+                                </_x0031_>
+                                <_x0032_
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/flow/components/parsys">
+                                    <dynamic_participant_
+                                            jcr:lastModified="{Date}2023-03-17T21:46:39.672+05:30"
+                                            jcr:lastModifiedBy="admin"
+                                            jcr:primaryType="nt:unstructured"
+                                            jcr:title="Legal Review Rejected"
+                                            sling:resourceType="cq/workflow/components/model/dynamic_participant">
+                                        <metaData
+                                                jcr:primaryType="nt:unstructured"
+                                                DYNAMIC_PARTICIPANT="com.nbc.ubd.caf.core.workflow.AssetParticipantChooser"
+                                                PROCESS_ARGS="Legal Review Rejected"/>
+                                    </dynamic_participant_>
+                                </_x0032_>
+                            </or_87481118>
+                        </_x0031_>
+                        <_x0032_
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="cq/flow/components/parsys">
+                            <dynamic_participant_
+                                    jcr:lastModified="{Date}2023-03-17T21:43:32.831+05:30"
+                                    jcr:lastModifiedBy="admin"
+                                    jcr:primaryType="nt:unstructured"
+                                    jcr:title="Credit Review Rejected"
+                                    sling:resourceType="cq/workflow/components/model/dynamic_participant">
+                                <metaData
+                                        jcr:primaryType="nt:unstructured"
+                                        DYNAMIC_PARTICIPANT="com.nbc.ubd.caf.core.workflow.AssetParticipantChooser"
+                                        PROCESS_ARGS="Credit Review Rejected"/>
+                            </dynamic_participant_>
+                        </_x0032_>
+                    </or>
+                </_x0031_>
+                <_x0032_
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/flow/components/parsys">
+                    <dynamic_participant
+                            jcr:lastModified="{Date}2023-03-17T22:00:13.576+05:30"
+                            jcr:lastModifiedBy="admin"
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Asset-VP Review Rejected"
+                            sling:resourceType="cq/workflow/components/model/dynamic_participant">
+                        <metaData
+                                jcr:primaryType="nt:unstructured"
+                                DYNAMIC_PARTICIPANT="com.nbc.ubd.caf.core.workflow.AssetParticipantChooser"
+                                PROCESS_ARGS="Asset-VP Review Rejected"/>
+                    </dynamic_participant>
+                </_x0032_>
+            </or_1314797101>
+        </flow>
+    </jcr:content>
+</jcr:root>

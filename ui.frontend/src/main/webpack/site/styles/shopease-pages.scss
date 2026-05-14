@@ -1,0 +1,659 @@
+/* ShopEase support + product detail pages (compiled into clientlib-site via main.scss glob) */
+
+.ecom-support {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  color: #111827;
+}
+
+.ecom-support__intro {
+  margin-bottom: 32px;
+}
+
+.ecom-support__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 8px;
+}
+
+.ecom-support__title {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  margin: 0 0 12px;
+}
+
+.ecom-support__lede {
+  max-width: 720px;
+  margin: 0 0 20px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.ecom-support__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ecom-support__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.ecom-support__btn--primary {
+  background: linear-gradient(135deg, #22c55e, #2563eb);
+  color: #fff;
+}
+
+.ecom-support__btn--ghost {
+  background: #fff;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.ecom-support__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.ecom-support-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ecom-support-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.ecom-support-card p,
+.ecom-support-card li {
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+.ecom-support-card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.ecom-support__contact {
+  margin: 12px 0 0;
+}
+
+.ecom-support__contact div {
+  margin-bottom: 10px;
+}
+
+.ecom-support__contact dt {
+  font-weight: 700;
+  color: #111827;
+}
+
+.ecom-support__contact dd {
+  margin: 4px 0 0;
+}
+
+.ecom-support__contact a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.ecom-support__contact a:hover {
+  text-decoration: underline;
+}
+
+/* --- Product detail page (PDP) --- */
+
+.ecom-pdp {
+  color: #111827;
+  background: #fff;
+}
+
+.ecom-pdp__container {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 32px) clamp(16px, 3vw, 24px) clamp(36px, 5vw, 56px);
+}
+
+.ecom-pdp__container--narrow {
+  max-width: 720px;
+}
+
+.ecom-pdp__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  padding-bottom: 4px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.ecom-pdp__breadcrumb a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.ecom-pdp__breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.ecom-pdp__breadcrumb-current {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* Desktop: ~45% image / ~55% copy; vertical center alignment */
+.ecom-pdp__layout {
+  display: grid;
+  gap: clamp(24px, 4vw, 40px);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .ecom-pdp__layout {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: clamp(28px, 4vw, 48px);
+  }
+}
+
+@media (max-width: 991px) {
+  .ecom-pdp__layout {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+.ecom-pdp__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ecom-pdp__media-inner {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  max-height: 500px;
+  padding: clamp(16px, 3vw, 24px);
+  background: linear-gradient(180deg, #fafafa 0%, #f3f4f6 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 991px) {
+  .ecom-pdp__media-inner {
+    max-height: 400px;
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ecom-pdp__media-inner {
+    max-height: 320px;
+    min-height: 180px;
+    padding: 14px;
+  }
+}
+
+.ecom-pdp__image {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+@media (max-width: 991px) {
+  .ecom-pdp__image {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ecom-pdp__image {
+    max-height: 320px;
+  }
+}
+
+.ecom-pdp__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(4px, 1vw, 8px) 0;
+}
+
+@media (min-width: 992px) {
+  .ecom-pdp__info {
+    padding: 8px 0 8px clamp(8px, 1.5vw, 16px);
+  }
+}
+
+.ecom-pdp__category {
+  text-transform: capitalize;
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.ecom-pdp__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ecom-pdp__rating {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+.ecom-pdp__pricing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: baseline;
+  margin: 0 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.ecom-pdp__price {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.ecom-pdp__copy {
+  color: #4b5563;
+  line-height: 1.65;
+  margin: 0 0 22px;
+  font-size: 1rem;
+  max-width: 52ch;
+}
+
+.ecom-pdp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.ecom-pdp__cta {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(135deg, #22c55e, #2563eb);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ecom-pdp__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.ecom-pdp__secondary {
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.ecom-pdp__secondary:hover {
+  text-decoration: underline;
+}
+.ecom-pdp--empty .ecom-pdp__empty {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ecom-pdp__empty-actions {
+  margin: 16px 0 24px;
+}
+
+.ecom-pdp__cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ecom-pdp__suggestions ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ecom-pdp__suggestions a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ecom-pdp__detail {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ecom-product-card__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ecom-product-card__thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 260px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #fafafa 0%, #f3f4f6 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ecom-product-card__thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ecom-product-card__detail h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: #111827;
+}
+
+@media (max-width: 600px) {
+  .ecom-product-card__thumb {
+    height: 220px;
+  }
+}
+
+.ecom-hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.ecom-hero__cta--secondary {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ecom-hero__cta--secondary:hover {
+  background: #f9fafb;
+}
+
+/* --- ShopEase header / footer (mirrors clientlib-caf-shopease; strengthens when clientlib-site loads after) --- */
+
+.ecom-header__login[hidden],
+.ecom-header__logout[hidden] {
+  display: none !important;
+}
+
+.ecom-header__search input {
+  background: #ffffff;
+  color: #111827;
+  color-scheme: light;
+}
+
+.ecom-header__search input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+.ecom-header__auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ecom-header__user-email {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  max-width: min(240px, 42vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecom-header__logout {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #e5e7eb;
+  color: #111827;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-sizing: border-box;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ecom-header__logout:hover {
+  background: #d1d5db;
+}
+
+.se-login-success[hidden] {
+  display: none !important;
+}
+
+/* Modal + form fields: light inputs everywhere (contact, login, etc.) */
+.se-form input,
+.se-form textarea,
+.se-modal input,
+.se-modal textarea {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+  color-scheme: light;
+}
+
+.se-form input::placeholder,
+.se-form textarea::placeholder,
+.se-modal input::placeholder,
+.se-modal textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 1;
+}
+
+.se-footer-newsletter input {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+  color-scheme: light;
+}
+
+.se-footer-newsletter input::placeholder {
+  color: #6b7280 !important;
+  opacity: 1;
+}
+
+.se-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.se-footer-col {
+  min-width: 0;
+}
+
+.se-footer-newsletter {
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.se-footer-newsletter input {
+  flex: 1 1 240px;
+  min-width: 240px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.se-footer-newsletter button {
+  flex: 0 0 auto;
+  align-self: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .se-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .se-footer-col--lead {
+    grid-column: 1 / -1;
+  }
+
+  .se-footer-newsletter input {
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .se-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .se-footer-col--lead {
+    grid-column: auto;
+  }
+}
+
+/* Modal inputs: ID beats later sheets; autofill needs inset box-shadow (background-color is ignored) */
+#seContactModal input,
+#seContactModal textarea,
+#seLoginModal input,
+#seLoginModal textarea {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+  color-scheme: light !important;
+}
+
+#seContactModal input:-webkit-autofill,
+#seContactModal input:-webkit-autofill:hover,
+#seContactModal input:-webkit-autofill:focus,
+#seContactModal input:-webkit-autofill:active,
+#seContactModal textarea:-webkit-autofill,
+#seContactModal textarea:-webkit-autofill:hover,
+#seContactModal textarea:-webkit-autofill:focus,
+#seLoginModal input:-webkit-autofill,
+#seLoginModal input:-webkit-autofill:hover,
+#seLoginModal input:-webkit-autofill:focus,
+#seLoginModal input:-webkit-autofill:active {
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  border: 1px solid #d1d5db !important;
+}
+
+#seContactModal input:autofill,
+#seContactModal textarea:autofill,
+#seLoginModal input:autofill {
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+.ecom-header__search input,
+input[type="search"],
+input[type="text"].ecom-header__search-input {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+  color-scheme: light !important;
+  box-shadow: none !important;
+}
+
+.ecom-header__search input::placeholder {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+.ecom-header__search input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #111827 !important;
+}

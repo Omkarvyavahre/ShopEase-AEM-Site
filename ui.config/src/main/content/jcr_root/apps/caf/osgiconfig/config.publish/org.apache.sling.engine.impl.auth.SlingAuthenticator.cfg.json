@@ -1,0 +1,25 @@
+{
+      "auth.sudo.cookie": "sling.sudo",
+      "auth.sudo.parameter": "sudo",
+      "auth.annonymous": true,
+      "sling.auth.requirements": [
+            "+/libs/granite/oauth/content/authorization",
+            "+/content",
+            "+/conf/caf/services",
+            "-/content/dam/public",
+            "-/content/asset-share-commons/register",
+            "-/content/asset-share-commons/login",
+            "-/content/asset-share-commons/perf-test-j7d3aluhdt36",
+            "-/conf/caf/services/public",
+            "-/content/test-site",
+            "-/content/nbcu-pe-licensees/login",
+            "-/content/nbcu-pe-licensees/register"
+      ],
+      "sling.auth.anonymous.user": "",
+      "sling.auth.anonymous.password": "",
+      "auth.http": "preemptive",
+      "auth.http.realm": "Sling (Development)",
+      "auth.uri.suffix": [
+            "/j_security_check"
+      ]
+}

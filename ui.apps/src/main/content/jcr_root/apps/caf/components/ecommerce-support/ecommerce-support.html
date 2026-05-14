@@ -1,0 +1,50 @@
+<sly data-sly-set.shopeaseRoot="${currentPage.name == 'shopease' ? currentPage : currentPage.parent}"/>
+<section class="ecom-support se-support" id="support" aria-labelledby="ecom-support-title">
+    <div class="ecom-support__intro">
+        <p class="ecom-support__eyebrow">We are here to help</p>
+        <h1 class="ecom-support__title" id="ecom-support-title">Customer Support</h1>
+        <p class="ecom-support__lede">
+            Find answers to common questions, learn about shipping and returns, or reach the ShopEase care team.
+        </p>
+        <p class="ecom-support__actions">
+            <a class="ecom-support__btn ecom-support__btn--primary" href="${shopeaseRoot.path}.html#productsSection">Continue shopping</a>
+            <a class="ecom-support__btn ecom-support__btn--ghost" href="${shopeaseRoot.path}.html">Back to home</a>
+        </p>
+    </div>
+
+    <div class="ecom-support__grid">
+        <article class="ecom-support-card">
+            <h2>Orders &amp; tracking</h2>
+            <p>Track packages, update your delivery window, or change payment methods before an order ships.</p>
+            <ul>
+                <li>Most orders ship within one business day.</li>
+                <li>Tracking emails are sent as soon as a label is created.</li>
+            </ul>
+        </article>
+        <article class="ecom-support-card">
+            <h2>Returns &amp; exchanges</h2>
+            <p>We offer hassle-free returns within 30 days on eligible items in original condition.</p>
+            <ul>
+                <li>Start a return from your order confirmation email.</li>
+                <li>Refunds post within 5 business days after we receive the item.</li>
+            </ul>
+        </article>
+        <article class="ecom-support-card">
+            <h2>Account &amp; security</h2>
+            <p>Manage passwords, sign-in alerts, and saved addresses from your ShopEase profile.</p>
+            <ul>
+                <li>Enable two-step verification for extra protection.</li>
+                <li>Review recent sign-ins from the Security tab.</li>
+            </ul>
+        </article>
+        <article class="ecom-support-card" id="contact">
+            <h2>Contact us</h2>
+            <p>Our team is available seven days a week for product questions and order help.</p>
+            <dl class="ecom-support__contact">
+                <div><dt>Phone</dt><dd><a href="tel:+18005551234">1-800-555-1234</a></dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:support@shopease.example">support@shopease.example</a></dd></div>
+                <div><dt>Hours</dt><dd>8am – 8pm ET</dd></div>
+            </dl>
+        </article>
+    </div>
+</section>

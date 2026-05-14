@@ -1,0 +1,32 @@
+#recaptcha {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.rc-anchor-dark {
+    background: none!important;
+}
+
+/* Disabled button: Prevents interactions and animations */
+input[type="submit"]:disabled {
+    background-color: #ccc !important; /* Light gray */
+    color: #666 !important;
+    cursor: not-allowed; /* Shows the disabled cursor */
+    opacity: 0.6;
+    border: 1px solid #999;
+    pointer-events: auto; /* Allow pointer events so hover works */
+    transition: none !important; /* Ensures no animations */
+}
+
+/* Prevents disabled button from resizing on hover */
+input[type="submit"]:disabled:hover {
+    cursor: not-allowed !important; /* Ensures proper cursor */
+    transform: none !important; /* Prevents accidental scaling */
+}
+
+/* Hover effect for enabled button */
+input[type="submit"]:not(:disabled):hover {
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transition for enabled button */
+}

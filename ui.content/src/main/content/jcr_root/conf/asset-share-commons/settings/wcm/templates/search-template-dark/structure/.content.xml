@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:deviceGroups="[mobile/groups/responsive]"
+        cq:lastModified="{Date}2022-06-27T16:09:55.325Z"
+        cq:lastModifiedBy="warren.j.barton@pwc.com"
+        cq:lastReplicated="{Date}2022-06-24T14:45:02.086Z"
+        cq:lastReplicated_publish="{Date}2022-06-24T14:45:02.086Z"
+        cq:lastReplicatedBy="divya.e.t@pwc.com"
+        cq:lastReplicatedBy_publish="divya.e.t@pwc.com"
+        cq:lastReplicationAction="Activate"
+        cq:lastReplicationAction_publish="Activate"
+        cq:template="/conf/asset-share-commons/settings/wcm/templates/search-template-dark"
+        jcr:isCheckedOut="{Boolean}true"
+        jcr:mixinTypes="[mix:versionable]"
+        jcr:primaryType="cq:PageContent"
+        jcr:uuid="2f751d4f-0d19-4b45-a81c-8400f28e8c57"
+        sling:resourceType="asset-share-commons/components/structure/search-page">
+        <root
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="asset-share-commons/components/structure/root">
+            <rail
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="wcm/foundation/components/responsivegrid">
+                <cq:responsive jcr:primaryType="nt:unstructured"/>
+                <user_menu
+                    jcr:created="{Date}2017-10-16T18:27:56.729-04:00"
+                    jcr:createdBy="admin"
+                    jcr:lastModified="{Date}2017-10-16T18:27:56.729-04:00"
+                    jcr:lastModifiedBy="admin"
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="caf/components/asset-share-commons/structure/user-menu"/>
+                <responsivegrid
+                    jcr:created="{Date}2017-10-16T18:28:17.851-04:00"
+                    jcr:createdBy="admin"
+                    jcr:lastModified="{Date}2017-10-16T18:28:17.851-04:00"
+                    jcr:lastModifiedBy="admin"
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="wcm/foundation/components/responsivegrid"
+                    editable="{Boolean}true">
+                    <cq:responsive jcr:primaryType="nt:unstructured"/>
+                </responsivegrid>
+            </rail>
+            <main
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="wcm/foundation/components/responsivegrid">
+                <cq:responsive jcr:primaryType="nt:unstructured"/>
+                <header
+                    jcr:created="{Date}2017-10-16T18:29:03.384-04:00"
+                    jcr:createdBy="admin"
+                    jcr:lastModified="{Date}2017-10-16T18:29:03.384-04:00"
+                    jcr:lastModifiedBy="admin"
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="caf/components/asset-share-commons/structure/header"
+                    editable="{Boolean}true"/>
+                <responsivegrid
+                    jcr:created="{Date}2017-10-16T18:29:26.726-04:00"
+                    jcr:createdBy="admin"
+                    jcr:lastModified="{Date}2017-10-16T18:29:26.726-04:00"
+                    jcr:lastModifiedBy="admin"
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="wcm/foundation/components/responsivegrid"
+                    editable="{Boolean}true">
+                    <cq:responsive jcr:primaryType="nt:unstructured"/>
+                </responsivegrid>
+            </main>
+        </root>
+        <cq:responsive jcr:primaryType="nt:unstructured">
+            <breakpoints jcr:primaryType="nt:unstructured">
+                <phone
+                    jcr:primaryType="nt:unstructured"
+                    title="Smaller Screen"
+                    width="{Long}650"/>
+                <tablet
+                    jcr:primaryType="nt:unstructured"
+                    title="Tablet"
+                    width="{Long}1200"/>
+            </breakpoints>
+        </cq:responsive>
+    </jcr:content>
+</jcr:root>

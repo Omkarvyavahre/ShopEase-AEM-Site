@@ -1,0 +1,55 @@
+<sly data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+	 data-sly-test.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"
+	 data-sly-test.assetShareCollectionConfig="${modelCache['com.nbc.ubd.caf.core.config.ASCCustomConfig']}"
+	 data-sly-test.search="${modelCache['com.adobe.aem.commons.assetshare.search.Search']}"
+	 data-sly-test.pagePredicate="${modelCache['com.adobe.aem.commons.assetshare.components.predicates.PagePredicate']}"
+	 data-sly-use.commonTemplate="../templates/common.html"
+	 data-sly-use.listTemplate="templates/list.html"></sly>
+
+<!-- Common Data -->
+<sly data-sly-call="${commonTemplate.data @ search = search, pagePredicate = pagePredicate}"></sly>
+
+<!-- Common Fragments -->
+<sly data-sly-call="${commonTemplate.fragments @ search = search}"></sly>
+
+<!-- List Content -->
+<div data-asset-share-id="results-content"
+	 data-asset-share-missing-image="${properties['missingImage']}"
+	 data-asset-share-update-method="replace"
+	 data-asset-share-update-when="search"
+	 class="cmp-announcements">
+
+	<div id="facet-counts" class="hidden">
+		[ {}
+		<sly data-sly-test.hashMap="${search.results.facetsMap}">
+			<sly data-sly-list.keyName="${hashMap}">
+				,{"tagid":"${keyName}","count":${hashMap[keyName]} }
+			</sly>
+		</sly>
+		]
+	</div>
+
+	<div data-asset-share-id="results-load-more"
+		 data-asset-share-update-method="append"
+		 data-asset-share-update-when="load-more"
+		 data-sly-test="${search.results.size > 0 }"
+		 data-sly-set.htmlMap="${search.results.htmlMap}"
+		 class="cmp-accordion"
+		 data-panelcontainer="accordion"
+		 id="accordion-announcements"
+		 data-cmp-is="accordion">
+
+		<sly data-sly-list.result="${search.results.results}">
+			<sly data-sly-call="${listTemplate.row @ asset = result, htmlValue=htmlMap[result.path], config = config, assetShareCollectionConfig = assetShareCollectionConfig, index = resultList.index}"/>
+		</sly>
+
+	</div>
+
+	<div data-sly-test="${search.results.runningTotal == 0}"
+		 data-sly-call="${listTemplate.noResults @ search = search, config = config}">
+	</div>
+
+</div>
+
+<!-- Results Footer -->
+<sly data-sly-call="${commonTemplate.footer @ search = search}"></sly>

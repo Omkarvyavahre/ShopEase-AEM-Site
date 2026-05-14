@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF User Sync Sender Sling Jobs - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/save-groups-to-profile-node"
+  ],
+  "queue.type": "$[env:QUEUE_USER_SYNC_SENDER;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": false
+}

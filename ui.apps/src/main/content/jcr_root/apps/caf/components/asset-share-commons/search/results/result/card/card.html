@@ -1,0 +1,120 @@
+<sly
+        data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+        data-sly-test.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"
+        data-sly-test.assetShareCollectionConfig="${modelCache['com.nbc.ubd.caf.core.config.ASCCustomConfig']}"
+        data-sly-test.search="${modelCache['com.adobe.aem.commons.assetshare.search.Search']}"
+        data-sly-test.pagePredicate="${modelCache['com.nbc.ubd.caf.core.models.CustomPagePredicate']}"
+        data-sly-use.commonTemplate="../templates/common.html"
+        data-sly-use.cardTemplate="templates/card.html"></sly>
+
+<!-- Common Data -->
+<sly data-sly-call="${commonTemplate.data @ search=search, pagePredicate=pagePredicate}"></sly>
+
+<!-- Common Fragments -->
+<sly data-sly-call="${commonTemplate.fragments @ search=search}"></sly>
+
+<div
+        id="results-content"
+        class="hidden"
+        data-asset-share-id="results-content"
+        data-asset-share-missing-image="${properties['missingImage']}"
+        data-asset-share-update-method="replace"
+        data-asset-share-update-when="search">
+
+    <!-- Facet Counts -->
+    <div id="facet-counts" class="hidden">
+        [ {}
+        <sly data-sly-test.hashMap="${search.results.facetsMap}">
+            <sly data-sly-list.keyName="${hashMap}">
+                ,{"tagid":"${keyName}","count":${hashMap[keyName]} }
+            </sly>
+        </sly>
+        ]
+    </div>
+
+    <!-- ===================== Featured Results ===================== -->
+    <sly data-sly-test.featured="${search.results.featuredResults}">
+        <div id="resultant-featured-cards">
+            <h3 class="ui header results-title featured">
+                <sly data-sly-test="${!properties['featured-results-title']}">
+                    ${'Featured Results' @ i18n}
+                </sly>
+            </h3>
+
+            <div class="ui special cards cmp-cards"
+                 data-sly-list.result="${featured}">
+                <sly data-sly-call="${cardTemplate.card @ asset=result,
+                dlValue=search.results.canDownloadMap[result.path],
+                wmValue=search.results.watermarkRequiredMap[result.path],
+                restrictions=search.results.restrictionsMap[result.path],
+                restrictionsConcat=search.results.restrictionsConcatMap[result.path],
+                inThisCollection=false,
+                featured=true,
+                config=config,
+                assetShareCollectionConfig=assetShareCollectionConfig}">
+                </sly>
+            </div>
+
+            <h3 class="ui header results-title">
+                <sly data-sly-test="${!properties['all-results-title']}">
+                    ${'All Results' @ i18n}
+                </sly>
+            </h3>
+        </div>
+
+        <div id="bulk-actions-slot"></div>
+
+    </sly>
+
+    <!-- Result Cards -->
+    <div id="resultant-cards">
+        <sly data-sly-test="${search.results.resultsBannerSrcUrl != null}">
+            <div class="hide image-search-results-banner">
+                <img
+                        src="${search.results.resultsBannerSrcUrl}"
+                        class="cmp-image__image"
+                        itemprop="contentUrl"
+                        alt=""
+                />
+            </div>
+        </sly>
+        <sly data-sly-test="${search.results.resultsHeader != null}">
+            <span class="hide has-results-title">${search.results.resultsHeader}</span>
+        </sly>
+
+        <div
+                class="ui special cards cmp-cards"
+                data-sly-test="${search.results.size > 0}"
+                data-sly-set.dlMap="${search.results.canDownloadMap}"
+                data-sly-set.wmMap="${search.results.watermarkRequiredMap}"
+                data-sly-set.restrictionsMap="${search.results.restrictionsMap}"
+                data-sly-set.restrictionsConcatMap="${search.results.restrictionsConcatMap}"
+                data-asset-share-id="results-load-more"
+                data-asset-share-update-method="append"
+                data-asset-share-update-when="load-more"
+                data-sly-list.result="${search.results.results}">
+
+            <sly data-sly-call="${cardTemplate.card @ asset=result,
+                dlValue=dlMap[result.path],
+                wmValue=wmMap[result.path],
+                restrictions=restrictionsMap[result.path],
+                restrictionsConcat=restrictionsConcatMap[result.path],
+                inThisCollection=search.results.inThisCollection,
+                featured=false,
+                config=config,
+                assetShareCollectionConfig=assetShareCollectionConfig}">
+            </sly>
+        </div>
+
+        <!-- No Results -->
+        <div data-sly-test="${search.results.runningTotal == 0}"
+             data-sly-call="${cardTemplate.noResults @ search=search, config=config}">
+        </div>
+    </div>
+</div>
+
+<!-- ===================== Loader ===================== -->
+<div class="results-loader" id="circle-loader"></div>
+
+<!-- ===================== Footer ===================== -->
+<sly data-sly-call="${commonTemplate.footer @ search=search }"></sly>

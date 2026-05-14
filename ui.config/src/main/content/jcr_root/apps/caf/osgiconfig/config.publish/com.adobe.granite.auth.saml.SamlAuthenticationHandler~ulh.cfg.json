@@ -1,0 +1,28 @@
+{
+  "path": [
+    "$[env:SSO_PATH_1_ULH;default=/conf/caf/services/redirect-saml-ulh]"
+  ],
+  "service.ranking:Integer": 5006,
+  "idpUrl": "$[env:SSO_IDP_URL]",
+  "idpCertAlias": "$[env:SSO_IDP_CERT_ALIAS]",
+  "idpHttpRedirect": false,
+  "serviceProviderEntityId": "$[env:SSO_SP_ENTITY_ID_ULH]",
+  "assertionConsumerServiceURL": "$[env:SSO_ACS_URL_ULH]",
+  "spPrivateKeyAlias": "",
+  "keyStorePassword": "$[secret:SSO_KEYSTORE_PASSWORD]",
+  "useEncryption": false,
+  "userIntermediatePath": "nbcu-sso",
+  "defaultGroups": [
+    "everyone",
+    "ULH_SSO_DEFAULT"
+  ],
+  "nameIdFormat": "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
+  "userIDAttribute": "$[env:SSO_USER_ID_ATTRIBUTE;default=UID]",
+  "synchronizeAttributes": [
+    "Email=profile/email",
+    "FirstName=profile/givenName",
+    "LastName=profile/familyName",
+    "UID=profile/ssoUid"
+  ],
+  "logoutUrl": "$[env:SSO_LOGOUT_URL]"
+}

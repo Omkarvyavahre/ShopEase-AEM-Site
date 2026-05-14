@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="CAF - Downloads Admin"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[core.wcm.components.form.options.v1.editor,asset-share-commons.author.dialog]">
+    <content
+        granite:class="cmp-options--editor-v1"
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <options
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                margin="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <columns
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                        <items jcr:primaryType="nt:unstructured">
+                            <dialog
+                                granite:class="foundation-layout-util-vmargin"
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <tabs
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                                        maxmized="{Boolean}true">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <tab1
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="Options"
+                                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                                margin="{Boolean}true">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <column
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <is-admin
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:orderBefore="name"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    fieldDescription="Select if this component is used on an admins-only downloads list page, with downloads for all users"
+                                                                    name="./isadmin"
+                                                                    text="Is Admin Downloads Page"
+                                                                    value="false"/>
+                                                            <aem-downloads
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:orderBefore="name"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    fieldDescription="Show Non-Watermarked Downloads"
+                                                                    name="./aemDownloads"
+                                                                    text="Show AEM Downloads"
+                                                                    value="true"/>
+                                                            <azure-downloads
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:orderBefore="name"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    fieldDescription="Show Watermarked Downloads (from Azure)"
+                                                                    name="./azureDownloads"
+                                                                    text="Show Azure Downloads"
+                                                                    value="true"/>
+                                                        </items>
+                                                    </column>
+                                                </items>
+                                            </tab1>
+                                            <search-behavior-tab
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/include"
+                                                path="/apps/asset-share-commons/components/search/common/cq:dialog/tabs/search-behavior"/>
+                                        </items>
+                                    </tabs>
+                                </items>
+                            </dialog>
+                        </items>
+                    </columns>
+                </items>
+            </options>
+        </items>
+    </content>
+</jcr:root>

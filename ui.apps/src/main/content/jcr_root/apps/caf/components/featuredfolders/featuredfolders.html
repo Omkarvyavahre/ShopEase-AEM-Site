@@ -1,0 +1,34 @@
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.featuredfolders', defer=true}">
+    ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly data-sly-use.featuredFoldersModel="com.nbc.ubd.caf.core.models.FeaturedFoldersModel"/>
+
+<sly data-sly-test.featuredFolders="${featuredFoldersModel.featuredItems}">
+
+    <div class="featured-title-bar">
+        ${'Featured Properties' @ i18n}
+    </div>
+
+    <div id="resultant-cards" class="featured-items ui special cards cmp-cards" data-asset-share-id="results-load-more" data-asset-share-update-method="append" data-asset-share-update-when="load-more">
+
+        <sly data-sly-list.folder="${featuredFolders}">
+            <article data-asset-share-id="asset" data-asset-share-asset="${folder.name}" id="${folder.name}" class="ui card cmp-card">
+
+                <a class="image cmp-image__wrapper--card" href="/content/asset-share-commons/en/search.html?paths=${folder.path}">
+                    <img src="${folder.thumbnailSrcUrl}" class="cmp-image--card">
+                </a>
+
+                <a class="featured-a" href="/content/asset-share-commons/en/search.html?paths=${folder.path}">
+                    <div class="featured-content">
+                        ${folder.title @ i18n}
+                    </div>
+                </a>
+            </article>
+
+        </sly>
+
+    </div>
+
+</sly>

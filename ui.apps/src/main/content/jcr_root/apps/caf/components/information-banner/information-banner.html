@@ -1,0 +1,20 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.information-banner', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.banner="com.nbc.ubd.caf.core.models.InformationBannerModel">
+</sly>
+
+<sly data-sly-test="${properties.isEnabled || banner.editMode}">
+  <div class="information-banner-content">
+    <p>
+      ${properties.message @context='unsafe'}
+      <sly data-sly-test="${banner.showPlaceholder}">
+        Replace this placeholder text
+      </sly>
+    </p>
+  </div>
+</sly>

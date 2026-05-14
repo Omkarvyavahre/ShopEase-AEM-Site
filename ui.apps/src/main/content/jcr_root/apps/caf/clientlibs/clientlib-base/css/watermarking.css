@@ -1,0 +1,66 @@
+.caf-watermark,
+.caf-watermark-small,
+.caf-watermark-large {
+  overflow: hidden !important;
+  position: relative;
+}
+
+.caf-watermark::before {
+  content: "";
+  transform: rotate(-45deg);
+  font-size: 22px;
+  height: 315px;
+  width: 210%;
+  position: absolute;
+  letter-spacing: 0.8px;
+  left: -30%;
+  line-height: 1.4;
+  opacity: 0.3;
+  transform-origin: center;
+  top: -100%;
+  -webkit-text-stroke: 0.5px black;
+}
+
+.caf-watermark-small::before {
+  content: "";
+  transform: rotate(-45deg);
+  font-size: 12px;
+  height: 315px;
+  width: 210%;
+  position: absolute;
+  letter-spacing: 0.8px;
+  left: -30%;
+  line-height: 1.4;
+  opacity: 0.3;
+  transform-origin: center;
+  top: -100%;
+  -webkit-text-stroke: 0.5px black;
+}
+
+.caf-watermark-large::before {
+  content: "";
+  position: absolute;
+  font-size: 30px;
+  transform: scale(2.5) rotate(-45deg);
+  line-height: 2;
+  height: 260px;
+  width: 100%;
+  opacity: 0.3;
+  top: -20%;
+  -webkit-text-stroke: 0.5px black;
+}
+
+.cmp-video::before {
+  content: "";
+  transform: translate(-50%, -50%) scale(2) rotate(-45deg);
+  font-size: 40px;
+  position: absolute;
+  left: 55%;
+  line-height: 1.8em;
+  letter-spacing: 0.8px;
+  height: 500px;
+  transform-origin: center;
+  bottom: 103%;
+  width: 100%;
+  opacity: 0.3;
+}

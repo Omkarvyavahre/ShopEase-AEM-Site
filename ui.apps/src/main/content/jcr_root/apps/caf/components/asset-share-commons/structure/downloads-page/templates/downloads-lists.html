@@ -1,0 +1,21 @@
+
+<template data-sly-template.downloadsLists="${ @ successes, failures }">
+
+  <sly data-sly-test="${successes.size > 0}">
+    <div class="downloads__artifacts-title">${properties['successesListTitle'] || 'Files added to zip' @ i18n }</div>
+    <ul class="downloads__artifacts-list"
+        data-sly-list.success="${successes}">
+      <li class="downloads__artifacts-item">${success @context='unsafe'}</li>
+    </ul>
+  </sly>
+
+  <sly data-sly-test="${failures.size > 0}">
+    <div class="downloads__artifacts-title">${properties['failuresListTitle'] || 'Unavailable files' @ i18n }</div>
+    <ul class="downloads__artifacts-list"
+        data-sly-list.failure="${failures}">
+      <li class="downloads__artifacts-item">${failure @context='unsafe'}</li>
+    </ul>
+  </sly>
+
+</template>
+

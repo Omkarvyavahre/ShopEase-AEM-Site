@@ -1,0 +1,13 @@
+
+<template data-sly-template.message="${ @ message, styleCssClass }">
+
+    <article class="cmp-message--wrapper"
+             data-asset-share-message-id="${message['eventId']}">
+        <div class="ui message ${styleCssClass} cmp-message">
+            <h3 class="cmp-message__text">
+                ${message['text'] @ i18n}
+            </h3>
+        </div>
+    </article>
+
+</template>

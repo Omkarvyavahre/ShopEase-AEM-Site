@@ -1,0 +1,6 @@
+{
+    "name": "reverse",
+    "packageExporter.endpoints": [
+        "endpoint0=http://localhost:4503/libs/sling/distribution/services/exporters/reverse"
+    ]
+}

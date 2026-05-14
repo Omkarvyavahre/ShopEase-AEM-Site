@@ -1,0 +1,53 @@
+<sly data-sly-set.shopeaseRoot="${currentPage.name == 'shopease' ? currentPage : currentPage.parent}"/>
+<header class="ecom-header">
+    <a href="${shopeaseRoot.path}.html" class="se-logo ecom-header__brand">
+        <span class="se-logo-icon" aria-hidden="true">SE</span>
+        <span class="se-logo-text">ShopEase</span>
+    </a>
+    <form class="ecom-header__search" id="ecom-search-form" role="search" action="${currentPage.path}.search.html" method="get">
+        <label class="ecom-visually-hidden" for="ecom-search-input">Search products</label>
+        <input id="ecom-search-input" name="q" type="search" placeholder="Search for products..." autocomplete="off"/>
+        <button type="submit" class="ecom-header__search-btn" aria-label="Search products">&#128269;</button>
+    </form>
+    <div class="ecom-header__actions">
+        <div class="ecom-header__auth">
+            <span id="seUserEmailDisplay" class="ecom-header__user-email" hidden aria-live="polite"></span>
+            <button class="ecom-header__login" id="seLoginTrigger" type="button" aria-haspopup="dialog" aria-controls="seLoginModal">Login</button>
+            <button type="button" class="ecom-header__logout" id="seLogoutTrigger" hidden>Logout</button>
+        </div>
+        <a href="#" id="seCartIcon" class="ecom-header__cart se-cart" aria-label="Cart">
+            <span class="ecom-header__cart-icon" aria-hidden="true">&#128722;</span>
+            <span class="ecom-header__cart-text">Cart (<span id="seCartCount">0</span>)</span>
+        </a>
+    </div>
+</header>
+<div id="seLoginModal" class="se-modal" aria-hidden="true">
+    <div class="se-modal-content se-login-modal-content" role="dialog" aria-modal="true" aria-labelledby="seLoginTitle">
+        <button id="seCloseLogin" class="se-close-button" type="button" aria-label="Close login modal">x</button>
+        <h2 id="seLoginTitle">Login to ShopEase</h2>
+        <div id="seLoginSuccess" class="se-login-success" hidden aria-live="polite">
+            <p class="se-login-success__msg">Signed in successfully.</p>
+        </div>
+        <form id="seLoginForm" class="se-form" novalidate>
+            <label for="seLoginUser">Email</label>
+            <input id="seLoginUser" name="email" type="email" autocomplete="email" required placeholder="you@example.com"/>
+            <label for="seLoginPassword">Password</label>
+            <input id="seLoginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"/>
+            <div class="se-login-actions">
+                <button type="submit">Login</button>
+                <button type="button" id="seCancelLogin" class="se-button-secondary">Close</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="seCartModal" class="se-modal">
+    <div class="se-modal-content">
+        <button id="seCloseCart" type="button">x</button>
+        <h2>Your Cart</h2>
+        <div id="seCartItems"></div>
+        <div class="se-cart-footer">
+            <p class="se-cart-total">Total: $<span id="seCartTotal">0.00</span></p>
+            <button id="seClearCart" type="button">Clear Cart</button>
+        </div>
+    </div>
+</div>

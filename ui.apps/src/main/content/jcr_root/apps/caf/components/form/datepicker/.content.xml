@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root
+        xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+        xmlns:jcr="http://www.jcp.org/jcr/1.0"
+        jcr:primaryType="cq:Component"
+        jcr:title="CAF - Form Date Field"
+        componentGroup="NBC Universal CAF / UBD - Form"
+        sling:resourceSuperType="core/wcm/components/form/text/v2/text">
+
+    <defaults jcr:primaryType="nt:unstructured"
+              name="dateFieldDefault"
+              jcr:title="Date"
+              required="{Boolean}false"
+              inputType="date"
+              placeholder="Select a date"/>
+</jcr:root>

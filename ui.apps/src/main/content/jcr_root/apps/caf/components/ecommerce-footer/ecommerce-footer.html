@@ -1,0 +1,41 @@
+<sly data-sly-set.shopeaseRoot="${currentPage.name == 'shopease' ? currentPage : currentPage.parent}"/>
+<footer class="ecom-footer se-footer">
+    <div class="se-footer-grid">
+        <div class="se-footer-col se-footer-col--lead">
+            <h3>ShopEase</h3>
+            <p>Your go-to destination for premium styles, smart gadgets, and everyday essentials at unbeatable value.</p>
+            <div class="se-footer-newsletter">
+                <input type="email" placeholder="Enter your email" aria-label="Email for newsletter"/>
+                <button type="button">Subscribe</button>
+            </div>
+        </div>
+        <div class="se-footer-col">
+            <h3>Shop</h3>
+            <a href="${shopeaseRoot.path}.html#productsSection" data-category="shoes">Shoes</a>
+            <a href="${shopeaseRoot.path}.html#productsSection" data-category="watches">Watches</a>
+            <a href="${shopeaseRoot.path}.html#productsSection" data-category="headphones">Headphones</a>
+            <a href="${shopeaseRoot.path}.html#productsSection" data-category="bags">Bags</a>
+        </div>
+        <div class="se-footer-col">
+            <h3>Customer Service</h3>
+            <a href="${shopeaseRoot.path}/support.html#contact">Contact Us</a>
+            <a href="${shopeaseRoot.path}/support.html">Help Center</a>
+            <a href="${shopeaseRoot.path}/support.html">Shipping</a>
+            <a href="${shopeaseRoot.path}/support.html">Returns</a>
+        </div>
+        <div class="se-footer-col">
+            <h3>Follow Us</h3>
+            <a href="#" class="se-social-link" aria-label="Facebook">Facebook</a>
+            <a href="#" class="se-social-link" aria-label="Instagram">Instagram</a>
+            <a href="#" class="se-social-link" aria-label="X or Twitter">X / Twitter</a>
+            <a href="#" class="se-social-link" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+    </div>
+    <div class="se-footer-bottom">
+        <p>Copyright 2026 ShopEase. All rights reserved.</p>
+        <div>
+            <a href="#">Terms</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,144 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.structure.header', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.modelCache="com.adobe.aem.commons.assetshare.util.ModelCache"
+        data-sly-test.config="${modelCache['com.adobe.aem.commons.assetshare.configuration.Config']}"
+        data-sly-test.assetShareCollectionConfig="${modelCache['com.nbc.ubd.caf.core.config.ASCCustomConfig']}"
+        data-sly-use.header="com.adobe.aem.commons.assetshare.components.structure.Header"
+        data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+        data-sly-test.ready="${header.ready}"
+>
+  <input
+          type="hidden"
+          data-sly-test="${assetShareCollectionConfig.assetShareCollectionsEnabled}"
+          data-asset-share-id="assetsharecollections-url"
+          value="${assetShareCollectionConfig.assetShareCollectionsActionUrl}"
+  />
+
+  <input
+          type="hidden"
+          data-asset-share-id="termsandconditions-url"
+          value="${assetShareCollectionConfig.assetShareTermsActionUrl}"
+  />
+
+  <div id="asset-share-commons">
+    <header class="assetshare-header">
+      <div class="ui secondary menu">
+        <a class="item" href="${header.navigationRoot @ extension='html'}">
+          <img
+                  class="ui image"
+                  data-sly-test="${header.logoPath}"
+                  src="${header.logoPath}"
+          />
+        </a>
+
+        <h1 class="cmp-header-title" data-sly-test="${header.siteTitle}">
+          ${header.siteTitle}
+        </h1>
+
+        <div class="right primary menu">
+          <div class="ui right dropdown item cmp-mobile-menu">
+            ${properties['mobileMenuLabel'] || 'Menu' @ i18n}
+            <i class="dropdown icon"></i>
+            <div class="menu" data-sly-list.mobileNavItem="${header.items}">
+              <a
+                      class="item cmp-mobile-menu__item ${mobileNavItem.active ? 'active' : ''}"
+                      href="${mobileNavItem.url @ extension='html'}"
+                      data-asset-share-title="${mobileNavItem.text}"
+              >
+                ${mobileNavItem.text @ i18n}
+              </a>
+            </div>
+          </div>
+          <sly data-sly-list.navItem="${header.items}">
+            <a
+                    class="item cmp-menu__item ${navItem.active ? 'active' : ''}"
+                    href="${navItem.url @ extension='html'}"
+                    data-asset-share-title="${navItem.text}"
+            >
+              ${navItem.text @ i18n}
+            </a>
+          </sly>
+
+          <!-- language menu -->
+          <div
+                  class="ui dropdown item cmp-menu__item language-menu"
+                  style="padding: 0"
+          >
+            <div class="text">
+              <!-- globe icon -->
+              <svg
+                      style="position: relative; top: 7px; margin-left: 3px"
+                      class="forCdcr"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="40"
+                      height="40"
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      stroke="none"
+              >
+                <title id="fwt-language-button-icon-title">
+                  ${'Language' @ i18n }
+                </title>
+                <path
+                        d="M10.56 2C8.89073 2 7.25894 2.495 5.87099 3.4224C4.48304 4.3498 3.40126 5.66794 2.76246 7.21015C2.12365 8.75236 1.95651 10.4494 2.28217 12.0866C2.60783 13.7238 3.41166 15.2276 4.59202 16.408C5.77237 17.5883 7.27624 18.3922 8.91344 18.7178C10.5506 19.0435 12.2476 18.8763 13.7898 18.2375C15.3321 17.5987 16.6502 16.517 17.5776 15.129C18.505 13.7411 19 12.1093 19 10.44C18.9974 8.20238 18.1073 6.05718 16.5251 4.47494C14.9428 2.89271 12.7976 2.00265 10.56 2ZM18 10H15.11C15.149 7.6789 14.4716 5.4022 13.17 3.48C14.5191 3.9837 15.6933 4.8676 16.5505 6.02475C17.4077 7.18189 17.9112 8.56267 18 10ZM10 3.11V10H7C7.11 6.56 8.39 3.67 10 3.11ZM10 11V17.77C8.41 17.22 7.14 14.39 7 11H10ZM11 17.81V11H14.11C14 14.48 12.64 17.37 11 17.81ZM11 10V3.07C12.66 3.51 14 6.47 14.11 10H11ZM8 3.48C6.67716 5.3952 5.97862 7.67246 6 10H3.15C3.23918 8.55999 3.74513 7.17698 4.60624 6.01937C5.46735 4.86176 6.64646 3.97949 8 3.48ZM3.15 11H6C6.00393 13.2834 6.70138 15.5118 8 17.39C6.66487 16.9007 5.4982 16.0385 4.6385 14.9058C3.7788 13.7731 3.26219 12.4175 3.15 11ZM13.15 17.39C14.4391 15.5094 15.1229 13.2799 15.11 11H18C17.8895 12.4152 17.3758 13.7692 16.5198 14.9016C15.6639 16.034 14.5014 16.8976 13.17 17.39H13.15Z"
+                        fill="#a0a0a0"
+                ></path>
+              </svg>
+            </div>
+            <span class="capitalize-first"
+            >${currentPage.language.displayLanguage @ i18n}</span
+            >
+            <i class="dropdown icon"></i>
+            <div class="menu">
+              <a class="item" href="/content/asset-share-commons/zh_cn.html"
+              ><div class="language-selection">中文（简体</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/zh_tw.html"
+              ><div class="language-selection">中文（繁體</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/de.html"
+              ><div class="language-selection">Deutsch</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/en.html"
+              ><div class="language-selection">English</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/fr.html"
+              ><div class="language-selection">Français</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/it.html"
+              ><div class="language-selection">Italiano</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/ja.html"
+              ><div class="language-selection">日本</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/ko_kr.html"
+              ><div class="language-selection">한국어</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/pt_br.html"
+              ><div class="language-selection">Português</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/es.html"
+              ><div class="language-selection">Español (ES)</div></a
+              >
+              <a class="item" href="/content/asset-share-commons/es_la.html"
+              ><div class="language-selection">Español (AL)</div></a
+              >
+            </div>
+          </div>
+          <!-- end language menu -->
+
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div id="global-terms-modal" title="CAF Usage Terms"></div>
+
+</sly>
+
+<sly data-sly-call="${placeholderTemplate.placeholder @ isEmpty=!ready}"></sly>

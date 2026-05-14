@@ -1,0 +1,57 @@
+
+<template data-sly-template.data="${@ search, pagePredicate}">
+
+    <span data-asset-share-id="results-data"
+          data-asset-share-update-method="replace">
+
+        <!--/* layout */-->
+
+        <input type="hidden"
+               form="${pagePredicate.formId}"
+               data-asset-share-id="layout"
+               name="layout"
+               value="${search.layout}"
+               data-asset-share-search-actions="all"/>
+
+        <!--/* p.offset */-->
+
+        <input type="hidden"
+               form="${pagePredicate.formId}"
+               name="p.offset"
+               value="0"
+               data-asset-share-search-actions="search,switch-layout,sort,deep-link"/>
+
+        <input type="hidden"
+               form="${pagePredicate.formId}"
+               name="p.offset"
+               value="${search.results.nextOffset}"
+               data-asset-share-search-actions="load-more"/>
+
+        <!--/* p.limit */-->
+        <input type="hidden"
+               form="${pagePredicate.formId}"
+               name="p.limit"
+               value="${search.results.runningTotal}"
+               data-asset-share-search-actions="all"/>
+
+    </span>
+
+</template>
+
+<template data-sly-template.fragments="${@ search}"></template>
+
+<template data-sly-template.footer="${@ search}">
+    <div data-asset-share-id="results-footer"
+         data-asset-share-update-method="replace">
+        <sly data-sly-test="${search.results.more}">
+            <br/><br/>
+            <sly data-sly-test="${properties['infiniteLoadMore']}">
+                <div data-asset-share-id="infinite-load-more"></div>
+            </sly>
+            <sly data-sly-test="${!properties['infiniteLoadMore']}">
+                <button data-asset-share-id="load-more"
+                        class="fluid ui button">${properties['loadMoreLabel'] @ i18n}</button>
+            </sly>
+        </sly>
+    </div>
+</template>

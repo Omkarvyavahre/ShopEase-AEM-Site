@@ -1,0 +1,5 @@
+{
+  "append.tags.mode": "$[env:FOLDERS_METADATA_APPENDTAGSMODE;default=true]",
+  "overwrite.existing.asset.state": "$[env:FOLDERS_METADATA_OVERWRITEASSETSTATE;default=false]",
+  "disable.execution": "$[env:FOLDERS_METADATA_DISABLE_EXECUTION;default=false]"
+}

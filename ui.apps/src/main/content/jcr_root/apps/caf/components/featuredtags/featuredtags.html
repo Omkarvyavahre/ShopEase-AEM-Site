@@ -1,0 +1,54 @@
+
+<sly data-sly-use.clientlibs="${'com.adobe.cq.wcm.core.components.models.ClientLibraries' @
+    categories='caf.featuredtags', defer=true}">
+  ${clientlibs.jsAndCssIncludes @ context="unsafe"}
+</sly>
+
+<sly
+        data-sly-use.featuredTagsModel="com.nbc.ubd.caf.core.models.FeaturedTagsModel"
+/>
+
+<sly data-sly-test.featuredTags="${featuredTagsModel.showComponent}">
+
+  <div class="featured-title-bar">
+    <sly data-sly-test="${!featuredTagsModel.usingDefaultTags}">
+      ${'My' @ i18n}
+    </sly>
+    ${featuredTagsModel.title @ i18n}
+  </div>
+
+  <sly data-sly-test.featuredTags="${featuredTagsModel.usingDefaultTags && !featuredTagsModel.featuredItems}">
+    <div class="no-access-to-default-featured-assets">
+      ${featuredTagsModel.noDefaultText @ context='unsafe'}
+    </div>
+  </sly>
+
+  <sly data-sly-test.featuredTags="${featuredTagsModel.featuredItems}">
+
+    <div
+            id="resultant-cards"
+            class="featured-items ui special cards cmp-cards"
+            data-asset-share-id="results-load-more"
+            data-asset-share-update-method="append"
+            data-asset-share-update-when="load-more"
+    >
+      <sly data-sly-list.tag="${featuredTags}">
+        <article
+                data-asset-share-id="asset"
+                data-asset-share-asset="${tag.name}"
+                id="${tag.name}"
+                class="ui card cmp-card"
+        >
+          <a class="caf-facet-search-link image cmp-image__wrapper--card" data-caf-tag-value="${tag.path}" data-caf-tag-property="./jcr:content/metadata/caf:ip-family">
+            <img src="${tag.thumbnailSrcUrl}" class="cmp-image--card" />
+          </a>
+
+          <a class="featured-a">
+            <div class="featured-content">${tag.title}</div>
+          </a>
+        </article>
+      </sly>
+    </div>
+  </sly>
+
+</sly>

@@ -1,0 +1,3 @@
+{
+  "send.admin.emails.on.all.new.user.registration": "$[env:USER_REGISTRATION_SEND_NOTIFICATION_TO_ADMINS;default=true]"
+}

@@ -1,0 +1,4 @@
+{
+  "sending.enabled": "$[env:ANNOUNCEMENTS_ENABLE_SENDING;default=true]",
+  "disable.execution": "$[env:DISABLE_EXECUTION_LISTENER_ANNOUNCEMENTS;default=false]"
+}

@@ -1,0 +1,128 @@
+@import (once)
+"/apps/asset-share-commons/clientlibs/clientlib-site/less/variables.less";
+
+.ui.card .image img
+{
+  object-fit: contain;
+}
+
+.cmp-search-results {
+  .ui.input > input .cmp-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(237px, 1fr));
+    grid-gap: 10px;
+
+    &:after {
+      content: none !important;
+    }
+  }
+
+  .cmp-card {
+    .cmp-image__wrapper--card {
+      display: block;
+      object-fit: contain;
+    }
+
+    .cmp-image--card {
+      height: 175px !important;
+    }
+  }
+
+  .cmp_card__action-buttons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-evenly !important;
+    min-height: 2rem;
+
+    li {
+      .ui.button {
+        margin: 0;
+        min-width: 60px;
+      }
+
+      &:last-child {
+        .ui.button {
+          text-align: right;
+        }
+      }
+
+      &:first-child {
+        .ui.button {
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  article.ui.card.cmp-card.caf-card {
+    margin: 0 auto;
+
+    button.button--full {
+      border-radius: 0;
+      padding: 0.25rem;
+      width: 100%;
+      justify-content: center;
+      column-gap: 0.5rem;
+    }
+  }
+
+  .ui.card .meta :last-child,
+  .ui.cards > .card .meta :last-child {
+    padding-top: 0.1rem;
+  }
+}
+
+.actionicon {
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.caf-select-cbx-border {
+  display: none;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-left: 5px;
+  margin-top: 5px;
+  position: absolute;
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  padding-top: 13px;
+  text-align: center !important;
+
+  .caf-select-div {
+    cursor: pointer;
+    top: -1px;
+    left: 4px;
+  }
+
+  input {
+    cursor: pointer;
+  }
+
+  .cmp-search-results .cmp-card {
+    overflow:hidden
+  }
+
+  .cmp_card__action-buttons .link:hover{
+    color:#ead9ff !important;
+  }
+
+  .card .restrictions {
+    text-transform: initial;
+  }
+}
+
+.header a:hover{
+  color:#ead9ff !important;
+}
+
+.hide, .caf-facet-value {
+  display:none;
+}
+
+.results-loader {
+  display: none;
+}

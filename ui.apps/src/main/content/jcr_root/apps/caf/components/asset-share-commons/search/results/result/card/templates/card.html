@@ -1,0 +1,276 @@
+<template
+        data-sly-template.card="${@ asset = result, dlValue=dlMap[result.path], wmValue=wmMap[result.path], restrictions=restrictionsMap[result.path], restrictionsConcat=restrictionsConcatMap[result.path], inThisCollection=search.results.inThisCollection, featured = featured, config = config, assetShareCollectionConfig = assetShareCollectionConfig }"
+>
+  <sly
+          data-sly-use.assetDetails="${'com.adobe.aem.commons.assetshare.configuration.AssetDetails' @ request = slingRequest, asset = asset }"
+  ></sly>
+
+  <article
+          data-asset-share-id="asset"
+          data-asset-share-asset="${asset.path}"
+          id="${asset.path}"
+          class="ui card cmp-card caf-card"
+  >
+    <a
+            class="image cmp-image__wrapper--card caf-watermark"
+            href="${assetDetails.fullUrl}"
+            data-asset-share-asset="${asset.path}"
+    >
+      <img
+              src="${asset.properties['rendition?name=card'] || properties['missingImage'] @ context = 'attribute'}"
+              class="cmp-image--card"
+              alt="${asset.properties['title']}"
+      />
+    </a>
+
+    <label for="cbx_${asset.path}" class="caf-select-cbx-border">
+      <div class="ui checkbox caf-select-div">
+        <input
+                class="caf-cbx"
+                type="checkbox"
+                name="cbx1"
+                id="cbx_${asset.path}"
+        />
+        <label></label>
+      </div>
+    </label>
+
+    <div class="content">
+      <h3 class="ui header">
+        <a href="${assetDetails.fullUrl}"> ${asset.properties['title']} </a>
+      </h3>
+      <div class="meta">
+        <div data-sly-test="${featured == false}">
+          <p class="ui circular violet label capitalize-first caf-file-type-rollup">
+            ${asset.properties['type'] @ i18n}
+          </p>
+        </div>
+
+        <div class="vertical-middle caf-size" data-sly-test="${featured == false}">
+          <i
+                  class="svg-icon"
+                  data-asset-share-id="download-asset-caf"
+                  data-asset-share-asset="${asset.path}"
+                  data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+                  title="${'download' @ i18n}"
+          >
+            <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    height="24px"
+                    viewBox="0 -960 960 960"
+                    width="24px"
+                    fill="#6f7680"
+            >
+              <path
+                      d="M480.77-519.23q133.85 0 226.92-40.85 93.08-40.84 93.08-99.15t-93.08-99.15q-93.07-40.85-226.92-40.85t-227.31 40.85Q160-717.54 160-659.23t93.46 99.15q93.46 40.85 227.31 40.85Zm-.77 61.54q48.69 0 99.04-7.73 50.34-7.73 94.65-22.89 44.31-15.15 78-37.57 33.69-22.43 49.08-51.81v118.46q-15.39 29.38-49.08 51.81-33.69 22.42-78 37.57-44.31 15.16-94.65 22.89-50.35 7.73-99.04 7.73-48.69 0-99.04-7.73-50.34-7.73-94.27-22.89-43.92-15.15-77.61-37.57-33.7-22.43-49.08-51.81v-118.46q15.38 29.38 49.08 51.81 33.69 22.42 77.61 37.57 43.93 15.16 94.27 22.89 50.35 7.73 99.04 7.73Zm0 180q48.69 0 99.04-7.73 50.34-7.73 94.65-22.89 44.31-15.15 78-37.57 33.69-22.43 49.08-51.81V-280q-15.39 29.38-49.08 51.81-33.69 22.42-78 37.57-44.31 15.16-94.65 22.89Q528.69-160 480-160q-48.69 0-99.04-7.73-50.34-7.73-94.27-22.89-43.92-15.15-77.61-37.57Q175.38-250.62 160-280v-117.69q15.38 29.38 49.08 51.81 33.69 22.42 77.61 37.57 43.93 15.16 94.27 22.89 50.35 7.73 99.04 7.73Z"
+              />
+            </svg>
+          </i>
+          ${asset.properties['fileSize']}
+        </div>
+
+        <!-- Watermarking -->
+        <div class="vertical-middle">
+          <sly data-sly-test="${wmValue == true}">
+            <span class="nbcu-dot nbcu-dot--yellow"></span>
+            <p class="capitalize-first">${'Watermarked Asset' @ i18n}</p>
+          </sly>
+        </div>
+
+        <!-- Restrictions -->
+        <div class="vertical-middle">
+          <sly data-sly-test="${restrictions}">
+            <span class="nbcu-dot nbcu-dot--pink"></span>
+            <p class="restrictions">${restrictions[0] @ i18n}
+              <sly data-sly-test="${restrictions.length > 1}">
+                <span class="restrictions-more">
+                  <a title="${restrictionsConcat}">(+)</a>
+                </span>
+              </sly>
+            </p>
+          </sly>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- DOWNLOAD -->
+    <div class="content">
+      <button
+              data-sly-attribute.disabled="${dlValue != true}"
+              data-sly-attribute.title="${(dlValue != true ? 'Download restricted' : 'download') @ i18n}"
+              class="ui button cmp-action-buttons__button button--full vertical-middle"
+              data-asset-share-id="download-asset-caf"
+              data-asset-share-asset="${asset.path}"
+      >
+        <span
+                class="svg-icon"
+                data-asset-share-id="download-asset-caf"
+                data-asset-share-asset="${asset.path}"
+                data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+        >
+          <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24px"
+                  viewBox="0 -960 960 960"
+                  width="24px"
+                  fill="#fff"
+          >
+            <path
+                    d="M260-200q-74.85 0-127.42-52.23Q80-304.46 80-379.31q0-68.77 47-122.07 47-53.31 116.85-57.24 10.07-74.3 74.61-136.61Q383-757.54 460-757.54q16.08 0 28.04 11.96T500-717.54v291.23l82.46-82L610.77-480 480-349.23 349.23-480l28.31-28.31 82.46 82v-291.23q-75.23 3.23-127.62 65.42Q280-589.92 280-520h-20q-58 0-99 41t-41 99q0 58 41 99t99 41h480q42 0 71-29t29-71q0-42-29-71t-71-29h-60v-80q0-49.54-22-91.04-22-41.5-58-68.96v-47.62q56.31 31.16 88.15 86.97Q720-584.85 720-520v40h24.62q57.46 1.85 96.42 42.19Q880-397.46 880-340q0 58.85-40.58 99.42Q798.85-200 740-200H260Zm220-298.77Z"
+            />
+          </svg>
+        </span>
+        ${'Download' @ i18n}
+      </button>
+    </div>
+
+    <div class="content">
+      <ul class="cmp_card__action-buttons">
+
+        <!-- COLLECTION ADD -->
+        <div class="actionicon ${inThisCollection ? 'hidden' : ''}">
+          <li
+                  data-sly-test="${assetShareCollectionConfig.assetShareCollectionsEnabled}"
+          >
+            <!--/* add to collection */-->
+            <div
+                    class="svg-icon add-to-usercollection"
+                    data-asset-share-action="add-to-usercollection"
+                    data-asset-share-asset="${asset.path}"
+                    data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+                    title="${'add to a collection' @ i18n}"
+            >
+              <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="36px"
+                      viewBox="0 -960 960 960"
+                      width="36px"
+                      fill="#fff"
+              >
+                <path
+                        d="M240-180v-555.38q0-27.62 18.5-46.12Q277-800 304.62-800H520v40H304.62q-9.24 0-16.93 7.69-7.69 7.69-7.69 16.93V-242l200-86 200 86v-278h40v340L480-283.08 240-180Zm40-580h240-240Zm400 160v-80h-80v-40h80v-80h40v80h80v40h-80v80h-40Z"
+                />
+              </svg>
+            </div>
+          </li>
+        </div>
+
+        <!-- COLLECTION REMOVE -->
+        <div class="actionicon ${inThisCollection ? '' : 'hidden'}">
+          <li
+                  data-sly-test="${assetShareCollectionConfig.assetShareCollectionsEnabled}"
+          >
+            <!--/* remove from collection */-->
+            <div
+                    class="svg-icon remove-from-usercollection"
+                    data-asset-share-action="remove-from-usercollection"
+                    data-asset-share-asset="${asset.path}"
+                    data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+                    title="${'remove from a collection' @ i18n}"
+            >
+              <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="36px"
+                      viewBox="0 -960 960 960"
+                      width="36px"
+                      fill="#fff"
+              >
+                <path
+                        d="M800-680H600v-40h200v40ZM240-180v-555.38q0-27.62 18.5-46.12Q277-800 304.62-800H520v40H304.62q-9.24 0-16.93 7.69-7.69 7.69-7.69 16.93V-242l200-86 200 86v-278h40v340L480-283.08 240-180Zm40-580h240-240Z"
+                />
+              </svg>
+            </div>
+          </li>
+        </div>
+
+        <!-- SHARE -->
+        <div class="actionicon">
+          <li data-sly-test="${config.shareEnabled}">
+            <div
+                    class="svg-icon"
+                    data-asset-share-id="share-asset"
+                    data-asset-share-asset="${asset.path}"
+                    data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+                    title="${'share' @ i18n}"
+            >
+              <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="35px"
+                      viewBox="0 -960 960 960"
+                      width="35px"
+                      fill="#fff"
+              >
+                <path
+                        d="M664.43-120q-39.81 0-67.51-27.82-27.69-27.82-27.69-67.56 0-6 5.31-30.31L286.62-416.62q-12.93 15-31.72 23.5-18.8 8.5-40.28 8.5-39.43 0-67.02-28.07Q120-440.77 120-480q0-39.23 27.6-67.31 27.59-28.07 67.02-28.07 21.48 0 40.28 8.5 18.79 8.5 31.72 23.5l287.92-170.16q-2.77-7.77-4.04-15.42-1.27-7.66-1.27-15.66 0-39.74 27.87-67.56Q624.98-840 664.8-840q39.82 0 67.51 27.87Q760-784.25 760-744.43q0 39.81-27.82 67.51-27.82 27.69-67.56 27.69-21.7 0-40-8.89Q606.31-667 593.38-682L305.46-511.08q2.77 7.77 4.04 15.43 1.27 7.65 1.27 15.65t-1.27 15.65q-1.27 7.66-4.04 15.43L593.38-278q12.93-15 31.24-23.88 18.3-8.89 40-8.89 39.74 0 67.56 27.87Q760-255.02 760-215.2q0 39.82-27.87 67.51Q704.25-120 664.43-120Zm.19-40q23.53 0 39.46-15.92Q720-191.85 720-215.38q0-23.54-15.92-39.47-15.93-15.92-39.46-15.92-23.54 0-39.47 15.92-15.92 15.93-15.92 39.47 0 23.53 15.92 39.46Q641.08-160 664.62-160Zm-450-264.62q23.86 0 40-15.92 16.15-15.92 16.15-39.46t-16.15-39.46q-16.14-15.92-40-15.92-23.22 0-38.92 15.92Q160-503.54 160-480t15.7 39.46q15.7 15.92 38.92 15.92Zm450-264.61q23.53 0 39.46-15.92Q720-721.08 720-744.62q0-23.53-15.92-39.46Q688.15-800 664.62-800q-23.54 0-39.47 15.92-15.92 15.93-15.92 39.46 0 23.54 15.92 39.47 15.93 15.92 39.47 15.92Zm0 473.85ZM215.38-480Zm449.24-264.62Z"
+                />
+              </svg>
+            </div>
+          </li>
+        </div>
+
+        <!-- CART -->
+        <div class="actionicon">
+          <li data-sly-test="${config.cartEnabled}">
+            <div
+                    class="svg-icon"
+                    data-asset-share-id="add-to-cart"
+                    data-asset-share-asset="${asset.path}"
+                    data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+                    title="${'add to cart' @ i18n}"
+            >
+              <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="35px"
+                      viewBox="0 -960 960 960"
+                      width="35px"
+                      fill="#fff"
+              >
+                <path
+                        d="M460-620v-120H340v-40h120v-120h40v120h120v40H500v120h-40ZM292.31-115.38q-25.31 0-42.66-17.35-17.34-17.35-17.34-42.65 0-25.31 17.34-42.66 17.35-17.34 42.66-17.34 25.31 0 42.65 17.34 17.35 17.35 17.35 42.66 0 25.3-17.35 42.65-17.34 17.35-42.65 17.35Zm375.38 0q-25.31 0-42.65-17.35-17.35-17.35-17.35-42.65 0-25.31 17.35-42.66 17.34-17.34 42.65-17.34t42.66 17.34q17.34 17.35 17.34 42.66 0 25.3-17.34 42.65-17.35 17.35-42.66 17.35ZM80-820v-40h97.92l163.85 344.62h265.38q6.93 0 12.31-3.47 5.39-3.46 9.23-9.61L768.54-780h45.61L662.77-506.62q-8.69 14.62-22.61 22.93t-30.47 8.31H324l-48.62 89.23q-6.15 9.23-.38 20 5.77 10.77 17.31 10.77h435.38v40H292.31q-35 0-52.35-29.39-17.34-29.38-.73-59.38l60.15-107.23L152.31-820H80Z"
+                />
+              </svg>
+            </div>
+
+            <div
+                    class="hidden svg-icon"
+                    data-asset-share-id="remove-from-cart"
+                    data-asset-share-asset="${asset.path}"
+                    data-asset-share-license="${config.licenseEnabled ? asset.properties['license'] : ''}"
+                    title="${'remove from cart' @ i18n}"
+            >
+              <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="35px"
+                      viewBox="0 -960 960 960"
+                      width="35px"
+                      fill="#fff"
+              >
+                <path
+                        d="M380-660v-40h200v40H380Zm-87.69 544.62q-25.31 0-42.66-17.35-17.34-17.35-17.34-42.65 0-25.31 17.34-42.66 17.35-17.34 42.66-17.34 25.31 0 42.65 17.34 17.35 17.35 17.35 42.66 0 25.3-17.35 42.65-17.34 17.35-42.65 17.35Zm375.38 0q-25.31 0-42.65-17.35-17.35-17.35-17.35-42.65 0-25.31 17.35-42.66 17.34-17.34 42.65-17.34t42.66 17.34q17.34 17.35 17.34 42.66 0 25.3-17.34 42.65-17.35 17.35-42.66 17.35ZM80-820v-40h97.92l163.85 344.62h265.38q6.93 0 12.31-3.47 5.39-3.46 9.23-9.61L768.54-780h45.61L662.77-506.62q-8.69 14.62-22.58 22.93-13.88 8.31-30.5 8.31H324l-48.62 89.23q-6.15 9.23-.38 20 5.77 10.77 17.31 10.77h435.38v40H292.31q-35 0-52.35-29.39-17.34-29.38-.73-59.38l60.15-107.23L152.31-820H80Z"
+                />
+              </svg>
+            </div>
+          </li>
+        </div>
+      </ul>
+    </div>
+
+    <!-- additional metadata. classnames match datalayer-utils scrapeMetadataLabels function fieldnames -->
+    <div class="hide">
+      <span class="caf-studio">${asset.properties['caf:studio']}</span>
+      <span class="caf-ipFamily">${asset.properties['caf:ip-family']}</span>
+      <span class="caf-property">${asset.properties['caf:property']}</span>
+      <span class="caf-assetType">${asset.properties['caf:assettype']}</span>
+      <span class="caf-assetCategory">${asset.properties['caf:assetcategory']}</span>
+    </div>
+
+  </article>
+</template>
+
+<template data-sly-template.noResults="${@ search = search, config = config }">
+  <h1 class="ui center aligned header">
+    ${properties['noResultsText'] @ i18n}
+  </h1>
+</template>

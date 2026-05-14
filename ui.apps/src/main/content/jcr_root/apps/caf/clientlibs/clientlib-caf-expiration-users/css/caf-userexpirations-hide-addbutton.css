@@ -1,0 +1,4 @@
+/* This targets ONLY the 'Add' button for the specific multifield */
+coral-multifield[data-granite-coral-multifield-name="./profile/caf-groups-expiration-overrides"] > button[coral-multifield-add] {
+    display: none !important;
+}

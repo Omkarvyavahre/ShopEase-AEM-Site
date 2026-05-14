@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Sling Jobs - Azure Update Users Metadata",
+  "queue.topics": [
+    "com/caf/core/jobs/updateUgInAzureTopic"
+  ],
+  "queue.type": "$[env:QUEUE_AZURE_UPDATE_USERS_METADATA;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

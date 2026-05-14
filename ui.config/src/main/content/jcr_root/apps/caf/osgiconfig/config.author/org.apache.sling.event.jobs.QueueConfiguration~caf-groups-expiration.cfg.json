@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Groups Expiration Sling Jobs - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/manual-groups-expiration"
+  ],
+  "queue.type": "$[env:QUEUE_GROUPS_EXPIRATION;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": false
+}

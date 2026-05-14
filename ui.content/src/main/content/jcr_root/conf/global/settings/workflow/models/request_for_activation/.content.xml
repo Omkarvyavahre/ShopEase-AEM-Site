@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:lastModified="{Date}2023-06-01T03:10:00.596Z"
+        cq:lastModifiedBy="warren.j.barton@pwc.com"
+        cq:tags="[workflow:dam,workflow:wcm]"
+        cq:template="/libs/cq/workflow/templates/model"
+        jcr:description="Use this workflow to request publishing of an asset or page."
+        jcr:primaryType="cq:PageContent"
+        jcr:title="CAF: Request Publish"
+        sling:resourceType="cq/workflow/components/pages/model"
+        lastSynced="{Date}2023-06-01T03:10:11.049Z"
+        multiResourceSupport="true">
+        <flow
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="foundation/components/parsys">
+            <participant_174116769
+                jcr:lastModified="{Date}2023-06-01T02:58:54.146Z"
+                jcr:lastModifiedBy="warren.j.barton@pwc.com"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Legal Approval"
+                sling:resourceType="cq/workflow/components/model/participant">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    DO_NOTIFY="true"
+                    PARTICIPANT="CAF Legal - IMS"/>
+            </participant_174116769>
+            <or
+                jcr:lastModified="{Date}2023-04-14T14:09:02.165Z"
+                jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                branchName1="Approve"
+                branchName2="Send back with comments"
+                branchOrder="[0,1]"
+                orSplit="true">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:lastModified="{Date}2023-04-14T14:52:03.821Z"
+                        jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Approve"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                    <participant_17411676
+                        jcr:lastModified="{Date}2023-06-01T02:59:15.455Z"
+                        jcr:lastModifiedBy="warren.j.barton@pwc.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Finalize Asset"
+                        sling:resourceType="cq/workflow/components/model/participant">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            DO_NOTIFY="true"
+                            PARTICIPANT="CAF Multimedia - IMS"/>
+                    </participant_17411676>
+                    <noopprocess_1240158609
+                        jcr:lastModified="{Date}2023-04-14T14:52:47.248Z"
+                        jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Asset Finalized"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess_1240158609>
+                    <process_0
+                        jcr:description="The Version to be activated/replicated is created"
+                        jcr:lastModified="{Date}2023-04-14T14:53:00.896Z"
+                        jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Create Version"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.day.cq.wcm.workflow.process.CreateVersionProcess"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_0>
+                    <participant
+                        jcr:description="Approve page content"
+                        jcr:lastModified="{Date}2023-06-01T02:59:36.997Z"
+                        jcr:lastModifiedBy="warren.j.barton@pwc.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Approve content"
+                        sling:resourceType="cq/workflow/components/model/participant">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            DO_NOTIFY="true"
+                            PARTICIPANT="CAF Asset Approvers - IMS"/>
+                    </participant>
+                    <process
+                        jcr:description="Activates the page."
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Activate Page"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.day.cq.wcm.workflow.process.ActivatePageProcess"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess_copy
+                        jcr:lastModified="{Date}2023-04-14T14:51:51.722Z"
+                        jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Send back with comments"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess_copy>
+                    <initiatorparticipant
+                        jcr:description="A sample participant chooser that chooses the workflow initiator as participant."
+                        jcr:lastModified="{Date}2023-04-14T14:18:02.852Z"
+                        jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Address comments from legal"
+                        sling:resourceType="cq/workflow/components/workflow/initiatorparticipantchooser">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            DYNAMIC_PARTICIPANT="/libs/workflow/scripts/initiator-participant-chooser.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </initiatorparticipant>
+                    <goto
+                        jcr:description="Goto Step back to Legal Approval"
+                        jcr:lastModified="{Date}2023-04-14T14:18:40.385Z"
+                        jcr:lastModifiedBy="warren.barton@nbcuni.com"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Goto Legal Approval"
+                        sling:resourceType="cq/workflow/components/model/goto">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                            PROCESS_AUTO_ADVANCE="false"
+                            TARGET_NODE_PATH="/conf/global/settings/workflow/models/request_for_activation/jcr:content/flow/participant_174116769"/>
+                    </goto>
+                </_x0032_>
+            </or>
+        </flow>
+    </jcr:content>
+</jcr:root>

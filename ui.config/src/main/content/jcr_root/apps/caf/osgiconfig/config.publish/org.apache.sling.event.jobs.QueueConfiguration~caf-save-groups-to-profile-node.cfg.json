@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Save Groups to Profile Node Sling Jobs - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/save-groups-to-profile-node"
+  ],
+  "queue.type": "$[env:QUEUE_SAVE_GROUPS_TO_PROFILE_NODE;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": false
+}

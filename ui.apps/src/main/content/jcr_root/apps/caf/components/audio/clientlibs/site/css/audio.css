@@ -1,0 +1,5 @@
+.caf-audioplayer {
+  overflow: hidden !important;
+  position: relative;
+  float: left;
+}

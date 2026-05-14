@@ -1,0 +1,514 @@
+<sly data-sly-use.profile="com.nbc.ubd.caf.core.models.RSGLicenseeContext"></sly>
+
+<div class="caf-layout">
+
+    <!-- Left Navigation -->
+    <aside class="caf-sidebar">
+        <nav>
+            <ul>
+                <li class="active"><span>New Projects</span></li>
+                <li><span>Submissions for Licensor</span></li>
+                <li><span>Comments for Licensee</span></li>
+                <li><span>Projects On Hold</span></li>
+                <li><span>Completed Projects</span></li>
+                <li><span>Cancelled Projects</span></li>
+                <li><span>Declined Projects</span></li>
+                <li><span>Dormant Projects</span></li>
+                <li><span>Inactive Contracts</span></li>
+                <li><span>Advanced Search</span></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="caf-content">
+
+        <!-- Breadcrumb -->
+        <div class="caf-breadcrumb">
+            <span class="active">Start</span> /
+            <span>Contact Info</span> /
+            <span>Rights Management</span> /
+            <span>Approval Form</span> /
+            <span>Licensee Team</span> /
+            <span>Attachments</span>
+        </div>
+
+        <!-- Form Container -->
+        <form method="post" class="cmp-form">
+
+            <!-- Wizard Steps -->
+            <div class="wizard-steps">
+
+                <!-- Step 1: Start -->
+                <div class="wizard-step" data-step="start">
+                    <h2 class="form-title">Start</h2>
+                    <div class="form-grid">
+                        <div class="form-group required">
+                            <sly data-sly-resource="${'projectType' @ resourceType='caf/components/form/options-new-project-wizard'}"></sly>
+                        </div>
+                        <!-- Program Type -->
+                        <div class="hidden form-group required">
+                            <label for="programType">Program Type</label>
+                            <select id="programType" name="program_type" required>
+                                <option value="sample_value">Sample Value</option>
+                            </select>
+                        </div>
+                        <div class="form-group required">
+                            <label for="licenseeCompany" class="required">Licensee Company</label>
+                            <input type="text" id="licenseeCompany" name="licensee_company"
+                                   value="${profile.profileData.companyName}"
+                                   class="cmp-form-text"
+                                   placeholder="Enter Licensee Company"
+                                   required
+                                   data-sly-attribute.readonly="${profile.profileData.companyName}" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Contact Info -->
+                <div class="wizard-step" data-step="contact-info">
+                    <h2 class="form-title">Contact Info</h2>
+                    <div class="form-grid two-col">
+                        <div class="form-group">
+                            <label for="contactName" class="required">Contact Name</label>
+                            <input type="text" id="contactName" name="contact_name"
+                                   value="${profile.profileData.givenName} ${profile.profileData.familyName}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.givenName}" />
+                        </div>
+                        <input type="hidden" id="firstName" name="first_name"
+                               value="${profile.profileData.givenName}"/>
+                        <input type="hidden" id="lastName" name="last_name"
+                               value="${profile.profileData.familyName}"/>
+                        <div class="form-group">
+                            <label for="contactEmail" class="required">Contact Email</label>
+                            <input type="email" id="contactEmail" name="contact_email"
+                                   value="${profile.profileData.email}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.email}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="companyName" class="required">Company Name</label>
+                            <input type="text" id="companyName" name="company_name"
+                                   value="${profile.profileData.companyName}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.companyName}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="workNumber" class="required">Work Number</label>
+                            <input type="text" id="workNumber" name="phone_work"
+                                   value="${profile.profileData.phoneNumber}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.phoneNumber}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="address" class="required">Address</label>
+                            <input type="text" id="address" name="address"
+                                   value="${profile.profileData.street}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.street}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="address2">Address 2</label>
+                            <input type="text" id="address2" name="address_2"
+                                   value="${profile.profileData.address2}"
+                                   class="cmp-form-text"
+                                   data-sly-attribute.readonly="${profile.profileData.address2}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="city" class="required">City</label>
+                            <input type="text" id="city" name="city"
+                                   value="${profile.profileData.city}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.city}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="province">State/Province</label>
+                            <input type="text" id="province" name="province"
+                                   value="${profile.profileData.province}"
+                                   class="cmp-form-text"
+                                   data-sly-attribute.readonly="${profile.profileData.province}" />
+                        </div>
+                        <div class="form-group">
+                            <label for="postalCode" class="required">Zip/Postal Code</label>
+                            <input type="text" id="postalCode" name="postal_code"
+                                   value="${profile.profileData.postalCode}"
+                                   class="cmp-form-text" required
+                                   data-sly-attribute.readonly="${profile.profileData.postalCode}" />
+                        </div>
+                        <div class="form-group required">
+                            <sly data-sly-test.hasCountry="${profile.profileData.country}">
+                                <!-- Read-only rendering when user already has a country -->
+                                <label for="country" class="required">Country</label>
+                                <input type="text" id="country_display"
+                                       value="${profile.profileData.country}"
+                                       class="cmp-form-text" readonly />
+
+                                <!-- Hidden field posts ISO code instead of display name -->
+                                <input type="hidden" id="country" name="country" value="${profile.countryCode}" />
+                            </sly>
+
+                            <sly data-sly-test="${!hasCountry}">
+                                <!-- Normal select rendered from datasource when no country set -->
+                                <sly data-sly-resource="${'country' @ resourceType='caf/components/form/options-new-project-wizard'}"></sly>
+                            </sly>
+                        </div>
+                    </div>
+
+                    <!-- Terms Agreement -->
+                    <div class="form-group required terms-agreement">
+                        <div class="terms-checkbox">
+                            <label for="acceptTerms">I agree to the Terms</label>
+                            <input type="checkbox" id="acceptTerms" name="acceptTerms" value="terms_agreed" required />
+                        </div>
+                        <div class="terms-text">
+                            <p>
+                                Universal has provided you with access to this form submission process for the purposes of creative development in accordance with the terms and conditions of the applicable agreement between the parties. Universal has the right to limit or revoke your access to this form submission process for any reason in Universal’s sole discretion. You acknowledge that any creative development undertaken by you is at your sole risk, cost and liability and does not guarantee approval by Universal or applicable third parties. Under no circumstance can you proceed to production of any articles which display, embody or make use of Universal’s intellectual property, or share creative development with retailers, consumers or other third parties, until and unless you have entered into a written and signed binding agreement with Universal with respect to such articles and all of the applicable terms and conditions of such agreement, including without limitation, advance payment, compliance and approval provisions, have been satisfied.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Step 3: Rights Management -->
+                <div class="wizard-step" data-step="rights-management">
+                    <h2 class="form-title">Rights Management</h2>
+                    <div class="form-grid two-col">
+
+                        <!-- Property -->
+                        <div class="form-group required">
+                            <label for="property">Properties</label>
+                            <select id="property" name="property" multiple required>
+                                <sly data-sly-list.property="${profile.distinctProperties}">
+                                    <option value="${property.propertyId}">${property.propertyName}</option>
+                                </sly>
+                            </select>
+                        </div>
+
+
+                        <!-- Primary Property -->
+                        <div class="form-group required">
+                            <label for="primaryProperty">Primary Property</label>
+                            <select id="primaryProperty" name="primary_property" required></select>
+                        </div>
+
+                        <!-- Product Type -->
+                        <div class="form-group required">
+                            <label for="productType">Product Type</label>
+                            <select id="productType" name="product_type" required>
+                                <option value="">-Select-</option>
+                                <sly data-sly-list.category="${profile.distinctProductTypes}">
+                                    <option value="${category.categoryId}">${category.categoryName}</option>
+                                </sly>
+                            </select>
+                        </div>
+
+                        <!-- Contract Number -->
+                        <div class="form-group required">
+                            <label for="contractNumber">Contract Number</label>
+                            <select id="contractNumber" name="contract_number" required>
+                                <option value="">-Select-</option>
+                                <sly data-sly-list.contract="${profile.contracts}">
+                                    <option value="${contract.contractIndivNo}"
+                                            data-start="${contract.termStartDt}"
+                                            data-end="${contract.termEndDt}"
+                                            data-deal="${contract.dealMaker.dealMakerName}"
+                                            data-status="${contract.status}"
+                                            data-ips='${contract.ips @ join="||"}'>
+                                        ${contract.contractIndivNo}
+                                    </option>
+                                </sly>
+                            </select>
+                        </div>
+
+                        <!-- Territories -->
+                        <div class="form-group required">
+                            <label for="territories">Territories</label>
+                            <select id="territories" name="territories" class="cmp-form-options__select" multiple required>
+                                <sly data-sly-list.territory="${profile.distinctTerritories}">
+                                    <option value="${territory.territoryId}">${territory.territoryName}</option>
+                                </sly>
+                            </select>
+                        </div>
+
+                        <!-- Distribution Channels -->
+                        <div class="form-group required">
+                            <label for="distributionChannels">Distribution Channels</label>
+                            <select id="distributionChannels" name="distribution_channels" multiple required>
+                                <sly data-sly-list.dc="${profile.distinctChannels}">
+                                    <option value="${dc.channelId}">${dc.channelName}</option>
+                                </sly>
+                            </select>
+                        </div>
+
+                        <!-- Read-only contract info -->
+                        <div class="form-group"><label for="leadReviewer">Lead Reviewer</label>
+                            <input type="text" id="leadReviewer" name="lead_reviewer" readonly /></div>
+                        <div class="form-group"><label for="dealMaker">Deal Maker</label>
+                            <input type="text" id="dealMaker" name="deal_maker" readonly /></div>
+                        <div class="form-group"><label for="contractStart">Contract Start</label>
+                            <input type="text" id="contractStart" name="contract_start" readonly /></div>
+                        <div class="form-group"><label for="contractEnd">Contract End</label>
+                            <input type="text" id="contractEnd" name="contract_end" readonly /></div>
+                        <div class="form-group"><label for="aod">Articles of Definition</label>
+                            <input type="text" id="aod" name="articles_of_definition" readonly /></div>
+                        <div class="form-group"><label for="samples">Samples</label>
+                            <input type="text" id="samples" name="samples" readonly /></div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Approval Form -->
+                <div class="wizard-step" data-step="approval-form">
+                    <h2 class="form-title">Approval Form</h2>
+                    <div class="form-grid two-col">
+
+                        <!-- Category -->
+                        <div class="form-group">
+                            <label>Category</label>
+                            <span class="form-static-text category-parent"></span>
+                        </div>
+
+                        <!-- Approval Stage -->
+                        <div class="form-group required">
+                            <label for="approvalStage">Approval Stage</label>
+                            <select id="approvalStage" name="approval_stage" class="cmp-form-options__select" required>
+                                <option value="">-Select-</option>
+                                <sly data-sly-list.stage="${profile.approvalStages}">
+                                    <option value="${stage}">${stage}</option>
+                                </sly>
+                            </select>
+                        </div>
+
+                        <!-- Style Guide File Name -->
+                        <div class="form-group required">
+                            <label for="styleGuideFileName">Style Guide/Source File Name</label>
+                            <input type="text" id="styleGuideFileName" name="style_guide_file_name"
+                                   class="cmp-form-text"
+                                   placeholder="Enter Style Guide/Source File Name" required />
+                        </div>
+
+                        <!-- Submission Name -->
+                        <div class="form-group required">
+                            <label for="submissionName">Name/Description</label>
+                            <input type="text" id="submissionName" name="submission_name"
+                                   class="cmp-form-text"
+                                   placeholder="Enter Submission Name" required />
+                        </div>
+
+                        <!-- Target Age (multi-select) -->
+                        <div class="form-group required">
+                            <label for="targetAge">Target Age (choose all that apply)</label>
+                            <select id="targetAge" name="target_age" class="cmp-form-options__select" multiple required>
+                                <!-- options populated in HTL or via static list -->
+                                <option value="0-6_months">0-6 Months</option>
+                                <option value="7-12_months">7-12 Months</option>
+                                <option value="1-3_years">1-3 Years</option>
+                                <option value="4-6_years">4-6 Years</option>
+                                <option value="7-10_years">7-10 Years</option>
+                                <option value="11-14_years">11-14 Years</option>
+                                <option value="15-18_years">15-18 Years</option>
+                                <option value="adult">Adult</option>
+                            </select>
+                        </div>
+
+                        <!-- Target Gender (multi-select) -->
+                        <div class="form-group required">
+                            <label for="targetGender">Target Gender (Select all that apply)</label>
+                            <select id="targetGender" name="target_gender" class="cmp-form-options__select" multiple required>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="unisex">Unisex</option>
+                            </select>
+                        </div>
+
+                        <!-- Estimated On Shelf Date -->
+                        <div class="form-group required">
+                            <label for="estimatedOnShelfDate">Estimated On Shelf Date</label>
+                            <input type="date" id="estimatedOnShelfDate" name="estimated_on_shelf_date"
+                                   class="cmp-form-text" required />
+                        </div>
+
+                        <!-- Estimated Ship Date -->
+                        <div class="form-group required">
+                            <label for="estimatedShipDate">Estimated Ship Date</label>
+                            <input type="date" id="estimatedShipDate" name="estimated_ship_date"
+                                   class="cmp-form-text" required />
+                        </div>
+
+                        <!-- Estimated Wholesale Price -->
+                        <div class="form-group">
+                            <label for="estimatedWholesalePrice">Estimated Wholesale Price</label>
+                            <input type="text" id="estimatedWholesalePrice" name="estimated_wholesale_price"
+                                   class="cmp-form-text" />
+                        </div>
+
+                        <!-- Estimated Retail Price -->
+                        <div class="form-group">
+                            <label for="estimatedRetailPrice">Estimated Retail Price</label>
+                            <input type="text" id="estimatedRetailPrice" name="estimated_retail_price"
+                                   class="cmp-form-text" />
+                        </div>
+
+                        <!-- Size Range (multi-select) -->
+                        <div class="form-group required">
+                            <label for="sizeRange">Size Range (choose all that apply)</label>
+                            <select id="sizeRange" name="size_range" class="cmp-form-options__select" multiple required>
+                                <option value="x_small">X-Small</option>
+                                <option value="small">Small</option>
+                                <option value="medium">Medium</option>
+                                <option value="large">Large</option>
+                                <option value="x_large">X-Large</option>
+                                <option value="xx_large">XX-Large</option>
+                            </select>
+                        </div>
+
+                        <!-- Materials (multi-select) -->
+                        <div class="form-group required">
+                            <label for="materials">Materials (choose all that apply)</label>
+                            <select id="materials" name="materials" class="cmp-form-options__select" multiple required>
+                                <option value="acrylic">Acrylic</option>
+                                <option value="cotton">Cotton</option>
+                                <option value="polyester">Polyester</option>
+                                <option value="wool">Wool</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Retailers (multi-select) -->
+                        <div class="form-group required">
+                            <label for="retailers">Retailers (choose all that apply)</label>
+                            <select id="retailers" name="retailers" class="cmp-form-options__select" multiple required>
+                                <option value="amazon_com">Amazon.com</option>
+                                <option value="walmart">Walmart</option>
+                                <option value="target">Target</option>
+                                <option value="best_buy">Best Buy</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Step 5: Licensee Team -->
+                <div class="wizard-step" data-step="licensee-team">
+                    <h2 class="form-title">Licensee Team</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <select id="licenseeTeam" name="licensee_team" class="cmp-form-options__select" multiple>
+                                <sly data-sly-list.member="${profile.companyGroupEmails}">
+                                    <option value="${member}" selected="selected">${member}</option>
+                                </sly>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Step 6: Attachments -->
+                <div class="wizard-step" data-step="attachments">
+                    <h2 class="form-title">Attachments</h2>
+                    <div class="form-grid">
+
+                        <!-- Upload from PC -->
+                        <div class="form-group">
+                            <label for="attachmentUpload">Upload from PC</label>
+                            <input type="file" id="attachmentUpload" name="attachment_upload" multiple />
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Wizard Navigation -->
+            <div class="wizard-navigation">
+                <button type="button" class="wizard-prev" disabled>Back</button>
+                <button type="button" class="wizard-next">Next</button>
+                <button type="submit" class="wizard-submit hidden">Submit</button>
+            </div>
+
+        </form>
+
+        <!-- Submissions for Licensor Page -->
+        <div class="wizard-step submissions-page" data-step="submissions-licensor" style="display:none;">
+            <h2 class="form-title">Your Submissions</h2>
+            <div class="submissions-container">
+                <p class="loading-text">Loading your submissions...</p>
+                <table class="submissions-table" id="submissionsTable">
+                    <thead>
+                    <tr>
+                        <th data-sort="name">PROJECT NAME</th>
+                        <th>Thumbnails</th>
+                        <th data-sort="status">STATUS</th>
+                        <th data-sort="submitted">SUBMITTED ON</th>
+                        <th data-sort="contract">CONTRACT #</th>
+                        <th data-sort="approval">APPROVAL STAGE</th>
+                        <th data-sort="property">PROPERTY</th>
+                        <th data-sort="product">PRODUCT TYPE</th>
+                        <th data-sort="ship">EST. SHIP DATE</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Rows dynamically injected by JS -->
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- Comments for Licensee Page -->
+        <div class="wizard-step comments-page" data-step="comments-licensee" style="display:none;">
+            <h2 class="form-title">Your Comments</h2>
+            <div class="submissions-container">
+                <p class="loading-text">Loading comments...</p>
+                <table class="submissions-table comments-table" id="commentsTable">
+                    <thead>
+                    <tr>
+                        <th>PROJECT NAME</th>
+                        <th>COMMENTER</th>
+                        <th>COMMENT</th>
+                        <th>DATE</th>
+                        <th>SOURCE</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+
+
+<div id="caf-asset-modal" class="caf-modal hidden">
+    <div class="caf-modal-content">
+        <div class="caf-modal-header">
+            <span id="caf-asset-title" class="caf-modal-title">Asset Title</span>
+            <span class="caf-close">×</span>
+        </div>
+        <div class="caf-modal-body">
+            <div class="caf-asset-preview" id="caf-asset-viewer"></div>
+            <div class="caf-asset-meta">
+                <h4>Details</h4>
+                <div id="caf-asset-tags" class="caf-asset-tags"></div>
+                <div class="meta-row"><strong>Type:</strong> <span id="caf-asset-type">—</span></div>
+                <div class="meta-row"><strong>Size:</strong> <span id="caf-asset-size">—</span></div>
+                <div class="meta-row"><strong>Resolution:</strong> <span id="caf-asset-resolution">—</span></div>
+                <div class="meta-row"><strong>Created:</strong> <span id="caf-asset-created">—</span></div>
+                <div class="meta-row"><strong>Modified:</strong> <span id="caf-asset-modified">—</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script id="categoryParentsJson" type="application/json">
+    ${profile.categoryParentsJson @ context='unsafe'}
+</script>
+
+<script id="contractsMatrixJson" type="application/json">
+    ${profile.contractsMatrixJson @ context='unsafe'}
+</script>

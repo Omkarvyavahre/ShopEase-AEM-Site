@@ -1,0 +1,63 @@
+
+<!--/* Checkbox Template also renders Radio, Toggle, and Slide formats */-->
+
+<template data-sly-template.checkbox="${ @ predicate}">
+
+	<div class="${predicate.isExpanded ? 'active' : ''} title right">
+		<i class="dropdown icon"></i> ${predicate.title @ i18n}
+		<!-- this div is here to always send the english version of tag titles to the data layer, for reporting purposes -->
+		<div class="hidden tag-title-english">${predicate.title}</div>
+	</div>
+
+	<div class="${predicate.isExpanded ? 'active' : ''} content field"
+		 data-asset-share-id="${predicate.id}__fields"
+		 data-asset-share-update-method="${predicate.componentUpdateMethod}">
+
+		<div class="grouped fields"
+			 data-sly-list.option="${predicate.items}">
+			<div class="field">
+				<div class="ui ${predicate.subType} checkbox caf-facet">
+					<input for="${predicate.id}"
+						   form="${predicate.formId}"
+						   type="${predicate.subType == 'checkbox' ? 'checkbox' : 'radio'}"
+						   name="${predicate.group}.${predicate.name}.${predicate.subType == 'checkbox' ? optionList.index : '0'}_${predicate.valuesKey}"
+						   value="${option.value}"
+						   checked="${option.selected}"
+						   disabled="${option.disabled}"
+						   data-caf-tag-property="${predicate.property}"
+						   data-asset-share-search-on="${predicate.autoSearch ? 'change' : ''}"/>
+					<label>${option.text @ i18n}</label>
+					<span class="hidden tag-value-english">${option.text}</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>
+
+
+<!--/* Dropdown Template - renders a dropdown */-->
+<template data-sly-template.dropdown="${ @ predicate}">
+	<div class="${predicate.isExpanded ? 'active' : ''} title right">
+		<i class="dropdown icon"></i> ${predicate.title @ i18n}
+	</div>
+
+	<div class="${predicate.isExpanded ? 'active' : ''} content field">
+		<select class="ui fluid dropdown"
+				name="${predicate.group}.${predicate.name}.${predicate.valuesKey}"
+				value="${predicate.intialValue}"
+				form="${predicate.formId}"
+				for="${predicate.id}"
+				data-asset-share-search-on="${predicate.autoSearch ? 'change' : ''}"
+				data-asset-share-id="${predicate.id}__fields"
+				data-asset-share-update-method="${predicate.componentUpdateMethod}">
+			<option value="">${predicate.title}</option>
+			<sly data-sly-list.optionItem="${predicate.items}">
+				<option value="${optionItem.value}"
+						disabled="${optionItem.disabled}"
+						selected="${optionItem.selected ? 'selected' : ''}">
+					${optionItem.text @ i18n}
+				</option>
+			</sly>
+		</select>
+	</div>
+</template>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:lastModified="{Date}2023-05-25T14:38:47.015-04:00"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Sound categories"
+        sling:resourceType="acs-commons/components/utilities/genericlist">
+        <image
+            jcr:primaryType="nt:unstructured"
+            fileReference="/apps/acs-commons/components/utilities/genericlist/generic-list.png"/>
+        <list jcr:primaryType="nt:unstructured">
+            <item0
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Interactive Figures"
+                value="Sound"/>
+            <item1
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Simple Feature Plush w/Lights, Sounds and/or Simpl"
+                value="Sound"/>
+            <item2
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Plastic/Lights &amp; Sounds Vehicles"
+                value="Sound"/>
+            <item3
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Animated Seasonal Characters"
+                value="Sound"/>
+            <item4
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Interactive Figures &amp; Robotics"
+                value="Sound"/>
+            <item5
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Augmented Reality"
+                value="Sound"/>
+            <item6
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Electronic Handheld/Tabletop Games"
+                value="Sound"/>
+            <item7
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Musical Keyboard"
+                value="Sound"/>
+            <item8
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Audiobook CDs"
+                value="Sound"/>
+            <item9
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Digital Download Audio Storybooks"
+                value="Sound"/>
+            <item10
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Sound Books"
+                value="Sound"/>
+            <item11
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Books with audio CD/audio premium/DVD"
+                value="Sound"/>
+        </list>
+    </jcr:content>
+</jcr:root>

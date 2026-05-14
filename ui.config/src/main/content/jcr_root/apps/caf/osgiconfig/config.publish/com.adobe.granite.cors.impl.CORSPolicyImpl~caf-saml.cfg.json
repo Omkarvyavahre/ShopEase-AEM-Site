@@ -1,0 +1,11 @@
+{
+  "alloworigin": [
+    "https://$[env:SSO_ALLOW_HOST_REFERRER]"
+  ],
+  "allowedpaths": [
+    ".*/saml_login"
+  ],
+  "supportedmethods": [
+    "POST"
+  ]
+}

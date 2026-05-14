@@ -1,0 +1,9 @@
+{
+  "resource.resolver.searchpath": [
+    "/apps",
+    "/libs"
+  ],
+  "resource.resolver.mapping": [
+    "/content/roost/us/(.*)&lt;/$1"
+  ]
+}

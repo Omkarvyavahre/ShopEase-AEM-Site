@@ -1,0 +1,79 @@
+
+// Note the !important's are required due to conflicts via SemanticUI styles
+
+.cmp-modal-share__wrapper {
+  min-width: 760px !important;
+
+  .modal-share-content {
+    display: flex !important;
+    flex-direction: row;
+    width: 100%;
+    gap: 2rem;
+
+    .ui.header {
+      font-size: 18px;
+    }
+
+    & > div {
+      width: 100%;
+    }
+  }
+}
+
+// Initial state
+.cmp-modal-share__wrapper--initial {
+  .cmp-content--loading,
+  .cmp-content--success,
+  .cmp-content--error,
+  .cmp-footer__actions--completed {
+    display: none !important;
+  }
+
+  .cmp-content--form,
+  .cmp-footer__actions {
+    display: flex !important;
+  }
+}
+
+// Loading
+.cmp-modal-share__wrapper--loading {
+  .cmp-content--form,
+  .cmp-content--success,
+  .cmp-content--error,
+  .cmp-footer__actions--completed {
+    display: flex !important;
+  }
+
+  .cmp-content--loading {
+    opacity: 1 !important;
+    display: flex !important;
+  }
+}
+
+// Share successful
+.cmp-modal-share__wrapper--success {
+  .cmp-content--form,
+  .cmp-content--loading,
+  .cmp-content--error,
+  .cmp-footer__actions {
+    display: none !important;
+  }
+
+  .cmp-footer__actions--completed {
+    display: flex !important;
+  }
+}
+
+// Share error'd
+.cmp-modal-share__wrapper--error {
+  .cmp-content--form,
+  .cmp-content--loading,
+  .cmp-content--success,
+  .cmp-footer__actions {
+    display: none !important;
+  }
+
+  .cmp-footer__actions--completed {
+    display: flex !important;
+  }
+}

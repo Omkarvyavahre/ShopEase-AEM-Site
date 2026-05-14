@@ -1,0 +1,20 @@
+<sly data-sly-set.shopeaseRoot="${currentPage.name == 'shopease' ? currentPage : currentPage.parent}"/>
+<sly data-sly-set.shopeaseHomePath="${shopeaseRoot.path}/home"/>
+<sly data-sly-set.navClass="ecom-nav__link se-nav__link"/>
+<sly data-sly-set.homeNavActive="${currentPage.name == 'home' || currentPage.name == 'shopease'}"/>
+<nav class="ecom-nav se-nav" aria-label="Primary">
+    <a class="${navClass}${homeNavActive ? ' active' : ''}" href="${shopeaseHomePath}.html" data-action="home">Home</a>
+    <a class="${navClass}" href="${shopeaseHomePath}.html#productsSection" data-action="shop">Shop</a>
+    <div class="se-dropdown">
+        <button class="${navClass} se-dropdown__toggle" type="button" aria-haspopup="true" aria-expanded="false">Categories</button>
+        <div class="se-dropdown-menu">
+            <a href="${shopeaseHomePath}.html#productsSection" data-category="shoes">Shoes</a>
+            <a href="${shopeaseHomePath}.html#productsSection" data-category="watches">Watches</a>
+            <a href="${shopeaseHomePath}.html#productsSection" data-category="headphones">Headphones</a>
+            <a href="${shopeaseHomePath}.html#productsSection" data-category="bags">Bags</a>
+        </div>
+    </div>
+    <a class="${navClass}" href="${shopeaseHomePath}.html#productsSection" data-action="deals">Deals</a>
+    <a class="${navClass}${currentPage.name == 'support' ? ' active' : ''}" href="${shopeaseRoot.path}/support.html">Support</a>
+    <a class="${navClass}" href="#" data-action="contact">Contact</a>
+</nav>

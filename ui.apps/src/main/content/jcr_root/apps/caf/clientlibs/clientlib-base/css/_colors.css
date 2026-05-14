@@ -1,0 +1,59 @@
+:root {
+  --nbcu-color-black: #000000;
+  --nbcu-color-neutral--3: #21282c;
+  --nbcu-color-neutral--2: #303b42;
+  --nbcu-color-neutral--1: #475258;
+  --nbcu-color-neutral-0: #6f7680;
+  --nbcu-color-neutral-1: #8c9199;
+  --nbcu-color-neutral-2: #c2c5cb;
+  --nbcu-color-neutral-3: #e1eaf0;
+  --nbcu-color-white: #fff;
+  --nbcu-color-darkblue--3: #1a0438;
+  --nbcu-color-darkblue--2: #20014b;
+  --nbcu-color-darkblue--1: #3b0e74;
+  --nbcu-color-darkblue-0: #400095;
+  --nbcu-color-darkblue-1: #4a18ac;
+  --nbcu-color-lightblue--3: #0395d5;
+  --nbcu-color-lightblue--2: #d2beec;
+  --nbcu-color-lightblue--1: #e5d1ff;
+  --nbcu-color-lightblue-0: #eee1ff;
+  --nbcu-color-lightblue-1: #faf6ff;
+  --nbcu-color-purple--4: #400093;
+  --nbcu-color-purple--3: #3d008d;
+  --nbcu-color-purple--2: #5818ac;
+  --nbcu-color-purple--1: #a713da;
+  --nbcu-color-purple-0: #c536f7;
+  --nbcu-color-purple-1: #d766fe;
+  --nbcu-color-orange: #b75800;
+  --nbcu-color-purple: #c308f2;
+  --nbcu-color-darkred: #be0303;
+  --nbcu-color-oceanblue: #005e80;
+  --nbcu-color-pink: #e60973;
+  --nbcu-color-green: #008f64;
+  --nbcu-color-yellow: #ffb600;
+  --nbcu-linear-gradient-lightblue: linear-gradient(
+    90deg,
+    var(--nbcu-color-lightblue-1) 0%,
+    var(--nbcu-color-lightblue--1) 100%
+  );
+  --nbcu-linear-gradient-darkblue: linear-gradient(
+    90deg,
+    var(--nbcu-color-darkblue--2) 0%,
+    var(--nbcu-color-darkblue-0) 100%
+  );
+  --nbcu-linear-gradient-purple: linear-gradient(
+    0deg,
+    var(--nbcu-color-purple--2) 0%,
+    var(--nbcu-color-purple-0) 100%
+  );
+  --nbcu-radial-gradient-lightblue: radial-gradient(
+    122.34% 43.44% at 125.17% 53.1%,
+    var(--nbcu-color-lightblue-1) 0%,
+    var(--nbcu-color-white) 100%
+  );
+  --nbcu-radial-gradient-darkblue: radial-gradient(
+    122.34% 43.44% at 125.17% 53.1%,
+    var(--nbcu-color-darkblue--2) 0%,
+    var(--nbcu-color-black) 100%
+  );
+}

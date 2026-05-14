@@ -1,0 +1,4 @@
+{
+  "notify.onabort": false,
+  "notify.oncomplete": false
+}

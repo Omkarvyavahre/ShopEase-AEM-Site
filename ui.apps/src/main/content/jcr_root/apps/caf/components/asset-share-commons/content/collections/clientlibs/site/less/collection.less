@@ -1,0 +1,84 @@
+div.collections.aem-GridColumn {
+  float: none !important;
+  clear: none;
+  padding: 48px !important;
+  padding-top: 18px !important;
+
+  .actionicon {
+    cursor: pointer;
+  }
+
+  .collections-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px !important;
+
+    h3.collections-title {
+      margin-top: 0px;
+      text-align: left;
+    }
+
+    button {
+      justify-self: flex-end;
+    }
+  }
+
+  .folders {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    .total-size {
+      padding-top: 6.5px;
+    }
+
+    .caf-collection {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      min-height: 200px;
+
+      .caf-collection__image {
+        display: flex;
+        height: 200px;
+        width: 272px;
+        overflow: hidden;
+        justify-content: center;
+        align-items: center;
+
+        img {
+          min-height: 100%;
+          min-width: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .caf-collection__info {
+        margin: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 1;
+
+        .folder-header {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+        }
+
+        div.action-buttons {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+
+          .action-buttons__others {
+            display: flex;
+            flex-direction: row;
+          }
+        }
+      }
+    }
+  }
+}

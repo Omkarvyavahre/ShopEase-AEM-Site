@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:designPath="/libs/settings/wcm/designs/default"
+        cq:lastModified="{Date}2025-06-10T21:45:12.651-04:00"
+        cq:lastModifiedBy="admin"
+        cq:template="/libs/cq/workflow/templates/model"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="CAF: Asset and Folder Post-Processing"
+        sling:resourceType="cq/workflow/components/pages/model"
+        lastSynced="{Date}2025-06-10T21:45:22.668-04:00"
+        transient="true"
+        workflowStages="[Update Metadata,Write XMP,Set Last Modified]">
+        <flow
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="foundation/components/parsys">
+            <process_682416716
+                jcr:lastModified="{Date}2023-08-06T14:46:13.616-04:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Propagate CAF folder metadata to an individual child asset or folder"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.nbc.ubd.caf.core.workflow.PullFolderMetadata"
+                    PROCESS_AUTO_ADVANCE="true"
+                    workflowStage="Update Metadata"/>
+            </process_682416716>
+            <process
+                jcr:lastModified="{Date}2023-08-06T13:54:21.011-04:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set default CAF metadata values"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.nbc.ubd.caf.core.workflow.SetDefaultAssetValues"
+                    PROCESS_AUTO_ADVANCE="true"
+                    workflowStage="Update Metadata"/>
+            </process>
+            <process_1282542169
+                jcr:lastModified="{Date}2023-08-06T13:54:26.162-04:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set hierarchical CAF parent metadata values"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.nbc.ubd.caf.core.workflow.SetHierarchicalTagValuesOnAsset"
+                    PROCESS_AUTO_ADVANCE="true"
+                    workflowStage="Update Metadata"/>
+            </process_1282542169>
+            <or
+                jcr:lastModified="{Date}2023-08-09T20:04:25.806-04:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="3"
+                branchName1="Branch 1"
+                branchName2="Branch 2"
+                branchName3="Branch 3"
+                branchOrder="[0,1,2]"
+                default2="true"
+                expression1="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;doXmp&quot;,&quot;displayName&quot;:&quot;doXmp&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/doXmp/&quot;,&quot;name&quot;:&quot;doXmp&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_TRUE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+                expression2="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;metadataUpdated&quot;,&quot;displayName&quot;:&quot;metadataUpdated&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/metadataUpdated/&quot;,&quot;name&quot;:&quot;metadataUpdated&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_TRUE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+                orSplit="true">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process
+                        jcr:lastModified="{Date}2025-05-06T08:10:54.375-04:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Set Last Modified"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.nbc.ubd.caf.core.workflow.SetLastModified"
+                            PROCESS_AUTO_ADVANCE="true"
+                            workflowStage="Set Last Modified"/>
+                    </process>
+                    <xmpwritebackprocess
+                        jcr:description="This process will rewrite all meta data from JCR to the original binary as XMP."
+                        jcr:lastModified="{Date}2023-08-06T13:57:10.355-04:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="XMP Writeback Process"
+                        sling:resourceType="dam/components/workflow/xmpwritebackprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            CREATE_VERSION="true"
+                            PROCESS="com.day.cq.dam.core.process.XMPWritebackProcess"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </xmpwritebackprocess>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process_copy
+                        jcr:lastModified="{Date}2025-05-06T08:10:42.160-04:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Set Last Modified"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.nbc.ubd.caf.core.workflow.SetLastModified"
+                            PROCESS_AUTO_ADVANCE="true"
+                            workflowStage="Set Last Modified"/>
+                    </process_copy>
+                </_x0032_>
+                <_x0033_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:description="A no operation process"
+                        jcr:lastModified="{Date}2023-08-06T13:57:07.080-04:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="No Operation"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                </_x0033_>
+            </or>
+            <damupdateassetworkfl
+                jcr:created="{Date}2025-05-06T08:11:18.512-04:00"
+                jcr:createdBy="admin"
+                jcr:description="This process will send DamEvent.Type.DAM_UPDATE_ASSET_WORKFLOW_COMPLETED event when DAM update asset workflow is completed"
+                jcr:lastModified="{Date}2025-05-06T08:11:18.512-04:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="DAM Update Asset Workflow Completed"
+                sling:resourceType="dam/components/workflow/damupdateassetworkflowcompletedprocess">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.day.cq.dam.core.impl.process.DamUpdateAssetWorkflowCompletedProcess"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </damupdateassetworkfl>
+        </flow>
+        <variables jcr:primaryType="nt:unstructured">
+            <metadataUpdated
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="false"
+                name="metadataUpdated"
+                type="java.lang.Boolean"/>
+            <doXmp
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="false"
+                name="doXmp"
+                type="java.lang.Boolean"/>
+            <rootPath
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="\0"
+                name="rootPath"
+                type="java.lang.String"/>
+            <caf-propagate-caf-tags
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="\0"
+                name="caf-propagate-caf-tags"
+                type="java.lang.String"/>
+            <caf-propagate-watermarking-profile
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="\0"
+                name="caf-propagate-watermarking-profile"
+                type="java.lang.String"/>
+        </variables>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,28 @@
+
+<!--/*
+    From ASC: This overlay copies the code from ../v2/page/body.html and adds additional HTL scripts to add global elements to support the site.
+*/-->
+
+<sly data-sly-use.dataLayerConfig="com.nbc.ubd.caf.core.config.AdobeDataLayerConfig"
+     data-sly-test.debugEnabled="${dataLayerConfig.debug_enabled}">
+    <!-- Adobe Launch Data Layer debug enabled via config -->
+    <span class="hide adobeDataLayer-debug">true</span>
+</sly>
+
+<!-- CAF full page dimmed loader -->
+<div id="loading-circle" class="ui indeterminate huge text loader">
+    <div id="loading-circle-caf"></div>
+    <span id="loading-text"></span>
+</div>
+
+<sly data-sly-include="init.html"/>
+
+<sly data-sly-use.templatedContainer="com.day.cq.wcm.foundation.TemplatedContainer"
+     data-sly-repeat.child="${templatedContainer.structureResources}"
+     data-sly-resource="${child.path @ resourceType=child.resourceType, decorationTagName='div'}"></sly>
+
+<sly data-sly-include="messages.html"/>
+<sly data-sly-include="loading.html"/>
+
+<!-- caf analytics data layer base -->
+<sly data-sly-resource="${'.' @ resourceType='caf/components/datalayer-base'}"></sly>

@@ -1,0 +1,33 @@
+
+<!--/* Computed Properties Format */-->
+<template data-sly-template.computed="${@ field}">
+    <p class="caf-metadata-field-values">${field.properties[field.propertyName]}</p>
+</template>
+
+<!--/* Text or Computed Properties Format */-->
+<template data-sly-template.text="${@ field}">
+    <p class="caf-metadata-field-values">${field.properties[field.propertyName]}</p>
+</template>
+
+<!--/* Date Format */-->
+<template data-sly-template.date="${@ field}">
+    <sly>
+        <p class="caf-metadata-field-values" data-sly-test="${field.format == 'relativetime'}"
+           data-asset-share-format="relativetime"
+           data-asset-share-value="${field.properties[field.propertyName].timeInMillis}"></p>
+        <p class="caf-metadata-field-values" data-sly-test="${field.format != 'relativetime'}">
+            ${field.format @ format=field.properties[field.propertyName], locale=field.locale, type='date'}
+        </p>
+    </sly>
+</template>
+
+<!--/* Number Format */-->
+<template data-sly-template.number="${@ field}">
+    <p class="caf-metadata-field-values">${field.format @ format=field.properties[field.propertyName], type='number'}</p>
+</template>
+
+<!--/* Boolean Format */-->
+<template data-sly-template.boolean="${@ field}">
+    <p class="caf-metadata-field-values" data-sly-test.truthy="${field.properties[field.propertyName]}">${properties['trueValue'] || 'Yes' @ i18n}</p>
+    <p class="caf-metadata-field-values" data-sly-test="${!truthy}">${properties['falseValue'] || 'No' @ i18n}</p>
+</template>

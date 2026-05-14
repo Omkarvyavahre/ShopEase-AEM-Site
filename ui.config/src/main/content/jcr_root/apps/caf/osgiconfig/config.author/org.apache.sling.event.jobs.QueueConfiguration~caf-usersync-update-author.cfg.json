@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF User Sync Update On Author Sling Jobs - Ordered",
+  "queue.topics": [
+    "com/caf/core/jobs/user-sync-update-author"
+  ],
+  "queue.type": "$[env:QUEUE_USERSYNC_UPDATE_AUTHOR;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": false
+}

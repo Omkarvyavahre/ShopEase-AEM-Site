@@ -1,0 +1,23 @@
+{
+  "oauth.config.id": "ulh-b2c-oauth-config-id-1",
+  "oauth.client.id": "$[env:OAUTH_CLIENT_ID_ULH]",
+  "oauth.client.secret": "$[secret:OAUTH_CLIENT_SECRET_ULH]",
+
+  "oauth.config.provider.id": "global-b2c-oauth-provider-id-1",
+
+  "force.strict.username.matching": false,
+  "oauth.access.token.persist": true,
+  "oauth.access.token.persist.cookie": false,
+  "oauth.callBackUrl": "$[env:OAUTH_CALLBACK_HOST_URL_ULH;default=$[env:AEM_EXTERNALIZER_PUBLISH]]/oauth/callback/j_security_check",
+
+  "oauth.config.siblings.allow": true,
+  "oauth.create.users": false,
+  "oauth.csrf.state.protection": true,
+  "oauth.encode.userids": false,
+  "oauth.hash.userids": false,
+  "oauth.redirect.request.params": true,
+  "oauth.scope": [
+    "openid $[env:OAUTH_CLIENT_ID_ULH] offline_access"
+  ],
+  "oauth.userid.property": ""
+}

@@ -1,0 +1,4 @@
+{
+  "enabled": true,
+  "overrides": "[/content/asset-share-commons]com.adobe.cq.wcm.core.components.internal.services.pdfviewer.PdfViewerCaConfig/clientId=\"$[env:PDFVIEWER_CLIENTID]\""
+}

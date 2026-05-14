@@ -1,0 +1,548 @@
+body.light-theme-mode {
+  background-color: var(--nbcu-color-white);
+  color: var(--nbcu-color-black);
+
+  .cmp-structure-header {
+    background: var(--nbcu-color-white);
+
+    .ui.secondary.menu {
+      a.item {
+        img.ui.image {
+          overflow: hidden;
+          filter: drop-shadow(0px 100px 0 var(--nbcu-color-darkblue-0));
+          transform: translateY(-100px);
+        }
+
+        &:hover,
+        &:active,
+        &:visited,
+        &:hover {
+          border-bottom: none !important;
+        }
+      }
+    }
+  }
+
+  h1 {
+    color: var(--nbcu-color-black);
+  }
+
+  .ui.secondary.menu .primary.menu a.item,
+  .ui.dropdown.item.cmp-menu__item {
+    color: var(--nbcu-color-black) !important;
+
+    svg path {
+      fill: var(--nbcu-color-black) !important;
+    }
+    &:hover,
+    &:active,
+    &:visited,
+    &:hover {
+      color: var(--nbcu-color-black) !important;
+      border-bottom: 0.21428571em solid var(--nbcu-color-darkblue-0) !important;
+    }
+  }
+
+  .folders {
+    .caf-collection {
+      background: var(--nbcu-color-lightblue-1) !important;
+
+      h2.folder-header {
+        color: var(--nbcu-color-darkblue-0) !important;
+
+        &:hover {
+          color: var(--nbcu-color-darkblue-0) !important;
+        }
+      }
+
+      .action-buttons {
+        .actionicon > svg path {
+          fill: var(--nbcu-color-darkblue-0) !important;
+        }
+      }
+    }
+  }
+
+  #rail {
+    background: var(--nbcu-color-white);
+    border-left: solid 1px var(--nbcu-color-neutral-3);
+
+    #rail-meta-block-1,
+    #rail-meta-block-2 {
+      background: rgba(64, 0, 149, 0.03);
+    }
+
+    .ui.styled.accordion {
+      .title {
+        color: var(--nbcu-color-darkblue-0) !important;
+
+        &.active .dropdown.icon {
+          color: var(--nbcu-color-darkblue-0) !important;
+        }
+      }
+      .content {
+        * {
+          color: var(--nbcu-color-neutral--3);
+        }
+      }
+    }
+  }
+
+  .four.wide.column {
+    border-left: solid 1px var(--nbcu-color-neutral-3);
+
+    .ui.sidebar {
+      background: var(--nbcu-color-white);
+    }
+  }
+
+  .statistics__label {
+    color: var(--nbcu-color-neutral-1);
+  }
+
+  .pagetitle.aem-GridColumn {
+    background: var(--nbcu-linear-gradient-lightblue);
+    color: var(--nbcu-color-darkblue-0);
+  }
+
+  h3.collections-title,
+  .featured-title-bar {
+    color: var(--nbcu-color-black);
+  }
+
+  span.label {
+    color: var(--nbcu-color-neutral-0);
+  }
+
+  #resultant-cards, #resultant-featured-cards {
+    background: transparent !important;
+
+    article.ui.card.cmp-card {
+      z-index: 1;
+      background: var(--nbcu-color-darkblue-0) !important;
+    }
+
+    article.ui.card.cmp-card.caf-card {
+      background: var(--nbcu-color-lightblue-1) !important;
+
+      .ui.header {
+        a {
+          color: var(--nbcu-color-black);
+        }
+      }
+
+      .cmp_card__action-buttons svg path {
+        fill: var(--nbcu-color-darkblue-0) !important;
+      }
+
+      .ui.circular.violet.label {
+        background-color: #9747ff;
+        border-color: #9747ff;
+      }
+    }
+  }
+
+  #featured-tags-by-asset-types #resultant-cards {
+    article.ui.card.cmp-card {
+      background: #ebf7ff !important;
+
+      .featured-content {
+        color: var(--nbcu-color-darkblue-0) !important;
+      }
+    }
+  }
+
+  .theme-switcher {
+    background: var(--nbcu-color-white);
+    border-bottom: solid 1px var(--nbcu-color-neutral-3);
+
+    button.ui.button {
+      background-color: transparent !important;
+      color: var(--nbcu-color-black) !important;
+
+      svg path {
+        fill: var(--nbcu-color-black) !important;
+      }
+
+      &.active-theme-button,
+      &.active-theme-button:focus,
+      &.active-theme-button:hover {
+        background-color: var(--nbcu-color-neutral-3) !important;
+        color: var(--nbcu-color-black) !important;
+
+        svg path {
+          fill: var(--nbcu-color-black) !important;
+        }
+      }
+
+      &:not(.active-theme-button):hover {
+        background-color: var(--nbcu-color-black) !important;
+        color: var(--nbcu-color-white) !important;
+
+        svg path {
+          fill: var(--nbcu-color-white) !important;
+        }
+      }
+    }
+  }
+
+  .ui.button {
+    background: var(--nbcu-color-darkblue-0) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--nbcu-color-white) !important;
+    white-space: nowrap;
+
+    svg path {
+      fill: var(--nbcu-color-white) !important;
+    }
+
+    &:hover,
+    &:focus {
+      background: var(--nbcu-color-darkblue-1) !important;
+    }
+
+    &:disabled {
+      background: var(--nbcu-color-lightblue-0) !important;
+      color: var(--nbcu-color-lightblue--3) !important;
+
+      svg path {
+        fill: var(--nbcu-color-lightblue--3) !important;
+      }
+    }
+
+    &.secondary {
+      background: transparent !important;
+      border: solid 1px var(--nbcu-color-darkblue-0) !important;
+      color: var(--nbcu-color-darkblue-0) !important;
+
+      svg path {
+        fill: var(--nbcu-color-darkblue-0) !important;
+      }
+
+      &:hover,
+      &:focus {
+        background: rgba(64, 0, 147, 0.1) !important;
+        color: var(--nbcu-color-darkblue-0) !important;
+      }
+
+      &:disabled {
+        color: var(--nbcu-color-lightblue--3) !important;
+        border: solid 1px var(--nbcu-color-lightblue-0) !important;
+
+        svg path {
+          fill: var(--nbcu-color-lightblue--3) !important;
+        }
+      }
+    }
+
+    &.text-button {
+      background: transparent !important;
+      border: none !important;
+      color: var(--nbcu-color-darkblue-0) !important;
+
+      svg path {
+        fill: var(--nbcu-color-darkblue-0) !important;
+      }
+
+      &:hover,
+      &:focus {
+        color: var(--nbcu-color-darkblue-0) !important;
+
+        svg path {
+          fill: var(--nbcu-color-darkblue-0) !important;
+        }
+      }
+
+      &:disabled {
+        opacity: 0.5 !important;
+        color: var(--nbcu-color-lightblue--3) !important;
+
+        svg path {
+          fill: var(--nbcu-color-darkblue-0) !important;
+        }
+      }
+    }
+  }
+
+  button.ui.button.text-button.red-text-button,
+  .red-text-button,
+  .red-text-button:hover {
+    color: var(--nbcu-color-orange) !important;
+    svg path {
+      fill: var(--nbcu-color-orange) !important;
+    }
+  }
+
+  .cmp-caf-assets-breadcrumb {
+    a {
+      color: var(--nbcu-color-purple--1);
+    }
+  }
+
+  .ui.modals {
+    .header {
+      color: var(--nbcu-color-black);
+
+      a,
+      a:hover {
+        color: var(--nbcu-color-darkblue-0) !important;
+      }
+    }
+
+    & div {
+      background: var(--nbcu-color-white) !important;
+    }
+
+    form {
+      select {
+        background-color: var(--nbcu-color-white) !important;
+        color: var(--nbcu-color-black) !important;
+      }
+
+      input,
+      textarea {
+        color: var(--nbcu-color-black) !important;
+        background: var(--nbcu-color-white) !important;
+        background-color: var(--nbcu-color-white) !important;
+
+        &:focus,
+        &:active {
+          color: var(--nbcu-color-black) !important;
+          background: var(--nbcu-color-white) !important;
+          background-color: var(--nbcu-color-white) !important;
+        }
+      }
+    }
+
+    div.icon.close {
+      svg path {
+        fill: var(--nbcu-color-black);
+      }
+    }
+
+    .cmp-modal-share__wrapper {
+      .ui.list .item .content {
+        color: var(--nbcu-color-neutral-2);
+
+        svg path {
+          fill: var(--nbcu-color-neutral-2);
+        }
+      }
+    }
+  }
+
+  .cmp-accordion {
+    .cmp-accordion__item {
+      color: var(--nbcu-color-white);
+      border-top: solid 1px var(--nbcu-color-neutral-0);
+    }
+
+    .cmp-accordion__title {
+      font-size: 16px;
+      color: var(--nbcu-color-darkblue-0);
+    }
+
+    * {
+      color: var(--nbcu-color-neutral--3);
+    }
+
+    a {
+      color: var(--nbcu-color-purple-1);
+    }
+
+    .rightrail a {
+      color: var(--nbcu-color-darkblue-0) !important;
+
+      &:hover {
+        color: var(--nbcu-color-darkblue-0) !important;
+        border-bottom: none !important;
+      }
+    }
+  }
+
+  .cmp-search-search-bar {
+    background: var(--nbcu-linear-gradient-lightblue);
+
+    .ui.input > input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(64, 0, 147, 0.3);
+    }
+
+    .ui.button {
+      background: transparent !important;
+      color: var(--nbcu-color-darkblue-0) !important;
+      border: 1px solid var(--nbcu-color-darkblue-0) !important;
+    }
+
+    input:active,
+    input:focus {
+      border-color: var(--nbcu-color-black) !important;
+      color: var(--nbcu-color-black) !important;
+      background-color: var(--nbcu-color-white) !important;
+    }
+  }
+
+  .results-title-bar {
+    color: var(--nbcu-color-darkblue-0) !important;
+  }
+
+  .cmp-structure-user-menu {
+    .cmp-user__message a.cmp-user__action {
+      color: var(--nbcu-color-purple-1) !important;
+
+      &:hover {
+        color: var(--nbcu-color-lightblue--1) !important;
+      }
+    }
+
+    .icon.menu a img,
+    .cmp-user
+      .cmp-user-menu__profile--authenticated
+      img.ui.avatar.mini.image.cmp-user__image.cmp-user-menu__profile-pic--unavailable {
+      filter: drop-shadow(0px 100px 0 var(--nbcu-color-neutral-0));
+      transform: translateY(-100px);
+    }
+
+    .icon.menu a img {
+      height: 32px;
+      width: 32px;
+    }
+    .cmp-user
+      .cmp-user-menu__profile--authenticated
+      img.ui.avatar.mini.image.cmp-user__image.cmp-user-menu__profile-pic--unavailable {
+      height: 40px;
+      width: 40px;
+    }
+  }
+
+  .ui.checkbox {
+    input ~ .box,
+    label,
+    input ~ .box:after,
+    input ~ label:after,
+    input ~ .box:before,
+    input ~ label:before,
+    input:checked ~ .box:after,
+    input:checked ~ label:after,
+    input:checked ~ .box:before,
+    input:checked ~ label:before {
+      background: transparent !important;
+      color: var(--nbcu-color-neutral--3) !important;
+      border-color: var(--nbcu-color-neutral--3) !important;
+
+      input:not([type="radio"]):indeterminate:focus ~ label:after {
+        background: transparent !important;
+        color: var(--nbcu-color-neutral--3) !important;
+        border-color: var(--nbcu-color-neutral--3) !important;
+      }
+    }
+  }
+
+  #admin-tools {
+    .admin-tool {
+      background: var(--nbcu-color-darkblue-0);
+
+      &:hover {
+        cursor: pointer;
+        background: var(--nbcu-color-darkblue-1);
+      }
+
+      .admin-tool__segment {
+        .admin-tool__icon {
+          svg path {
+            fill: var(--nbcu-color-white);
+          }
+        }
+
+        .admin-tool__title {
+          color: var(--nbcu-color-white) !important;
+          svg path {
+            fill: var(--nbcu-color-white);
+          }
+        }
+      }
+    }
+  }
+
+  .caf-select-cbx-border {
+    background: var(--nbcu-color-neutral-3) !important;
+  }
+
+  .accordion-icon {
+    svg path {
+      fill: var(--nbcu-color-darkblue-0);
+    }
+  }
+
+  div.input {
+    span.search.icon {
+      svg path {
+        fill: var(--nbcu-color-darkblue-0);
+      }
+    }
+
+    input:active,
+    input:focus {
+      & ~ span.search.icon {
+        svg path {
+          fill: var(--nbcu-color-darkblue-0);
+        }
+      }
+    }
+  }
+
+  .cmp-structure-user-menu {
+    svg path {
+      fill: var(--nbcu-color-darkblue-0);
+    }
+  }
+
+  .statistics__value,
+  .ui.dropdown div.text {
+    color: var(--nbcu-color-black);
+  }
+
+  input,
+  textarea {
+    color: var(--nbcu-color-black) !important;
+    border: 1px solid rgba(64, 0, 147, 0.3) !important;
+    background: var(--nbcu-color-white) !important;
+    background-color: var(--nbcu-color-white) !important;
+
+    &:hover {
+      color: var(--nbcu-color-black) !important;
+      border: 1px solid var(--nbcu-color-darkblue-0) !important;
+      background: rgba(64, 0, 147, 0.05) !important;
+      background-color: rgba(64, 0, 147, 0.05) !important;
+    }
+
+    &:focus,
+    &:active {
+      color: var(--nbcu-color-black) !important;
+      border: 1px solid var(--nbcu-color-darkblue-0) !important;
+      background: var(--nbcu-color-white) !important;
+      background-color: var(--nbcu-color-white) !important;
+    }
+  }
+
+  .user-preferences .remove-button {
+    svg {
+      fill: var(--nbcu-color-darkred) !important;
+    }
+  }
+
+  .user-preferences .add-more {
+    svg {
+      fill: var(--nbcu-color-black) !important;
+    }
+  }
+
+  #help-page-content-container {
+    #help-columns {
+      & >  div {
+        background: rgba(64, 0, 149, 0.05);
+      }
+    }
+  }
+}

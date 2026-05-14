@@ -1,0 +1,4 @@
+{
+    "oauth.cookie.login.timeout":5000,
+    "oauth.cookie.max.age":5000
+}

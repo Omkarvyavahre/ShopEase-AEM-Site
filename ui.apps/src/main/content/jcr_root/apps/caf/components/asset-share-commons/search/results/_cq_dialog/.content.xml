@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="CAF - Search Results"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[assetshare.editor.components.search.results]">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maxmized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <tab-3
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="CAF Settings"
+                        sling:orderAfter="tab-2"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <typeOfSearch
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                            fieldDescription="Search for assets of folders"
+                                            fieldLabel="Search Type"
+                                            name="./caf-search-type">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <assets
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Assets"
+                                                    value="dam:Asset"/>
+                                            <folders
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Folders"
+                                                    value="sling:Folder"/>
+                                            <page
+                                                    jcr:primaryType="nt:unstructured"
+                                                    text="Pages"
+                                                    value="cq:Page"/>
+                                        </items>
+                                    </typeOfSearch>
+                                    <daysCountThreshold
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                            fieldDescription="Number of days to limit query"
+                                            fieldLabel="Created or Modified in the last x Days Threshold"
+                                            min="1"
+                                            name="./whats-new-numdays"/>
+                                    <featuredResultsTitle
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Label to show above any found featured search results."
+                                            fieldLabel="Featured Results Title"
+                                            name="./featured-results-title"
+                                            value="Featured Results"
+                                            required="{Boolean}false"/>
+                                    <download-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use for download icon."
+                                        fieldLabel="Download Icon"
+                                        name="./downloadIcon"
+                                        rootPath="/content/dam"/>
+                                    <share-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use for sharing."
+                                        fieldLabel="Share Icon"
+                                        name="./shareIcon"
+                                        rootPath="/content/dam"/>
+                                    <cart-add-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use for adding items in cart."
+                                        fieldLabel=" Add Cart Icon"
+                                        name="./cartAddIcon"
+                                        rootPath="/content/dam"/>
+                                    <cart-remove-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use for removing items in cart."
+                                        fieldLabel=" Remove Cart Icon"
+                                        name="./cartRemoveIcon"
+                                        rootPath="/content/dam"/>
+                                    <collection-add-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use for adding items in collection."
+                                        fieldLabel="Add Collections Icon"
+                                        name="./collectionAddIcon"
+                                        rootPath="/content/dam"/>
+                                    <collection-remove-icon
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldDescription="Image to use for adding items in cart."
+                                        fieldLabel="Remove Collections Icon"
+                                        name="./collectionRemoveIcon"
+                                        rootPath="/content/dam"/>
+                                </items>
+                            </column>
+                        </items>
+                    </tab-3>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

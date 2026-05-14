@@ -1,0 +1,3 @@
+{
+  "disable.execution": "$[env:DISABLE_EXECUTION_EVENTHANDLER_AUTHORUSERREPLICATED;default=false]"
+}

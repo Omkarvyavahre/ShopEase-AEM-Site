@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF RSG Sling Jobs - Inactivate Companies with no contracts",
+  "queue.topics": [
+    "com/caf/core/jobs/rsg/inactivate-company"
+  ],
+  "queue.type": "$[env:QUEUE_RSG_INACTIVATE;default=ORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": true
+}

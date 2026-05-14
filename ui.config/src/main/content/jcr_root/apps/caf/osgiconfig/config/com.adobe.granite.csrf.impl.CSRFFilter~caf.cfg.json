@@ -1,0 +1,6 @@
+{
+  "filter.methods": [
+    "PUT",
+    "DELETE"
+  ]
+}

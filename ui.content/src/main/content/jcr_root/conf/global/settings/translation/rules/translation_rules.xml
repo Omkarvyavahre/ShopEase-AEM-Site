@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?><nodelist>
+  <node path="/content">
+    <property name="addLabel"/>
+    <property name="allowedResponses"/>
+    <property name="alt"/>
+    <property name="attachFileLabel"/>
+    <property name="benefits"/>
+    <property name="buttonLabel"/>
+    <property name="chartAlt"/>
+    <property name="confirmationMessageToggle"/>
+    <property name="confirmationMessageUntoggle"/>
+    <property name="constraintMessage"/>
+    <property name="contentLabel"/>
+    <property name="denyText"/>
+    <property name="detailDescription"/>
+    <property name="emptyText"/>
+    <property name="helpMessage"/>
+    <property name="image/alt"/>
+    <property name="image/jcr:description"/>
+    <property name="image/jcr:title"/>
+    <property name="jcr:description"/>
+    <property name="jcr:title"/>
+    <property name="heading"/>
+    <property name="label"/>
+    <property name="main"/>
+    <property name="listLabel"/>
+    <property name="moreText"/>
+    <property name="pageTitle"/>
+    <property name="placeholder"/>
+    <property name="requiredMessage"/>
+    <property name="resetTitle"/>
+    <property name="subjectLabel"/>
+    <property name="subtitle"/>
+    <property name="tableData"/>
+    <property name="text"/>
+    <property name="title"/>
+    <property name="navTitle"/>
+    <property name="titleDivContent"/>
+    <property name="toggleLabel"/>
+    <property name="transitionLabel"/>
+    <property name="untoggleLabel"/>
+    <property name="name"/>
+    <property name="occupations"/>
+    <property name="greetingLabel"/>
+    <property name="signInLabel"/>
+    <property name="signOutLabel"/>
+    <property name="pretitle"/>
+    <property name="cq:panelTitle"/>
+    <property name="actionText"/>
+    <property name="cq:language" updateDestinationLanguage="true"/>
+    <node pathContains="/cq:annotations">
+      <property name="text" translate="false"/>
+    </node>
+    <!-- Adaptive form related OOTB properties -->
+    <property name="customAssist"/>
+    <property name="shortDescription"/>
+    <property name="longDescription"/>
+    <property name="mandatoryMessage"/>
+    <property name="validateExpMessage"/>
+    <property name="formatMessage"/>
+    <property name="validatePictureClauseMessage"/>
+    <property name="placeholderText"/>
+    <property name="buttonText"/>
+    <property name="tncTextContent"/>
+    <property name="tncCheckBoxContent"/>
+    <property name="displayMsg"/>
+    <property name="options"/>
+    <property name="xAxisTitle"/>
+    <property name="yAxisTitle"/>
+    <property name="navTitle"/>
+    <property name="placeholderDay"/>
+    <property name="placeholderMonth"/>
+    <property name="placeholderYear"/>
+    <property name="titleDay"/>
+    <property name="titleMonth"/>
+    <property name="titleYear"/>
+    <property name="fieldLabel"/>
+    <property name="text"/>
+    <property name="thankYouMessage"/>
+    <property name="tooltip"/>
+    <property name="description"/>
+    <property name="enumNames"/>
+    <property name="placeholder"/>
+    <property name="mandatoryMessage"/>
+    <property name="minimumMessage"/>
+    <property name="maximumMessage"/>
+    <property name="minLengthMessage"/>
+    <property name="maxLengthMessage"/>
+    <property name="typeMessage"/>
+    <property name="stepMessage"/>
+    <property name="formatMessage"/>
+    <property name="validatePictureClauseMessage"/>
+    <property name="minItemsMessage"/>
+    <property name="maxItemsMessage"/>
+    <property name="uniqueItemsMessage"/>
+    <property name="enforceEnumMessage"/>
+    <property name="validateExpMessage"/>
+    <!-- End of Adaptive form related OOTB properties -->
+  </node>
+  <node path="/content/forms">
+    <property name="text" translate="false"/>
+  </node>
+  <node path="/content/dam">
+    <property name="dc:description"/>
+    <property name="dc:rights"/>
+    <property name="dc:subject"/>
+    <property name="dc:title"/>
+    <property name="defaultContent"/>
+    <property name="jcr:description"/>
+    <property name="jcr:title"/>
+    <property name="pdf:Title"/>
+    <property name="xmpRights:UsageTerms"/>
+    <property name="main"/>
+    <property name="adventureActivity"/>
+    <property name="adventureDescription"/>
+    <property name="adventureDifficulty"/>
+    <property name="adventureGearList"/>
+    <property name="adventureGroupSize"/>
+    <property name="adventureItinerary"/>
+    <property name="adventurePrice"/>
+    <property name="adventureTitle"/>
+    <property name="adventureTripLength"/>
+    <property name="adventureType"/>
+    <node pathContains="/jcr:content/metadata/predictedTags">
+      <property name="name"/>
+    </node>
+  </node>
+  <node path="/content/campaigns">
+    <property name="subject"/>
+    <property name="plaintext"/>
+    <property name="preheader"/>
+  </node>
+  <node path="/content/asset-share-commons">
+    <property inherit="true" name="actionText" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="addLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="allowedResponses" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="alt" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="attachFileLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="benefits" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="buttonLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="buttonText" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="chartAlt" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="confirmationMessageToggle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="confirmationMessageUntoggle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="constraintMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="contentLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="cq:language" translate="true" updateDestinationLanguage="true"/>
+    <property inherit="true" name="cq:panelTitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="customAssist" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="denyText" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="description" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="detailDescription" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="displayMsg" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="emptyText" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="enforceEnumMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="enumNames" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="fieldLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="formatMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="greetingLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="heading" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="helpMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="image/alt" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="image/jcr:description" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="image/jcr:title" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="jcr:description" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="jcr:title" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="label" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="listLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="longDescription" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="main" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="mandatoryMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="maxItemsMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="maxLengthMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="maximumMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="minItemsMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="minLengthMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="minimumMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="moreText" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="name" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="navTitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="occupations" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="options" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="pageTitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="placeholder" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="placeholderDay" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="placeholderMonth" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="placeholderText" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="placeholderYear" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="pretitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="requiredMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="resetTitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="shortDescription" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="signInLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="signOutLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="stepMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="subjectLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="subtitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="tableData" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="text" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="thankYouMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="title" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="titleDay" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="titleDivContent" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="titleMonth" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="titleYear" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="tncCheckBoxContent" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="tncTextContent" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="toggleLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="tooltip" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="transitionLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="typeMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="uniqueItemsMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="untoggleLabel" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="validateExpMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="validatePictureClauseMessage" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="xAxisTitle" translate="true" updateDestinationLanguage="false"/>
+    <property inherit="true" name="yAxisTitle" translate="true" updateDestinationLanguage="false"/>
+    <node resourceType="asset-share-commons/components/search/filter-toggle">
+      <property inherit="true" name="applyFilterLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="resetFilterLabel" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/search/date-range">
+      <property inherit="true" name="endPlaceholder" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="startPlaceholder" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="asset-share-commons/components/search/statistics">
+      <property inherit="true" name="runningTotalLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="timeTakenLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="totalLabel" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/search/search-bar">
+      <property inherit="true" name="buttonLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="placeholder" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/search/layout-toggle">
+      <property inherit="true" name="caf/components/asset-share-commons/search/layout-toggle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="cardLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="listLabel" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/search/sort">
+      <property inherit="true" name="ascendingLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="descendingLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="orderByLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="orderBySortLabel" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/search/results">
+      <property inherit="true" name="loadMoreLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="noResultsText" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/structure/header">
+      <property inherit="true" name="mobileMenuLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="path" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/details/action-buttons">
+      <property inherit="true" name="addToCartLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="addToCollectionLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="cartLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="downloadLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="removeFromCartLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="removeFromCollectionLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="shareLabel" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/modals/download">
+      <property inherit="true" name="assetListTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="automaticDownload" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="cancelButton" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="downloadButton" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="downloadOptionsTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="fileName" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="maxContentSizeMessage" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="modalTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="noContentFileName" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="noContentMessage" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="selectAllLabel" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="asset-share-commons/components/modals/share">
+      <property inherit="true" name="assetListTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="cancelButton" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="closeButton" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="emailFieldLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="emailPlaceholder" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="errorMessage" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="errorTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="messageFieldLabel" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="messagePlaceholder" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="modalTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="sendingMessage" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="shareButton" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="shareOptionsTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="successMessage" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="successTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="signature" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="subject" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="asset-share-commons/components/modals/license">
+      <property inherit="true" name="acceptButtonText" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="modalTitle" translate="true" updateDestinationLanguage="false"/>
+      <property inherit="true" name="rejectButtonText" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <node resourceType="caf/components/asset-share-commons/content/collections">
+      <property inherit="true" name="emptyAssetsMsg" translate="true" updateDestinationLanguage="false"/>
+    </node>
+    <filter/>
+    <node pathContains="&quot;&amp;#34;&amp;amp;#34;&amp;amp;amp;#34;&amp;amp;amp;amp;#34;&amp;amp;amp;amp;amp;#34;&amp;amp;amp;amp;amp;amp;#34;/cq:annotations&amp;amp;amp;amp;amp;amp;#34;&amp;amp;amp;amp;amp;#34;&amp;amp;amp;amp;#34;&amp;amp;amp;#34;&amp;amp;#34;&amp;#34;&quot;">
+      <property name="&quot;&amp;#34;&amp;amp;#34;&amp;amp;amp;#34;&amp;amp;amp;amp;#34;&amp;amp;amp;amp;amp;#34;&amp;amp;amp;amp;amp;amp;#34;text&amp;amp;amp;amp;amp;amp;#34;&amp;amp;amp;amp;amp;#34;&amp;amp;amp;amp;#34;&amp;amp;amp;#34;&amp;amp;#34;&amp;#34;&quot;" translate="false"/>
+    </node>
+  </node>
+  <assetNode assetReferenceAttribute="fragmentPath" checkInChildNodes="false" resourceType="cq/experience-fragments/editor/components/experiencefragment"/>
+  <assetNode assetReferenceAttribute="fragmentVariationPath" checkInChildNodes="false" resourceType="core/wcm/components/experiencefragment/v1/experiencefragment"/>
+  <assetNode assetReferenceAttribute="fragmentVariationPath" checkInChildNodes="false" resourceType="core/wcm/components/experiencefragment/v2/experiencefragment"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="dam/cfm/components/contentfragment"/>
+  <assetNode assetReferenceAttribute="asset" checkInChildNodes="false" resourceType="docs/components/download"/>
+  <assetNode assetReferenceAttribute="asset" checkInChildNodes="false" resourceType="docs/components/image"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="foundation/components/image"/>
+  <assetNode assetReferenceAttribute="asset" checkInChildNodes="false" resourceType="foundation/components/video"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="foundation/components/download"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="core/wcm/components/download/v1/download"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="wcm/foundation/components/image"/>
+  <assetNode assetReferenceAttribute="fragmentPath" checkInChildNodes="false" resourceType="core/wcm/components/contentfragment/v1/contentfragment"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="core/wcm/components/image/v2/image"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="core/wcm/components/image/v3/image"/>
+  <assetNode assetReferenceAttribute="linkURL" checkInChildNodes="false" resourceType="core/wcm/components/image/v3/image"/>
+  <assetNode assetReferenceAttribute="parentPage" checkInChildNodes="false" resourceType="core/wcm/components/list/v2/list"/>
+  <assetNode assetReferenceAttribute="link" checkInChildNodes="false" resourceType="core/wcm/components/button/v1/button"/>
+  <assetNode assetReferenceAttribute="linkURL" checkInChildNodes="false" resourceType="core/wcm/components/button/v2/button"/>
+  <assetNode assetReferenceAttribute="linkURL" checkInChildNodes="false" resourceType="core/wcm/components/teaser/v2/teaser"/>
+  <assetNode assetReferenceAttribute="link" checkInChildNodes="true" resourceType="core/wcm/components/teaser/v2/teaser"/>
+  <assetNode assetReferenceAttribute="fileReference" checkInChildNodes="false" resourceType="core/wcm/components/teaser/v2/teaser"/>
+  <assetNode assetReferenceAttribute="parentPage" checkInChildNodes="false" resourceType="core/wcm/components/list/v3/list"/>
+</nodelist>

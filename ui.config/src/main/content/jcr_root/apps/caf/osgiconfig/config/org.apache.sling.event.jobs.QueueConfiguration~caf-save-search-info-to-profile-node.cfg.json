@@ -1,0 +1,9 @@
+{
+  "queue.name": "CAF Save Search Info to Profile Node Sling Jobs - Unordered",
+  "queue.topics": [
+    "com/caf/core/jobs/save-search-info-to-profile-node"
+  ],
+  "queue.type": "$[env:QUEUE_SAVE_SEARCH_TO_PROFILE_NODE;default=UNORDERED]",
+  "queue.maxparallel": -1,
+  "queue.keepJobs": false
+}

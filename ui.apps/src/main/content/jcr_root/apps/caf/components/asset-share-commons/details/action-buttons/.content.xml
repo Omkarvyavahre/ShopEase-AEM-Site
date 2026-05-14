@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    cq:icon="button"
+    jcr:description="Displays buttons that allows for the downloading, sharing or adding to card of the asset."
+    jcr:primaryType="cq:Component"
+    jcr:title="CAF - Action Buttons"
+    componentGroup="Asset Share Commons - Details"/>

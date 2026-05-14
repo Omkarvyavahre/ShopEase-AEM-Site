@@ -1,0 +1,4 @@
+{
+  "feature.flag": "$[env:FEATURE_FLAG;default=VERSION1]",
+  "feature.flag.admin.debug": "$[env:FEATURE_FLAG_ADMIN_DEBUG;default=VERSION1]"
+}

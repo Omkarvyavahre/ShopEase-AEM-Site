@@ -1,0 +1,9 @@
+{
+  "org.apache.sling.commons.log.level": "$[env:LOGLEVEL_AUTH;default=WARN]",
+  "org.apache.sling.commons.log.names": [
+    "com.adobe.granite.auth.saml",
+    "com.adobe.granite.auth.oauth",
+    "com.adobe.granite.auth.oauth.impl.BearerAuthenticationHandler",
+    "com.adobe.granite.auth.oauth.impl.OAuthAuthenticationHandler"
+  ]
+}
